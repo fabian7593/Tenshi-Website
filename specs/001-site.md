@@ -31,6 +31,8 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
   status, the SaaS shapes, the spec-driven method, the course, the roadmap, the three repositories and "Start in
   three commands". The three ways show only skills that are public; `tenshi-advisor` is marked as phase 3.
 - **Docs**: a Tenshi section (welcome, roadmap, videos) and two tabs, Backend and Frontend, with the copied guides.
+  Inside the docs the top links keep only Docs: Learn, Features, SaaS models and Roadmap lead to the home page and
+  would take the reader out of the docs (the logo still goes home).
   Search (Ctrl K), copy as Markdown, open in Claude and edit on GitHub on every page; "edit" opens the source file in
   its own repository. The Command / Prompt / Agent tabs are available to every page (`<Tabs>`).
 - **Learn** (`/learn`, lessons in `src/lib/lessons.ts`, screen in `src/components/learn/course.tsx`): ten lessons, each with its video, the guides to read, two

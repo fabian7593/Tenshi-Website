@@ -4,9 +4,18 @@ import { getDictionary } from './dictionary';
 import { localize, type Lang } from './i18n';
 import { currentVersion, repos } from './shared';
 
-/** The top bar of every page. The language switch appears on its own: the provider knows both languages. */
-export function baseOptions(lang: Lang): BaseLayoutProps {
+/**
+ * The top bar of every page. The language switch appears on its own: the provider knows both languages. Inside the
+ * docs (`inDocs`) only the Docs link stays: the others lead to the home page and take the reader out of the docs.
+ */
+export function baseOptions(lang: Lang, { inDocs = false }: { inDocs?: boolean } = {}): BaseLayoutProps {
   const t = getDictionary(lang).nav;
+  const siteLinks = [
+    { text: t.learn, url: localize(lang, '/learn') },
+    { text: t.features, url: localize(lang, '/#modules') },
+    { text: t.shapes, url: localize(lang, '/#shapes') },
+    { text: t.roadmap, url: localize(lang, '/#roadmap') },
+  ];
   return {
     nav: {
       url: localize(lang, '/'),
@@ -20,13 +29,7 @@ export function baseOptions(lang: Lang): BaseLayoutProps {
         </span>
       ),
     },
-    links: [
-      { text: t.docs, url: localize(lang, '/docs') },
-      { text: t.learn, url: localize(lang, '/learn') },
-      { text: t.features, url: localize(lang, '/#modules') },
-      { text: t.shapes, url: localize(lang, '/#shapes') },
-      { text: t.roadmap, url: localize(lang, '/#roadmap') },
-    ],
+    links: [{ text: t.docs, url: localize(lang, '/docs') }, ...(inDocs ? [] : siteLinks)],
     githubUrl: repos.backend,
   };
 }

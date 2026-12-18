@@ -5,7 +5,7 @@ import { source } from '@/lib/source';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <DocsLayout tree={source.getPageTree('es')} {...baseOptions('es')}>
+    <DocsLayout tree={source.getPageTree('es')} {...baseOptions('es', { inDocs: true })}>
       {children}
     </DocsLayout>
   );
