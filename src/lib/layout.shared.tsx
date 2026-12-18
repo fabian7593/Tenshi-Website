@@ -17,7 +17,10 @@ export function baseOptions(): BaseLayoutProps {
     },
     links: [
       { text: 'Docs', url: '/docs' },
-      { text: 'Roadmap', url: '/docs/roadmap' },
+      { text: 'Learn', url: '/learn' },
+      { text: 'Features', url: '/#modules' },
+      { text: 'SaaS models', url: '/#shapes' },
+      { text: 'Roadmap', url: '/#roadmap' },
     ],
     githubUrl: repos.backend,
   };

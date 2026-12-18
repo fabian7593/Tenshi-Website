@@ -1,0 +1,226 @@
+// Copies the English docs of Tenshi Backend and Tenshi Frontend into content/docs/backend and content/docs/frontend,
+// so every page of the site matches the code it describes. Those folders are generated: never edit them by hand.
+//
+// Where the docs come from, for each repository:
+// - a local checkout, when TENSHI_BACKEND_DIR or TENSHI_FRONTEND_DIR is set (to preview docs that are not pushed yet);
+// - otherwise a shallow, docs-only clone of the public repository into .repos/, at TENSHI_BACKEND_REF or
+//   TENSHI_FRONTEND_REF (the released branch by default).
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const owner = 'fabian7593';
+
+const REPOS = [
+  {
+    key: 'backend',
+    name: 'Tenshi-Backend',
+    ref: process.env.TENSHI_BACKEND_REF || 'release/2.1.0',
+    localDir: process.env.TENSHI_BACKEND_DIR,
+    title: 'Backend',
+    description: 'The API: modules, the generator, the skills and the learning path.',
+    pages: [
+      '---Start here---',
+      'what-you-can-build',
+      'getting-started',
+      'build-and-sell',
+      'learning-path',
+      'working-with-claude',
+      'skills',
+      '---Set it up---',
+      'product-shapes',
+      'saas-models',
+      'configuration',
+      'payments-sandbox',
+      'deployment',
+      'upgrading',
+      '---How it works---',
+      'core',
+      'modules',
+      '---Reference---',
+      'architecture',
+      'conventions',
+      'patterns',
+      'solid',
+      'testing',
+      'glossary',
+      'i18n-glossary',
+      'adr',
+    ],
+    folders: { core: 'The core', modules: 'Modules', adr: 'Decisions (ADR)' },
+  },
+  {
+    key: 'frontend',
+    name: 'Tenshi-Frontend',
+    ref: process.env.TENSHI_FRONTEND_REF || 'main',
+    localDir: process.env.TENSHI_FRONTEND_DIR,
+    title: 'Frontend',
+    description: 'The app: templates, every screen, the backend-for-frontend and its security.',
+    pages: [
+      '---Start here---',
+      'getting-started',
+      'configuration',
+      'templates',
+      'architecture',
+      '---Sell---',
+      'saas-and-roles',
+      'branding-and-agency',
+      'plans-and-prices',
+      'checkout',
+      'subscriptions',
+      'platform-payments',
+      'payments-sandbox',
+      'credits',
+      'business-metrics',
+      'notices',
+      'notifications',
+      '---AI---',
+      'ai',
+      'ai-complete',
+      'ai-prompts',
+      'ai-search',
+      'ai-usage',
+      'reports',
+      'schedules',
+      '---Reference---',
+      'generator',
+      'languages',
+      'i18n-glossary',
+      'security',
+      'testing',
+      'deployment',
+    ],
+    folders: {},
+  },
+];
+
+function git(args, cwd) {
+  execFileSync('git', args, { cwd, stdio: ['ignore', 'ignore', 'inherit'] });
+}
+
+/** The folder that holds the repository's docs/en, cloning or updating the public repository when needed. */
+function checkout(repo) {
+  if (repo.localDir) return path.resolve(repo.localDir);
+  const dir = path.join(root, '.repos', repo.name);
+  const url = `https://github.com/${owner}/${repo.name}.git`;
+  if (!existsSync(path.join(dir, '.git'))) {
+    mkdirSync(path.dirname(dir), { recursive: true });
+    git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', repo.ref, url, dir]);
+    git(['sparse-checkout', 'set', 'docs'], dir);
+  } else {
+    git(['fetch', '--quiet', '--depth', '1', 'origin', repo.ref], dir);
+    git(['checkout', '--quiet', '--force', 'FETCH_HEAD'], dir);
+  }
+  return dir;
+}
+
+function walk(dir, base = '') {
+  const out = [];
+  for (const entry of readdirSync(dir).sort()) {
+    const abs = path.join(dir, entry);
+    const rel = base ? `${base}/${entry}` : entry;
+    if (statSync(abs).isDirectory()) out.push(...walk(abs, rel));
+    else if (entry.endsWith('.md')) out.push(rel);
+  }
+  return out;
+}
+
+/** docs/en/GETTING-STARTED.md -> getting-started.md; a README is the index of its folder. */
+function outputName(rel) {
+  const parts = rel.split('/');
+  const file = parts.pop();
+  const name = file.toLowerCase() === 'readme.md' ? 'index.md' : file.toLowerCase();
+  return [...parts.map((p) => p.toLowerCase()), name].join('/');
+}
+
+function plain(markdown) {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*|__/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function convert(repo, rel, text) {
+  const blob = `https://github.com/${owner}/${repo.name}/blob/${repo.ref}`;
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const h1 = lines.findIndex((line) => /^#\s+/.test(line));
+  const title = h1 >= 0 ? lines[h1].replace(/^#\s+/, '').trim() : path.basename(rel, '.md');
+  if (h1 >= 0) lines.splice(h1, 1);
+  // the line under the title links the other language and the index of the repository: the site has its own
+  const nav = lines.findIndex((line) => line.trim() !== '');
+  if (nav >= 0 && /^>/.test(lines[nav]) && /\.\.\/(es|en)\//.test(lines[nav])) lines.splice(nav, 1);
+
+  let body = lines.join('\n').replace(/^\s+/, '');
+  const repoRel = `docs/en/${rel}`;
+  const fromOut = outputName(rel);
+  body = body.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (match, bang, label, target, titlePart = '') => {
+    if (/^(https?:|mailto:|#)/.test(target)) return match;
+    const [file, hash = ''] = target.split('#');
+    const anchor = hash ? `#${hash}` : '';
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(repoRel), file));
+    if (!bang && resolved.startsWith('docs/en/') && resolved.endsWith('.md')) {
+      const to = outputName(resolved.slice('docs/en/'.length));
+      let link = path.posix.relative(path.posix.dirname(fromOut), to);
+      if (!link.startsWith('.')) link = `./${link}`;
+      return `[${label}](${link}${anchor}${titlePart})`;
+    }
+    if (resolved.startsWith('..')) return label;
+    const url = bang ? `${blob.replace('/blob/', '/raw/')}/${resolved}` : `${blob}/${resolved}${anchor}`;
+    return `${bang}[${label}](${url}${titlePart})`;
+  });
+
+  const firstParagraph = body.split(/\n\s*\n/).find((p) => p.trim() && !/^(#|>|\||-|\*|```|<|\d+\.)/.test(p.trim()));
+  const description = firstParagraph ? plain(firstParagraph) : '';
+  const front = [
+    '---',
+    `title: ${JSON.stringify(title)}`,
+    ...(description && description.length <= 240 ? [`description: ${JSON.stringify(description)}`] : []),
+    `editUrl: ${JSON.stringify(`${blob}/${repoRel}`)}`,
+    '---',
+    '',
+  ];
+  return `${front.join('\n')}${body.trimEnd()}\n`;
+}
+
+function syncRepo(repo) {
+  const source = path.join(checkout(repo), 'docs', 'en');
+  if (!existsSync(source)) throw new Error(`${repo.name}: docs/en was not found`);
+  const target = path.join(root, 'content', 'docs', repo.key);
+  rmSync(target, { recursive: true, force: true });
+
+  const files = walk(source);
+  const written = new Set();
+  for (const rel of files) {
+    const out = outputName(rel);
+    const abs = path.join(target, out);
+    mkdirSync(path.dirname(abs), { recursive: true });
+    writeFileSync(abs, convert(repo, rel, readFileSync(path.join(source, rel), 'utf8')));
+    written.add(out.replace(/\.md$/, ''));
+  }
+
+  if (!written.has('index')) {
+    writeFileSync(
+      path.join(target, 'index.md'),
+      `---\ntitle: ${JSON.stringify(`Tenshi ${repo.title}`)}\ndescription: ${JSON.stringify(repo.description)}\n---\n\n` +
+        `These pages come from the \`docs/en\` folder of [${repo.name}](https://github.com/${owner}/${repo.name}). ` +
+        'Pick a page in the menu.\n',
+    );
+  }
+  const exists = (page) => page.startsWith('---') || written.has(page) || existsSync(path.join(target, page));
+  const pages = ['index', ...repo.pages.filter(exists), '...'];
+  writeFileSync(
+    path.join(target, 'meta.json'),
+    `${JSON.stringify({ title: repo.title, description: repo.description, root: true, pages }, null, 2)}\n`,
+  );
+  for (const [folder, title] of Object.entries(repo.folders)) {
+    if (existsSync(path.join(target, folder))) {
+      writeFileSync(path.join(target, folder, 'meta.json'), `${JSON.stringify({ title }, null, 2)}\n`);
+    }
+  }
+  console.log(`${repo.name} (${repo.localDir ? 'local checkout' : repo.ref}): ${files.length} pages`);
+}
+
+for (const repo of REPOS) syncRepo(repo);

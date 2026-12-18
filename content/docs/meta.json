@@ -1,4 +1,10 @@
 {
   "title": "Tenshi",
-  "pages": ["index", "roadmap", "videos"]
+  "pages": [
+    "index",
+    "roadmap",
+    "videos",
+    "backend",
+    "frontend"
+  ]
 }

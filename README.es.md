@@ -5,9 +5,8 @@
 El sitio del producto y de la documentación de [Tenshi](https://github.com/fabian7593/Tenshi-Backend), el framework
 de SaaS con IA. Está hecho con Next.js y Fumadocs y se exporta como sitio estático.
 
-> **Estado: fase 5 iniciada.** La marca, el hero y las primeras páginas están listos. La documentación de los dos
-> repositorios de código se leerá de sus carpetas `docs/` al construir el sitio. Mira el
-> [roadmap](content/docs/roadmap.mdx).
+> **Estado: fase 5 iniciada.** La página de inicio, la documentación de los dos repositorios de código y el curso
+> están listos. Después vienen el sitio en español y los videos. Mira el [roadmap](content/docs/roadmap.mdx).
 
 ## Los repositorios de Tenshi
 
@@ -27,13 +26,19 @@ npm run dev      # http://localhost:3000
 npm run build    # sitio estático en out/
 ```
 
+`dev` y `build` copian primero las guías de los dos repositorios de código (`npm run sync-docs`; necesita git y
+red). Para leer otra rama o una copia local, define `TENSHI_BACKEND_REF`, `TENSHI_FRONTEND_REF`,
+`TENSHI_BACKEND_DIR` o `TENSHI_FRONTEND_DIR`; mira [la spec](specs/001-site.md#how-the-docs-are-copied).
+
 ## Dónde está cada cosa
 
 | Ruta | Qué contiene |
 | --- | --- |
-| `content/docs/` | Las páginas de este sitio (la documentación de los repositorios de código no se copia aquí) |
+| `content/docs/` | Las páginas de este sitio; `backend/` y `frontend/` se copian al construir y no se suben |
 | `src/app/` | Las rutas: inicio, documentación, búsqueda, `llms.txt`, `llms-full.txt` y el Markdown de cada página |
-| `src/components/` | El diamante, la lluvia del hero y los componentes de las páginas |
+| `src/components/` | El diamante, la lluvia del hero, las secciones del inicio y el curso |
+| `src/lib/lessons.ts` | Las diez lecciones del curso |
+| `scripts/sync-docs.mjs` | Copia las guías de los repositorios de código |
 | `specs/` | Qué debe hacer el sitio y por qué |
 | `docs/en/`, `docs/es/` | Guías sobre el propio sitio, como la [guía de videos](docs/es/VIDEO-GUIDE.md) |
 | `design/prototype/` | El marcado de referencia de la dirección visual propuesta |

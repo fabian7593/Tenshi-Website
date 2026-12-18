@@ -1,12 +1,17 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { z } from 'zod';
 
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    schema: pageSchema,
+    // editUrl: the page in its own repository, for the pages copied from Tenshi Backend and Tenshi Frontend
+    schema: pageSchema.extend({ editUrl: z.string().url().optional() }),
+    // the copied guides may name a language the highlighter does not know (caddyfile...): show it as plain text
+    mdxOptions: applyMdxPreset({ rehypeCodeOptions: { fallbackLanguage: 'text' } }),
   },
   meta: {
     schema: metaSchema,

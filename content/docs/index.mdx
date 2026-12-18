@@ -13,30 +13,49 @@ payments, AI with credits and the screens for all of it. You write only what mak
 
 ## Where the docs come from
 
-This site does not keep its own copy of the docs. At build time it reads the `docs/en` and `docs/es` folders of the
-two code repositories, so a page here always matches the code it describes.
+This site does not keep its own copy of the guides. At build time it reads the `docs/en` folder of the two code
+repositories, at their released version, so a page here always matches the code it describes. The Spanish pages are
+in the same repositories (`docs/es`) and come to this site next.
 
 <Cards>
-  <Card title="Tenshi Backend" href="https://github.com/fabian7593/Tenshi-Backend">
+  <Card title="Tenshi Backend" href="/docs/backend">
     The API: modules, the generator, the skills and the learning path.
   </Card>
-  <Card title="Tenshi Frontend" href="https://github.com/fabian7593/Tenshi-Frontend">
+  <Card title="Tenshi Frontend" href="/docs/frontend">
     The app: templates, every screen, the backend-for-frontend and its security.
+  </Card>
+  <Card title="Learn" href="/learn">
+    The free course: ten lessons, from a request end to end to agents.
   </Card>
   <Card title="Roadmap" href="/docs/roadmap">
     What is done, what is being finished and what comes next.
   </Card>
-  <Card title="Videos" href="/docs/videos">
-    The tour, the course and the shorts, and how each one is made.
-  </Card>
 </Cards>
 
-## Three ways to do every task
+## Three ways to do a task
 
-Every guide shows the same task three ways:
+Most tasks have a command, a Claude Code skill and, from phase 3, an agent. For example, to set up a SaaS with plans:
 
-- **Command**: you run it yourself, for example `npm run tenshi init`.
-- **Prompt**: you ask Claude Code with a skill, for example `/tenshi-init`.
-- **Agent**: `tenshi-advisor` plans the steps and runs the skills for you.
+<Tabs items={['Command', 'Prompt', 'Agent']}>
+  <Tab value="Command">
+    You run it yourself:
+
+    ```bash
+    npm run tenshi init
+    ```
+
+  </Tab>
+  <Tab value="Prompt">
+    You ask Claude Code with a skill, and it asks you what it needs:
+
+    ```text
+    /tenshi-init I sell an app to bakeries. Each bakery pays every month and its team signs in.
+    ```
+
+  </Tab>
+  <Tab value="Agent">
+    `tenshi-advisor` plans the steps and runs the skills for you. It arrives with phase 3.
+  </Tab>
+</Tabs>
 
 None of them asks you for a password or an API key: you write those in your `.env` file.

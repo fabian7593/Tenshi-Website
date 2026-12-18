@@ -29,6 +29,8 @@
   --tenshi-glow: rgb(56 189 248 / 0.55);
   --tenshi-halo: rgb(14 165 233 / 0.18);
   --tenshi-pink: #be185d;
+  --tenshi-ok: #047857;
+  --tenshi-dot: rgb(11 18 32 / 0.07);
 }
 
 .dark {
@@ -52,6 +54,8 @@
   --tenshi-glow: rgb(59 130 246 / 0.95);
   --tenshi-halo: rgb(56 189 248 / 0.35);
   --tenshi-pink: #f472b6;
+  --tenshi-ok: #34d399;
+  --tenshi-dot: rgb(255 255 255 / 0.06);
 }
 
 .dark #nd-sidebar {
@@ -67,4 +71,37 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* The home page: a dotted ground, cards that lift and buttons that glow on hover */
+.tenshi-dots {
+  background-image: radial-gradient(var(--tenshi-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.tenshi-lift {
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.tenshi-lift:hover {
+  border-color: var(--color-fd-primary);
+  transform: translateY(-2px);
+}
+.tenshi-btn {
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+.tenshi-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 24px var(--tenshi-halo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tenshi-lift,
+  .tenshi-btn {
+    transition: none;
+  }
+  .tenshi-lift:hover {
+    transform: none;
+  }
 }

@@ -24,3 +24,8 @@ yarn-error.log*
 .env*.local
 .vercel
 next-env.d.ts
+
+# docs copied from Tenshi Backend and Tenshi Frontend at build time (scripts/sync-docs.mjs)
+/.repos/
+/content/docs/backend/
+/content/docs/frontend/

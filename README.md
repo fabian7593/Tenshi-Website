@@ -5,8 +5,8 @@
 The product and documentation site of [Tenshi](https://github.com/fabian7593/Tenshi-Backend), the AI SaaS framework.
 It is built with Next.js and Fumadocs and exported as a static site.
 
-> **Status: phase 5 started.** The brand, the hero and the first pages are in place. The docs of both code
-> repositories will be read from their `docs/` folders at build time. See the [roadmap](content/docs/roadmap.mdx).
+> **Status: phase 5 started.** The home page, the docs of both code repositories and the course are in place. The
+> Spanish site and the videos come next. See the [roadmap](content/docs/roadmap.mdx).
 
 ## The Tenshi repositories
 
@@ -26,13 +26,19 @@ npm run dev      # http://localhost:3000
 npm run build    # static export in out/
 ```
 
+`dev` and `build` first copy the guides of both code repositories (`npm run sync-docs`, it needs git and the
+network). To read another branch or a local checkout, set `TENSHI_BACKEND_REF`, `TENSHI_FRONTEND_REF`,
+`TENSHI_BACKEND_DIR` or `TENSHI_FRONTEND_DIR`; see [the spec](specs/001-site.md#how-the-docs-are-copied).
+
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `content/docs/` | The pages of this site (the docs of the code repositories are not copied here) |
+| `content/docs/` | The pages of this site; `backend/` and `frontend/` are copied at build time and not committed |
 | `src/app/` | The routes: home, docs, search, `llms.txt`, `llms-full.txt` and the Markdown of each page |
-| `src/components/` | The diamond, the hero rain and the page components |
+| `src/components/` | The diamond, the hero rain, the home sections and the course |
+| `src/lib/lessons.ts` | The ten lessons of the course |
+| `scripts/sync-docs.mjs` | Copies the guides of the code repositories |
 | `specs/` | What the site must do and why |
 | `docs/en/`, `docs/es/` | Guides about the site itself, such as the [video guide](docs/en/VIDEO-GUIDE.md) |
 | `design/prototype/` | The reference markup of the proposed visual direction |
