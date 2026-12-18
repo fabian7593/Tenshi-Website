@@ -69,7 +69,12 @@ repository in `.repos/` (only `docs/`), and writes `content/docs/backend` and `c
   the source file on GitHub;
 - links between guides stay relative; links to code or files outside `docs/` open on GitHub; images use the raw file;
 - the folders become the sidebar groups, in the order of the repository's README; the Spanish menu has its own
-  separators and folder titles.
+  separators and folder titles;
+- a new guide of a repository shows at the end of its menu, and the script warns, until it gets its place in the
+  `REPOS` list.
+
+When a code repository changes, run `npm run build`: the guides update by themselves. The texts written by hand (the
+home page, the roadmap and the course) are checked against what changed.
 
 `TENSHI_BACKEND_REF` and `TENSHI_FRONTEND_REF` choose another branch or tag; `TENSHI_BACKEND_DIR` and
 `TENSHI_FRONTEND_DIR` read a local checkout instead of cloning. The copied folders are not committed.

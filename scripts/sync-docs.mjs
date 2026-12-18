@@ -256,6 +256,14 @@ function syncRepo(repo) {
       return `---${SEPARATORS_ES[name] ?? name}---`;
     };
     const pages = ['index', ...repo.pages.filter(exists).map(label), '...'];
+    if (lang === 'en') {
+      // a new page of the repository goes to the end of the menu until it gets its place in REPOS
+      const listed = new Set(repo.pages);
+      const unlisted = [...new Set([...written].map((page) => page.split('/')[0]))].filter(
+        (page) => page !== 'index' && !listed.has(page),
+      );
+      if (unlisted.length) console.warn(`${repo.name}: ${unlisted.join(', ')} not in REPOS.pages, so the menu shows them last`);
+    }
     writeFileSync(
       path.join(target, inLang('meta.json', lang)),
       `${JSON.stringify({ title: repo.title, description: repo.description[lang], root: true, pages }, null, 2)}\n`,

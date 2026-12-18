@@ -76,8 +76,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     key: 'ai',
     title: { en: 'Chat and agents', es: 'Chat y agentes' },
     text: {
-      en: 'Models by level, chat on your own files, agents that resume.',
-      es: 'Modelos por nivel, chat sobre tus propios archivos, agentes que se reanudan.',
+      en: 'Models by level that pass an exam, chat on your own files, agents that resume.',
+      es: 'Modelos por nivel que pasan un examen, chat sobre tus propios archivos, agentes que se reanudan.',
     },
     status: 'building',
     label: FINISHING,
@@ -96,8 +96,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     key: 'guardrails',
     title: { en: 'Guardrails', es: 'Guardrails' },
     text: {
-      en: 'The OWASP LLM Top 10, and an AI that never invents your prices.',
-      es: 'El OWASP LLM Top 10, y una IA que nunca inventa tus precios.',
+      en: 'The OWASP LLM Top 10 of 2026, and an AI that never invents your prices.',
+      es: 'El OWASP LLM Top 10 de 2026, y una IA que nunca inventa tus precios.',
     },
     status: 'building',
     label: FINISHING,
