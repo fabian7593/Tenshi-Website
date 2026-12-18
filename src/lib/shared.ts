@@ -1,5 +1,3 @@
-import { createGetUrl } from 'fumadocs-core/source';
-
 export const appName = 'Tenshi';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
@@ -21,10 +19,9 @@ export const repos = {
   website: 'https://github.com/fabian7593/Tenshi-Website',
 };
 
-const getImageUrl = createGetUrl(docsImageRoute);
-
+/** The social image of a docs page: `/og/docs/<page>/image.png`, with `es` first for a Spanish page. */
 export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, 'image.png'];
+  const segments = [...(page.locale === 'es' ? ['es'] : []), ...page.slugs, 'image.png'];
 
-  return { segments, url: getImageUrl(segments, page.locale) };
+  return { segments, url: `${docsImageRoute}/${segments.join('/')}` };
 }

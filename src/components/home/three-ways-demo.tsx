@@ -1,11 +1,18 @@
 'use client';
 import { useState, type ReactNode } from 'react';
+import type { Lang } from '@/lib/i18n';
 
-/** One task, three ways: a command, a prompt with a skill, or an agent. The terminal stays dark in both themes. */
-const WAYS: { id: string; label: string; lines: ReactNode }[] = [
-  {
+type Way = { id: string; label: string; lines: ReactNode };
+
+/**
+ * One task, three ways: a command, a prompt with a skill, or an agent. The terminal stays dark in both themes. What
+ * the command prints stays in English (it is what the CLI prints); what a person writes or reads is translated.
+ */
+function ways(lang: Lang): { title: string; label: string; items: Way[] } {
+  const es = lang === 'es';
+  const command: Way = {
     id: 'command',
-    label: 'Command',
+    label: es ? 'Comando' : 'Command',
     lines: (
       <>
         <div>
@@ -28,75 +35,95 @@ const WAYS: { id: string; label: string; lines: ReactNode }[] = [
         </div>
       </>
     ),
-  },
-  {
+  };
+  const prompt: Way = {
     id: 'prompt',
     label: 'Prompt',
     lines: (
       <>
         <div>
-          <span className="text-[#c4b5fd]">&gt; /tenshi-init</span> I sell an app to bakeries. Each bakery pays every
-          month and its team signs in.
+          <span className="text-[#c4b5fd]">&gt; /tenshi-init</span>{' '}
+          {es
+            ? 'Vendo una app a panaderías. Cada panadería paga cada mes y su equipo inicia sesión.'
+            : 'I sell an app to bakeries. Each bakery pays every month and its team signs in.'}
         </div>
         <div className="mt-2.5">
           <span className="text-[#38bdf8]">●</span> tenshi-saas-shape{'    '}
-          <span className="text-[#a9b5c6]">→ Team: one account, many companies</span>
+          <span className="text-[#a9b5c6]">
+            {es ? '→ Equipo: una cuenta, varias empresas' : '→ Team: one account, many companies'}
+          </span>
         </div>
         <div>
           <span className="text-[#38bdf8]">●</span> tenshi-billing-setup{' '}
-          <span className="text-[#a9b5c6]">→ plans by seats, a free trial</span>
+          <span className="text-[#a9b5c6]">
+            {es ? '→ planes por puestos, una prueba gratis' : '→ plans by seats, a free trial'}
+          </span>
         </div>
         <div>
           <span className="text-[#38bdf8]">●</span> tenshi-payments-setup
-          <span className="text-[#a9b5c6]"> → the payment sandbox</span>
+          <span className="text-[#a9b5c6]">{es ? ' → el sandbox de pagos' : ' → the payment sandbox'}</span>
         </div>
         <div className="mt-2.5 text-[#a9b5c6]">
-          It writes the config and the plans file, and asks before anything costs money.
+          {es
+            ? 'Escribe la configuración y el archivo de planes, y pregunta antes de todo lo que cueste dinero.'
+            : 'It writes the config and the plans file, and asks before anything costs money.'}
         </div>
       </>
     ),
-  },
-  {
+  };
+  const agent: Way = {
     id: 'agent',
-    label: 'Agent',
+    label: es ? 'Agente' : 'Agent',
     lines: (
       <>
-        <div className="text-[#a9b5c6]">tenshi-advisor · arrives with phase 3</div>
+        <div className="text-[#a9b5c6]">tenshi-advisor · {es ? 'llega con la fase 3' : 'arrives with phase 3'}</div>
         <div className="mt-1.5">
-          Plan for <span className="text-[#f472b6]">&quot;bakery SaaS&quot;</span>
+          {es ? 'Plan para ' : 'Plan for '}
+          <span className="text-[#f472b6]">{es ? '«SaaS de panaderías»' : '"bakery SaaS"'}</span>
         </div>
         <div>
-          1 Shape of the SaaS{'   '}tenshi-saas-shape{'     '}
-          <span className="text-[#34d399]">done</span>
+          1 {es ? 'Forma del SaaS     ' : 'Shape of the SaaS  '} tenshi-saas-shape{'     '}
+          <span className="text-[#34d399]">{es ? 'hecho' : 'done'}</span>
         </div>
         <div>
-          2 Plans and prices{'    '}tenshi-billing-setup{'  '}
-          <span className="text-[#34d399]">done</span>
+          2 {es ? 'Planes y precios   ' : 'Plans and prices   '} tenshi-billing-setup{'  '}
+          <span className="text-[#34d399]">{es ? 'hecho' : 'done'}</span>
         </div>
         <div>
-          3 Payments, sandbox{'   '}tenshi-payments-setup <span className="text-[#38bdf8]">running</span>
+          3 {es ? 'Pagos, sandbox     ' : 'Payments, sandbox  '} tenshi-payments-setup{' '}
+          <span className="text-[#38bdf8]">{es ? 'corriendo' : 'running'}</span>
         </div>
         <div>
-          4 Check everything{'    '}tenshi-verify{'         '}
-          <span className="text-[#a9b5c6]">next</span>
+          4 {es ? 'Revisar todo       ' : 'Check everything   '} tenshi-verify{'         '}
+          <span className="text-[#a9b5c6]">{es ? 'sigue' : 'next'}</span>
         </div>
-        <div className="mt-1.5 text-[#a9b5c6]">It never asks for a password or an API key: you write those in .env.</div>
+        <div className="mt-1.5 text-[#a9b5c6]">
+          {es
+            ? 'Nunca te pide una contraseña ni una API key: esas las escribes tú en .env.'
+            : 'It never asks for a password or an API key: you write those in .env.'}
+        </div>
       </>
     ),
-  },
-];
+  };
+  return {
+    title: es ? 'Montar un SaaS con planes' : 'Set up a SaaS with plans',
+    label: es ? 'Cómo hacerlo' : 'How to run it',
+    items: [command, prompt, agent],
+  };
+}
 
-export function ThreeWaysDemo() {
-  const [active, setActive] = useState(WAYS[0]!.id);
-  const way = WAYS.find((w) => w.id === active) ?? WAYS[0]!;
+export function ThreeWaysDemo({ lang }: { lang: Lang }) {
+  const { title, label, items } = ways(lang);
+  const [active, setActive] = useState(items[0]!.id);
+  const way = items.find((w) => w.id === active) ?? items[0]!;
   return (
     <div className="overflow-hidden rounded-2xl border border-[#1f2836] bg-[#05070a] shadow-[0_24px_80px_-30px_var(--tenshi-halo)]">
       <div
         role="tablist"
-        aria-label="How to run it"
+        aria-label={label}
         className="flex flex-wrap items-center gap-1.5 border-b border-[#1f2836] bg-[#0d1117] p-2.5"
       >
-        {WAYS.map((w) => {
+        {items.map((w) => {
           const selected = w.id === active;
           return (
             <button
@@ -115,7 +142,7 @@ export function ThreeWaysDemo() {
             </button>
           );
         })}
-        <span className="ml-auto pr-2 font-mono text-xs text-[#a9b5c6]">Set up a SaaS with plans</span>
+        <span className="ml-auto pr-2 font-mono text-xs text-[#a9b5c6]">{title}</span>
       </div>
       <div
         id="way-panel"

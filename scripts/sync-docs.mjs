@@ -1,5 +1,8 @@
-// Copies the English docs of Tenshi Backend and Tenshi Frontend into content/docs/backend and content/docs/frontend,
-// so every page of the site matches the code it describes. Those folders are generated: never edit them by hand.
+// Copies the docs of Tenshi Backend and Tenshi Frontend into content/docs/backend and content/docs/frontend, so every
+// page of the site matches the code it describes. Those folders are generated: never edit them by hand.
+//
+// docs/en is the master and becomes `<page>.md`; docs/es is its mirror and becomes `<page>.es.md` (the site shows it at
+// /es/docs). A page with no Spanish file shows the English one.
 //
 // Where the docs come from, for each repository:
 // - a local checkout, when TENSHI_BACKEND_DIR or TENSHI_FRONTEND_DIR is set (to preview docs that are not pushed yet);
@@ -19,7 +22,10 @@ const REPOS = [
     ref: process.env.TENSHI_BACKEND_REF || 'release/2.1.0',
     localDir: process.env.TENSHI_BACKEND_DIR,
     title: 'Backend',
-    description: 'The API: modules, the generator, the skills and the learning path.',
+    description: {
+      en: 'The API: modules, the generator, the skills and the learning path.',
+      es: 'La API: los módulos, el generador, los skills y la ruta de aprendizaje.',
+    },
     pages: [
       '---Start here---',
       'what-you-can-build',
@@ -48,7 +54,11 @@ const REPOS = [
       'i18n-glossary',
       'adr',
     ],
-    folders: { core: 'The core', modules: 'Modules', adr: 'Decisions (ADR)' },
+    folders: {
+      core: { en: 'The core', es: 'El núcleo' },
+      modules: { en: 'Modules', es: 'Módulos' },
+      adr: { en: 'Decisions (ADR)', es: 'Decisiones (ADR)' },
+    },
   },
   {
     key: 'frontend',
@@ -56,7 +66,10 @@ const REPOS = [
     ref: process.env.TENSHI_FRONTEND_REF || 'main',
     localDir: process.env.TENSHI_FRONTEND_DIR,
     title: 'Frontend',
-    description: 'The app: templates, every screen, the backend-for-frontend and its security.',
+    description: {
+      en: 'The app: templates, every screen, the backend-for-frontend and its security.',
+      es: 'La app: las plantillas, cada pantalla, el backend-for-frontend y su seguridad.',
+    },
     pages: [
       '---Start here---',
       'getting-started',
@@ -95,11 +108,33 @@ const REPOS = [
   },
 ];
 
+const LANGS = ['en', 'es'];
+
+/** The separators of the menu, in Spanish. English is what REPOS says. */
+const SEPARATORS_ES = {
+  'Start here': 'Empieza aquí',
+  'Set it up': 'Configúralo',
+  'How it works': 'Cómo funciona',
+  Reference: 'Referencia',
+  Sell: 'Vende',
+  AI: 'IA',
+};
+
+const INDEX_TEXT = {
+  en: (repo) =>
+    `These pages come from the \`docs/en\` folder of [${repo.name}](https://github.com/${owner}/${repo.name}). Pick a page in the menu.`,
+  es: (repo) =>
+    `Estas páginas vienen de la carpeta \`docs/es\` de [${repo.name}](https://github.com/${owner}/${repo.name}). Elige una página en el menú.`,
+};
+
+/** `getting-started.md` in English, `getting-started.es.md` in Spanish. */
+const inLang = (file, lang) => (lang === 'en' ? file : file.replace(/\.(md|json)$/, `.${lang}.$1`));
+
 function git(args, cwd) {
   execFileSync('git', args, { cwd, stdio: ['ignore', 'ignore', 'inherit'] });
 }
 
-/** The folder that holds the repository's docs/en, cloning or updating the public repository when needed. */
+/** The folder that holds the repository's docs, cloning or updating the public repository when needed. */
 function checkout(repo) {
   if (repo.localDir) return path.resolve(repo.localDir);
   const dir = path.join(root, '.repos', repo.name);
@@ -143,7 +178,7 @@ function plain(markdown) {
     .trim();
 }
 
-function convert(repo, rel, text) {
+function convert(repo, lang, rel, text) {
   const blob = `https://github.com/${owner}/${repo.name}/blob/${repo.ref}`;
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const h1 = lines.findIndex((line) => /^#\s+/.test(line));
@@ -154,15 +189,17 @@ function convert(repo, rel, text) {
   if (nav >= 0 && /^>/.test(lines[nav]) && /\.\.\/(es|en)\//.test(lines[nav])) lines.splice(nav, 1);
 
   let body = lines.join('\n').replace(/^\s+/, '');
-  const repoRel = `docs/en/${rel}`;
+  const docsDir = `docs/${lang}/`;
+  const repoRel = `${docsDir}${rel}`;
   const fromOut = outputName(rel);
   body = body.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (match, bang, label, target, titlePart = '') => {
     if (/^(https?:|mailto:|#)/.test(target)) return match;
     const [file, hash = ''] = target.split('#');
     const anchor = hash ? `#${hash}` : '';
     const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(repoRel), file));
-    if (!bang && resolved.startsWith('docs/en/') && resolved.endsWith('.md')) {
-      const to = outputName(resolved.slice('docs/en/'.length));
+    // a link to a page of the same language stays a relative link: the site resolves it in that language
+    if (!bang && resolved.startsWith(docsDir) && resolved.endsWith('.md')) {
+      const to = outputName(resolved.slice(docsDir.length));
       let link = path.posix.relative(path.posix.dirname(fromOut), to);
       if (!link.startsWith('.')) link = `./${link}`;
       return `[${label}](${link}${anchor}${titlePart})`;
@@ -186,41 +223,51 @@ function convert(repo, rel, text) {
 }
 
 function syncRepo(repo) {
-  const source = path.join(checkout(repo), 'docs', 'en');
-  if (!existsSync(source)) throw new Error(`${repo.name}: docs/en was not found`);
+  const docs = path.join(checkout(repo), 'docs');
+  if (!existsSync(path.join(docs, 'en'))) throw new Error(`${repo.name}: docs/en was not found`);
   const target = path.join(root, 'content', 'docs', repo.key);
   rmSync(target, { recursive: true, force: true });
 
-  const files = walk(source);
-  const written = new Set();
-  for (const rel of files) {
-    const out = outputName(rel);
-    const abs = path.join(target, out);
-    mkdirSync(path.dirname(abs), { recursive: true });
-    writeFileSync(abs, convert(repo, rel, readFileSync(path.join(source, rel), 'utf8')));
-    written.add(out.replace(/\.md$/, ''));
-  }
-
-  if (!written.has('index')) {
-    writeFileSync(
-      path.join(target, 'index.md'),
-      `---\ntitle: ${JSON.stringify(`Tenshi ${repo.title}`)}\ndescription: ${JSON.stringify(repo.description)}\n---\n\n` +
-        `These pages come from the \`docs/en\` folder of [${repo.name}](https://github.com/${owner}/${repo.name}). ` +
-        'Pick a page in the menu.\n',
-    );
-  }
-  const exists = (page) => page.startsWith('---') || written.has(page) || existsSync(path.join(target, page));
-  const pages = ['index', ...repo.pages.filter(exists), '...'];
-  writeFileSync(
-    path.join(target, 'meta.json'),
-    `${JSON.stringify({ title: repo.title, description: repo.description, root: true, pages }, null, 2)}\n`,
-  );
-  for (const [folder, title] of Object.entries(repo.folders)) {
-    if (existsSync(path.join(target, folder))) {
-      writeFileSync(path.join(target, folder, 'meta.json'), `${JSON.stringify({ title }, null, 2)}\n`);
+  const counts = [];
+  for (const lang of LANGS) {
+    const source = path.join(docs, lang);
+    if (!existsSync(source)) continue;
+    const files = walk(source);
+    const written = new Set();
+    for (const rel of files) {
+      const out = outputName(rel);
+      const abs = path.join(target, inLang(out, lang));
+      mkdirSync(path.dirname(abs), { recursive: true });
+      writeFileSync(abs, convert(repo, lang, rel, readFileSync(path.join(source, rel), 'utf8')));
+      written.add(out.replace(/\.md$/, ''));
     }
+
+    if (!written.has('index')) {
+      writeFileSync(
+        path.join(target, inLang('index.md', lang)),
+        `---\ntitle: ${JSON.stringify(`Tenshi ${repo.title}`)}\ndescription: ${JSON.stringify(repo.description[lang])}\n---\n\n` +
+          `${INDEX_TEXT[lang](repo)}\n`,
+      );
+    }
+    const exists = (page) => page.startsWith('---') || written.has(page) || existsSync(path.join(target, page));
+    const label = (page) => {
+      if (lang === 'en' || !page.startsWith('---')) return page;
+      const name = page.slice(3, -3);
+      return `---${SEPARATORS_ES[name] ?? name}---`;
+    };
+    const pages = ['index', ...repo.pages.filter(exists).map(label), '...'];
+    writeFileSync(
+      path.join(target, inLang('meta.json', lang)),
+      `${JSON.stringify({ title: repo.title, description: repo.description[lang], root: true, pages }, null, 2)}\n`,
+    );
+    for (const [folder, title] of Object.entries(repo.folders)) {
+      if (existsSync(path.join(target, folder))) {
+        writeFileSync(path.join(target, folder, inLang('meta.json', lang)), `${JSON.stringify({ title: title[lang] }, null, 2)}\n`);
+      }
+    }
+    counts.push(`${files.length} ${lang}`);
   }
-  console.log(`${repo.name} (${repo.localDir ? 'local checkout' : repo.ref}): ${files.length} pages`);
+  console.log(`${repo.name} (${repo.localDir ? 'local checkout' : repo.ref}): ${counts.join(', ')} pages`);
 }
 
 for (const repo of REPOS) syncRepo(repo);

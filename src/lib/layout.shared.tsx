@@ -1,10 +1,15 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { DiamondMark } from '@/components/diamond-mark';
+import { getDictionary } from './dictionary';
+import { localize, type Lang } from './i18n';
 import { currentVersion, repos } from './shared';
 
-export function baseOptions(): BaseLayoutProps {
+/** The top bar of every page. The language switch appears on its own: the provider knows both languages. */
+export function baseOptions(lang: Lang): BaseLayoutProps {
+  const t = getDictionary(lang).nav;
   return {
     nav: {
+      url: localize(lang, '/'),
       title: (
         <span className="flex items-center gap-2.5">
           <DiamondMark size={26} />
@@ -16,11 +21,11 @@ export function baseOptions(): BaseLayoutProps {
       ),
     },
     links: [
-      { text: 'Docs', url: '/docs' },
-      { text: 'Learn', url: '/learn' },
-      { text: 'Features', url: '/#modules' },
-      { text: 'SaaS models', url: '/#shapes' },
-      { text: 'Roadmap', url: '/#roadmap' },
+      { text: t.docs, url: localize(lang, '/docs') },
+      { text: t.learn, url: localize(lang, '/learn') },
+      { text: t.features, url: localize(lang, '/#modules') },
+      { text: t.shapes, url: localize(lang, '/#shapes') },
+      { text: t.roadmap, url: localize(lang, '/#roadmap') },
     ],
     githubUrl: repos.backend,
   };

@@ -6,7 +6,7 @@ El sitio del producto y de la documentación de [Tenshi](https://github.com/fabi
 de SaaS con IA. Está hecho con Next.js y Fumadocs y se exporta como sitio estático.
 
 > **Estado: fase 5 iniciada.** La página de inicio, la documentación de los dos repositorios de código y el curso
-> están listos. Después vienen el sitio en español y los videos. Mira el [roadmap](content/docs/roadmap.mdx).
+> están listos, en inglés (`/`) y en español (`/es`). Después vienen los videos. Mira el [roadmap](content/docs/roadmap.mdx).
 
 ## Los repositorios de Tenshi
 
@@ -35,9 +35,10 @@ red). Para leer otra rama o una copia local, define `TENSHI_BACKEND_REF`, `TENSH
 | Ruta | Qué contiene |
 | --- | --- |
 | `content/docs/` | Las páginas de este sitio; `backend/` y `frontend/` se copian al construir y no se suben |
-| `src/app/` | Las rutas: inicio, documentación, búsqueda, `llms.txt`, `llms-full.txt` y el Markdown de cada página |
+| `src/app/` | Las rutas de cada idioma (`(en)` en `/`, `(es)` en `/es`), la búsqueda, `llms.txt`, `llms-full.txt` y el Markdown de cada página |
 | `src/components/` | El diamante, la lluvia del hero, las secciones del inicio y el curso |
 | `src/lib/lessons.ts` | Las diez lecciones del curso |
+| `src/lib/dictionary.ts` | Los textos de las pantallas del sitio, en inglés y en español |
 | `scripts/sync-docs.mjs` | Copia las guías de los repositorios de código |
 | `specs/` | Qué debe hacer el sitio y por qué |
 | `docs/en/`, `docs/es/` | Guías sobre el propio sitio, como la [guía de videos](docs/es/VIDEO-GUIDE.md) |

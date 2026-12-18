@@ -12,7 +12,8 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs an
 ## Tenshi rules
 
 - Read `specs/001-site.md` before changing a page; it holds the decisions of this site.
-- English is the master and Spanish the mirror (informal "tú", «» quotes).
+- English is the master and Spanish the mirror (informal "tú", «» quotes). Every text of the site exists in both:
+  a new screen text goes in `src/lib/dictionary.ts`, a new docs page gets its `.es.mdx` file (see "Languages" in the spec).
 - The docs start at version 2.1: never add pages or selectors for older versions.
 - The docs of Tenshi-Backend and Tenshi-Frontend are copied from their repositories at build time (`scripts/sync-docs.mjs`) into
   `content/docs/backend` and `content/docs/frontend`, which git ignores: never edit or commit them here; fix the guide in its own repository.

@@ -1,4 +1,5 @@
 import { llms, loader } from 'fumadocs-core/source';
+import { i18n } from './i18n';
 import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
@@ -18,9 +19,10 @@ const docs = defineDocs({
   },
 });
 
-// See https://fumadocs.dev/docs/headless/source-api for more info
+// See https://fumadocs.dev/docs/headless/source-api for more info. English pages are at /docs, Spanish at /es/docs.
 export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
+  i18n,
   plugins: [],
 });
 

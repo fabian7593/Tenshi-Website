@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import { VideoPlaceholder } from '@/components/video-placeholder';
+import { getDictionary } from '@/lib/dictionary';
+import { localize, type Lang } from '@/lib/i18n';
 import { LESSONS, testUrl } from '@/lib/lessons';
 
 const STORAGE_KEY = 'tenshi-course-done';
@@ -57,7 +59,8 @@ function lessonInAddress(): number {
 const noSubscription = () => () => {};
 
 /** The course: one lesson at a time, with the progress saved in this browser (no account needed). */
-export function Course() {
+export function Course({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang).course;
   const done = useSyncExternalStore(subscribe, readDone, () => NOTHING_DONE);
   const fromAddress = useSyncExternalStore(noSubscription, lessonInAddress, () => 0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -79,19 +82,19 @@ export function Course() {
     <>
       <section className="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-5 px-6 pb-5 pt-9">
         <div className="min-w-0">
-          <p className="mb-1.5 text-[13px] font-bold tracking-[.12em] text-[var(--tenshi-pink)]">FREE COURSE · 10 LESSONS</p>
-          <h1 className="font-display text-[28px] font-semibold leading-tight md:text-[34px]">Learn Tenshi, from a request to agents</h1>
+          <p className="mb-1.5 text-[13px] font-bold tracking-[.12em] text-[var(--tenshi-pink)]">{t.eyebrow}</p>
+          <h1 className="font-display text-[28px] font-semibold leading-tight md:text-[34px]">{t.title}</h1>
         </div>
         <div className="min-w-[240px] flex-[0_1_340px]">
           <div className="flex justify-between text-sm text-fd-muted-foreground">
-            <span>Your progress</span>
+            <span>{t.progress}</span>
             <span className="font-mono text-fd-primary">
               {done.length} / {LESSONS.length}
             </span>
           </div>
           <div
             role="progressbar"
-            aria-label="Course progress"
+            aria-label={t.progressLabel}
             aria-valuemin={0}
             aria-valuemax={LESSONS.length}
             aria-valuenow={done.length}
@@ -99,16 +102,20 @@ export function Course() {
           >
             <div className="h-full rounded-full bg-fd-primary transition-[width]" style={{ width: `${percent}%` }} />
           </div>
-          <p className="mt-1.5 text-xs text-fd-muted-foreground">Saved in this browser. No account needed.</p>
+          <p className="mt-1.5 text-xs text-fd-muted-foreground">{t.saved}</p>
         </div>
       </section>
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-start gap-7 px-6 pb-16">
         <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-[18px]">
-          <VideoPlaceholder label={`Lesson ${current + 1}`} caption={`${lesson.title} · video coming soon`} />
+          <VideoPlaceholder
+            label={`${t.lesson} ${current + 1}`}
+            caption={`${lesson.title[lang]} · ${t.videoSoon}`}
+            lang={lang}
+          />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-2xl font-semibold leading-snug">
-              {current + 1}. {lesson.title}
+              {current + 1}. {lesson.title[lang]}
             </h2>
             <button
               type="button"
@@ -118,24 +125,24 @@ export function Course() {
                 isDone ? 'bg-fd-primary text-fd-primary-foreground' : 'text-fd-primary'
               }`}
             >
-              {isDone ? 'Completed' : 'Mark as completed'}
+              {isDone ? t.completed : t.markCompleted}
             </button>
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
             <div className="rounded-[14px] border border-fd-border bg-fd-card p-[18px]">
-              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">READ</div>
+              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">{t.read}</div>
               <ul className="mt-2 flex flex-col gap-1.5">
                 {lesson.guides.map((guide) => (
                   <li key={guide.href}>
-                    <Link href={guide.href} className="font-semibold text-fd-primary hover:underline">
-                      {guide.title} →
+                    <Link href={localize(lang, guide.href)} className="font-semibold text-fd-primary hover:underline">
+                      {guide.title[lang]} →
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="rounded-[14px] border border-fd-border bg-fd-card p-[18px]">
-              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">STUDY THE TESTS</div>
+              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">{t.tests}</div>
               <ul className="mt-2 flex flex-col gap-1">
                 {lesson.tests.map((test) => (
                   <li key={test}>
@@ -147,20 +154,20 @@ export function Course() {
               </ul>
             </div>
             <div className="rounded-[14px] border border-fd-border bg-fd-card p-[18px]">
-              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">THEN YOU CAN EXPLAIN</div>
-              <p className="mt-2 text-fd-muted-foreground">{lesson.explain}</p>
+              <div className="text-xs font-bold tracking-[.1em] text-[var(--tenshi-pink)]">{t.explain}</div>
+              <p className="mt-2 text-fd-muted-foreground">{lesson.explain[lang]}</p>
             </div>
           </div>
         </div>
 
-        <nav aria-label="The ten lessons" className="min-w-0 max-w-[420px] flex-[1_1_320px] rounded-2xl border border-fd-border bg-fd-card p-3.5">
-          <div className="px-1.5 pb-2.5 pt-1 text-xs font-bold tracking-[.1em] text-fd-muted-foreground">THE TEN LESSONS</div>
+        <nav aria-label={t.listLabel} className="min-w-0 max-w-[420px] flex-[1_1_320px] rounded-2xl border border-fd-border bg-fd-card p-3.5">
+          <div className="px-1.5 pb-2.5 pt-1 text-xs font-bold tracking-[.1em] text-fd-muted-foreground">{t.list}</div>
           <ol className="flex flex-col gap-1.5">
             {LESSONS.map((l, i) => {
               const here = i === current;
               const finished = done.includes(i);
               return (
-                <li key={l.title}>
+                <li key={l.title.en}>
                   <button
                     type="button"
                     onClick={() => pick(i)}
@@ -176,7 +183,7 @@ export function Course() {
                     >
                       {finished ? '✓' : i + 1}
                     </span>
-                    <span className="flex-1 leading-snug">{l.title}</span>
+                    <span className="flex-1 leading-snug">{l.title[lang]}</span>
                   </button>
                 </li>
               );

@@ -1,14 +1,26 @@
+import { getDictionary } from '@/lib/dictionary';
+import type { Lang } from '@/lib/i18n';
 import { DiamondMark } from './diamond-mark';
 
 /**
  * The place of a video that is not recorded yet: the diamond, a play mark and what the video will be. When the video
  * exists, this becomes the player.
  */
-export function VideoPlaceholder({ caption, label, className = '' }: { caption: string; label?: string; className?: string }) {
+export function VideoPlaceholder({
+  caption,
+  label,
+  lang,
+  className = '',
+}: {
+  caption: string;
+  label?: string;
+  lang: Lang;
+  className?: string;
+}) {
   return (
     <div
       role="img"
-      aria-label={`${caption}. The video is not recorded yet.`}
+      aria-label={`${caption}. ${getDictionary(lang).video.notRecorded}`}
       className={`relative grid aspect-video place-items-center overflow-hidden rounded-2xl border border-[#1f2836] bg-[#05070a] ${className}`}
     >
       <span className="absolute opacity-20 [--tenshi-logo:#38bdf8] [--tenshi-glow:rgb(59_130_246/.95)] [--tenshi-halo:rgb(56_189_248/.35)]">

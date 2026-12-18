@@ -1,0 +1,62 @@
+---
+title: Documentación de Tenshi
+description: El framework de SaaS con IA. Estas docs cubren la versión 2.1, la primera que se publica aquí.
+---
+
+Tenshi te da, ya hechas, las partes que todo SaaS necesita: cuentas y 2FA, roles, empresas y agencias, planes, pagos,
+IA con créditos y las pantallas de todo eso. Tú escribes solo lo que hace distinto a tu producto.
+
+<Callout title="Las docs empiezan en la 2.1">
+  La versión 2.1 es la primera documentada en este sitio. No se publica nada más viejo, y no hay forma de actualizar
+  desde versiones anteriores.
+</Callout>
+
+## De dónde salen las docs
+
+Este sitio no guarda su propia copia de las guías. Al compilar, lee la carpeta `docs/es` de los dos repositorios de
+código, en su versión publicada, así que una página de aquí siempre coincide con el código que describe. El inglés es
+el idioma maestro (`docs/en`, en [/docs](/docs)) y el español es su espejo.
+
+<Cards>
+  <Card title="Tenshi Backend" href="/es/docs/backend">
+    La API: los módulos, el generador, los skills y la ruta de aprendizaje.
+  </Card>
+  <Card title="Tenshi Frontend" href="/es/docs/frontend">
+    La app: las plantillas, cada pantalla, el backend-for-frontend y su seguridad.
+  </Card>
+  <Card title="Aprende" href="/es/learn">
+    El curso gratis: diez lecciones, desde una petición de principio a fin hasta los agentes.
+  </Card>
+  <Card title="Roadmap" href="/es/docs/roadmap">
+    Lo que está hecho, lo que se está terminando y lo que sigue.
+  </Card>
+</Cards>
+
+## Tres formas de hacer una tarea
+
+Casi todas las tareas tienen un comando, un skill de Claude Code y, desde la fase 3, un agente. Por ejemplo, para montar
+un SaaS con planes:
+
+<Tabs items={['Comando', 'Prompt', 'Agente']}>
+  <Tab value="Comando">
+    Lo corres tú:
+
+    ```bash
+    npm run tenshi init
+    ```
+
+  </Tab>
+  <Tab value="Prompt">
+    Se lo pides a Claude Code con un skill, y te pregunta lo que necesita:
+
+    ```text
+    /tenshi-init Vendo una app a panaderías. Cada panadería paga cada mes y su equipo inicia sesión.
+    ```
+
+  </Tab>
+  <Tab value="Agente">
+    `tenshi-advisor` planea los pasos y corre los skills por ti. Llega con la fase 3.
+  </Tab>
+</Tabs>
+
+Ninguna te pide una contraseña ni una API key: esas las escribes tú en tu archivo `.env`.
