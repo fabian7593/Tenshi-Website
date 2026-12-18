@@ -36,11 +36,19 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 
 ## The hero rain
 
-Kanji with positive meanings (love, angel, victory, perseverance, fighting spirit, hope, courage, dream, light,
-strength and others), half-width katakana and, now and then, `777`, rising from the bottom to the top in three depths:
-far (small, dim, slow), middle and near (large, bright, fast). Each column has a bright head and a fading trail, and
-its symbols change as it moves. A radial mask dims the rain behind the title. It is drawn on a canvas, follows the
-theme, and stops moving when the visitor asks for reduced motion.
+Words rise from the bottom to the top, in three depths: far (small, dim, slow), middle and near (larger, brighter,
+faster). It is a texture behind the title, so it stays subtle, and a radial mask dims it behind the text.
+
+- **The words** are the real names of what Tenshi already does, from `src/components/home/product-terms.ts` (JWT,
+  RBAC, RAG, embeddings, MCP, webhooks, Stripe, TypeORM...). Each term must exist in the code or the docs of the
+  released version: the rain never promises a feature that does not exist. Some columns start with 天使.
+- **Order:** the words come from a shuffled deck, so none repeats until all have been shown; the columns sit on an
+  even grid per depth.
+- **Smooth motion:** every letter is drawn once into an image shared by all the columns, and each frame only moves
+  those images. It must hold 60 frames per second on a normal laptop.
+- **Alternative:** `variant="angel"` shows "angel" in more than 90 languages (`angel-words.ts`). It was set aside
+  because it says nothing about the product and could suggest that Tenshi comes in that many languages.
+- It follows the theme and stops moving when the visitor asks for reduced motion.
 
 ## Out of scope for now
 

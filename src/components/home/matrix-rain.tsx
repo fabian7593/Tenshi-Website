@@ -1,115 +1,230 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { ANGEL_WORDS } from './angel-words';
+import { PRODUCT_TERMS } from './product-terms';
 
 /**
- * The hero rain: kanji with positive meanings, katakana and, now and then, 777, rising from the
- * bottom to the top. Three depths (far, middle, near) give it volume. It stops moving when the
- * visitor asks for reduced motion, and it reads the theme from the <html> class.
+ * The hero rain: words rising from the bottom to the top, in three depths (far: small, dim and slow;
+ * near: larger, brighter and faster). Two sets of words:
+ * - `product`: the real names of what Tenshi already does (JWT, RAG, MCP...), with 天使 leading some
+ *   columns; each letter sits under the other, like the rain of the film.
+ * - `angel`: "angel" in more than 90 languages; words that are not Japanese or Korean are turned to
+ *   read upwards, so no script is broken.
+ * Words come from a shuffled deck: none repeats until all have been shown. Every letter and word is
+ * drawn once into a small image shared by all the columns, and then only moved, so the motion stays
+ * smooth. It follows the
+ * theme and stops moving when the visitor asks for reduced motion.
  */
-const KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ';
-// love, angel, victory, perseverance, fighting spirit, hope, courage, dream, light, strength,
-// conviction, gratitude, peace, luck, success, future, heart, soul, freedom, harmony, creation,
-// bond, effort, joy, passion, infinity, shine, wisdom
-const WORDS = ['愛', '天使', '勝利', '忍耐', '闘志', '希望', '勇気', '夢', '光', '力', '信念', '感謝', '平和', '幸運', '成功', '未来', '心', '魂', '自由', '調和', '創造', '絆', '努力', '喜', '情熱', '無限', '輝', '知恵'];
-const KANJI = WORDS.join('');
+export type RainVariant = 'product' | 'angel';
+
+type Word = { text: string; upright: boolean };
+type Tone = 'head' | 'trail' | 'pink';
+type Sprite = { img: HTMLCanvasElement; w: number; h: number; pad: number };
+type Cell = { text: string; rotated: boolean; h: number; sprites: Partial<Record<Tone, Sprite>> };
+type Column = { li: number; x: number; y: number; v: number; cells: Cell[]; len: number; pink: boolean };
+type Segmenter = new (locale?: string, options?: object) => { segment(s: string): Iterable<{ segment: string }> };
+
 const LAYERS = [
-  { fs: 11, alpha: 0.3, speed: [40, 75], density: 0.6 },
-  { fs: 17, alpha: 0.6, speed: [75, 130], density: 0.45 },
-  { fs: 27, alpha: 1, speed: [130, 220], density: 0.28 },
+  { fs: 10, alpha: 0.16, speed: [22, 34], gap: 30 },
+  { fs: 13, alpha: 0.28, speed: [36, 54], gap: 46 },
+  { fs: 17, alpha: 0.46, speed: [56, 82], gap: 72 },
 ] as const;
+const HEAD_KANJI: Word = { text: '天使', upright: true };
 
-type Column = { li: number; x: number; y: number; v: number; trail: string[]; pink: boolean };
-
-const pick = (t: string | string[]) => t[Math.floor(Math.random() * t.length)];
-const glyph = () => (Math.random() < 0.6 ? pick(KANA) : pick(KANJI));
-function makeTrail(n: number) {
-  const t: string[] = [];
-  while (t.length < n) {
-    const r = Math.random();
-    if (r < 0.12) t.push(...pick(WORDS).split(''));
-    else if (r < 0.135) t.push('7', '7', '7');
-    else t.push(glyph());
-  }
-  return t.slice(0, n);
+function wordsFor(variant: RainVariant): Word[] {
+  if (variant === 'angel') return ANGEL_WORDS.map((w) => ({ text: w.text, upright: !!w.upright }));
+  return PRODUCT_TERMS.map((t) => ({ text: t.toUpperCase(), upright: true }));
 }
 
-export function MatrixRain({ className }: { className?: string }) {
+function graphemes(text: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: Segmenter }).Segmenter;
+  if (Seg) return Array.from(new Seg(undefined, { granularity: 'grapheme' }).segment(text), (s) => s.segment);
+  return Array.from(text);
+}
+
+function shuffled<T>(list: T[]): T[] {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function MatrixRain({ className, variant = 'product' }: { className?: string; variant?: RainVariant }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current;
     const ctx = cv?.getContext('2d');
     if (!cv || !ctx) return;
+    const words = wordsFor(variant);
+    const root = document.documentElement;
+    const cssFamily = (name: string, fallback: string) =>
+      `${getComputedStyle(root).getPropertyValue(name).trim() || fallback}, "Noto Sans JP", "Yu Gothic", "Malgun Gothic", "Nirmala UI", "Segoe UI", sans-serif`;
+    const family =
+      variant === 'product' ? cssFamily('--font-jetbrains', 'monospace') : cssFamily('--font-inter', 'sans-serif');
+
+    let deck: Word[] = [];
+    let lastWord = '';
+    const nextWord = () => {
+      if (deck.length === 0) {
+        deck = shuffled(words);
+        if (deck[deck.length - 1]?.text === lastWord) deck.reverse();
+      }
+      const w = deck.pop()!;
+      lastWord = w.text;
+      return w;
+    };
+
+    let dpr = 1;
+    let light = false;
+    let spriteVersion = 0;
+    const measure = document.createElement('canvas').getContext('2d')!;
+    // one image per letter or word, shared by every column: new columns reuse them instead of drawing again
+    const cache = new Map<string, Sprite>();
+    const spriteFor = (text: string, li: number, tone: Tone, rotated: boolean) => {
+      const key = `${li}|${tone}|${rotated ? 1 : 0}|${text}`;
+      let s = cache.get(key);
+      if (!s) {
+        s = makeSprite(text, li, tone, rotated);
+        cache.set(key, s);
+      }
+      return s;
+    };
+
+    const makeSprite = (text: string, li: number, tone: Tone, rotated: boolean): Sprite => {
+      const fs = LAYERS[li].fs;
+      const font = `600 ${fs}px ${family}`;
+      measure.font = font;
+      const textW = Math.ceil(measure.measureText(text).width);
+      const glow = tone === 'head' && !light;
+      const pad = glow ? Math.ceil(fs * 0.6) : 2;
+      const w = (rotated ? Math.ceil(fs * 1.5) : Math.max(textW, fs)) + pad * 2;
+      const h = (rotated ? textW + 2 : Math.ceil(fs * 1.3)) + pad * 2;
+      const img = document.createElement('canvas');
+      img.width = Math.ceil(w * dpr);
+      img.height = Math.ceil(h * dpr);
+      const g = img.getContext('2d')!;
+      g.scale(dpr, dpr);
+      g.font = font;
+      g.textBaseline = 'middle';
+      const colors = light
+        ? { head: '#0B1220', trail: '#0284C7', pink: '#BE185D' }
+        : { head: '#E0F7FF', trail: '#38BDF8', pink: '#F472B6' };
+      g.fillStyle = colors[tone];
+      if (glow) {
+        g.shadowColor = 'rgba(56,189,248,0.9)';
+        g.shadowBlur = fs * 0.55;
+      }
+      if (rotated) {
+        g.translate(w / 2, h - pad - 1);
+        g.rotate(-Math.PI / 2);
+        g.textAlign = 'left';
+        g.fillText(text, 0, 0);
+      } else {
+        g.textAlign = 'center';
+        g.fillText(text, w / 2, h / 2);
+      }
+      return { img, w, h, pad };
+    };
+
+    const cellsFor = (list: Word[], li: number): Cell[] => {
+      const fs = LAYERS[li].fs;
+      const step = Math.ceil(fs * 1.3);
+      const cells: Cell[] = [];
+      list.forEach((word, k) => {
+        if (k > 0) cells.push({ text: ' ', rotated: false, h: step * 1.6, sprites: {} });
+        if (word.upright) {
+          for (const ch of graphemes(word.text)) cells.push({ text: ch, rotated: false, h: step, sprites: {} });
+        } else {
+          measure.font = `600 ${fs}px ${family}`;
+          const h = Math.ceil(measure.measureText(word.text).width) + fs;
+          cells.push({ text: word.text, rotated: true, h, sprites: {} });
+        }
+      });
+      return cells;
+    };
+
+    const newColumnWords = (): Word[] => {
+      if (variant === 'product') {
+        const list = [nextWord()];
+        if (Math.random() < 0.45) list.push(nextWord());
+        if (Math.random() < 0.18) list.unshift(HEAD_KANJI);
+        return list;
+      }
+      const list = [nextWord(), nextWord()];
+      if (Math.random() < 0.4) list.push(nextWord());
+      return list;
+    };
+
     let W = 0;
     let H = 0;
     let cols: Column[] = [];
-    let raf = 0;
-    let last = 0;
+    const fill = (col: Column, startY: number) => {
+      col.cells = cellsFor(newColumnWords(), col.li);
+      col.len = col.cells.reduce((s, c) => s + c.h, 0);
+      col.y = startY;
+      col.pink = Math.random() < 0.12;
+    };
 
     const build = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
       W = cv.clientWidth;
       H = cv.clientHeight;
       cv.width = Math.max(1, Math.round(W * dpr));
       cv.height = Math.max(1, Math.round(H * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      spriteVersion++;
       cols = [];
       LAYERS.forEach((L, li) => {
-        for (let i = 0; i < Math.ceil(W / L.fs); i++) {
-          if (Math.random() > L.density) continue;
-          cols.push({
-            li,
-            x: i * L.fs + L.fs / 2,
-            y: Math.random() * H * 1.3,
-            v: L.speed[0] + Math.random() * (L.speed[1] - L.speed[0]),
-            trail: makeTrail(6 + Math.floor(Math.random() * 20)),
-            pink: Math.random() < 0.12,
-          });
+        const offset = (L.gap / 3) * li;
+        for (let x = offset + L.gap / 2; x < W; x += L.gap) {
+          const v = L.speed[0] + Math.random() * (L.speed[1] - L.speed[0]);
+          const col: Column = { li, x: Math.round(x), y: 0, v, cells: [], len: 0, pink: false };
+          fill(col, Math.random() * (H + 200) - 100);
+          cols.push(col);
         }
       });
     };
 
+    let drawnVersion = -1;
     const draw = (dt: number) => {
-      const light = !document.documentElement.classList.contains('dark');
-      const trailC = light ? '2,132,199' : '56,189,248';
-      const pinkC = light ? '190,24,93' : '244,114,182';
-      const headC = light ? '11,18,32' : '224,247,255';
+      const isLight = !root.classList.contains('dark');
+      if (isLight !== light) {
+        light = isLight;
+        spriteVersion++;
+      }
+      if (drawnVersion !== spriteVersion) {
+        cache.clear();
+        for (const col of cols) for (const c of col.cells) c.sprites = {};
+        drawnVersion = spriteVersion;
+      }
+      const themeMul = light ? 0.8 : 1;
       ctx.clearRect(0, 0, W, H);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      let layer = -1;
       for (const col of cols) {
-        const L = LAYERS[col.li];
-        if (col.li !== layer) {
-          layer = col.li;
-          ctx.font = `700 ${L.fs}px "Noto Sans JP", "Yu Gothic", Meiryo, monospace`;
-        }
         col.y -= col.v * dt;
-        const head = Math.round(col.y / L.fs) * L.fs;
-        const n = col.trail.length;
-        if (head + n * L.fs < 0) {
-          col.y = H + Math.random() * H * 0.5;
-          col.trail = makeTrail(n);
-          continue;
-        }
-        if (Math.random() < 0.08) col.trail[1 + Math.floor(Math.random() * (n - 1))] = glyph();
-        for (let k = n - 1; k >= 0; k--) {
-          const y = head + k * L.fs;
-          if (y < -L.fs || y > H + L.fs) continue;
-          if (k === 0) {
-            ctx.shadowColor = light ? 'transparent' : 'rgba(56,189,248,0.95)';
-            ctx.shadowBlur = L.fs * 0.7;
-            ctx.fillStyle = `rgba(${headC},${L.alpha})`;
-          } else {
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = `rgba(${col.pink ? pinkC : trailC},${(L.alpha * (1 - k / n) * 0.9).toFixed(3)})`;
+        if (col.y + col.len < 0) fill(col, H + Math.random() * H * 0.25);
+        const L = LAYERS[col.li];
+        const n = col.cells.length;
+        let y = col.y;
+        for (let i = 0; i < n; i++) {
+          const cell = col.cells[i];
+          if (y > H) break;
+          if (cell.text !== ' ' && y + cell.h > 0) {
+            const tone: Tone = i === 0 ? 'head' : col.pink ? 'pink' : 'trail';
+            const s = (cell.sprites[tone] ??= spriteFor(cell.text, col.li, tone, cell.rotated));
+            ctx.globalAlpha = themeMul * L.alpha * (i === 0 ? 1 : 0.85 * Math.pow(1 - i / n, 1.25));
+            ctx.drawImage(s.img, col.x - s.w / 2, y - s.pad, s.w, s.h);
           }
-          ctx.fillText(col.trail[k], col.x, y);
+          y += cell.h;
         }
       }
-      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
     };
 
+    let raf = 0;
+    let last = 0;
     const loop = (now: number) => {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
@@ -135,8 +250,12 @@ export function MatrixRain({ className }: { className?: string }) {
 
     build();
     run();
+    // the web fonts may arrive after the first frame: draw the words again with them
+    document.fonts?.ready.then(() => {
+      spriteVersion++;
+    });
     mq.addEventListener('change', run);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    theme.observe(root, { attributes: true, attributeFilter: ['class'] });
     ro.observe(cv);
     return () => {
       cancelAnimationFrame(raf);
@@ -144,7 +263,7 @@ export function MatrixRain({ className }: { className?: string }) {
       theme.disconnect();
       ro.disconnect();
     };
-  }, []);
+  }, [variant]);
 
   return <canvas ref={ref} aria-hidden="true" className={className} />;
 }
