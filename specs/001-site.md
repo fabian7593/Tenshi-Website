@@ -44,5 +44,10 @@ theme, and stops moving when the visitor asks for reduced motion.
 
 ## Out of scope for now
 
-- A GitHub organization: the three repositories stay under the owner's account, and every README links the others.
+- A GitHub organization: the repositories stay under the owner's account.
+
+## Links between the repositories
+
+This site links both code repositories. Tenshi-Backend and Tenshi-Frontend link each other but never name this
+site, so their docs stay about the code.
 - Comments, accounts or a forum on the site.
