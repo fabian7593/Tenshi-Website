@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* Tenshi brand tokens: the same values as the app (Tenshi Frontend, specs/040-design-system.md). */
+@theme {
+  --color-fd-background: #f5f7fb;
+  --color-fd-foreground: #0b1220;
+  --color-fd-muted: #eef2f7;
+  --color-fd-muted-foreground: #526075;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0b1220;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #0b1220;
+  --color-fd-border: #dce3ec;
+  --color-fd-primary: #0369a1;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #eef2f7;
+  --color-fd-secondary-foreground: #0b1220;
+  --color-fd-accent: #e2e9f2;
+  --color-fd-accent-foreground: #0b1220;
+  --color-fd-ring: #0369a1;
+  --font-display: var(--font-unbounded), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --tenshi-logo: #0284c7;
+  --tenshi-glow: rgb(56 189 248 / 0.55);
+  --tenshi-halo: rgb(14 165 233 / 0.18);
+  --tenshi-pink: #be185d;
+}
+
+.dark {
+  --color-fd-background: #07090d;
+  --color-fd-foreground: #e6edf5;
+  --color-fd-muted: #141b26;
+  --color-fd-muted-foreground: #8d9aad;
+  --color-fd-popover: #0d1117;
+  --color-fd-popover-foreground: #e6edf5;
+  --color-fd-card: #0d1117;
+  --color-fd-card-foreground: #e6edf5;
+  --color-fd-border: #1f2836;
+  --color-fd-primary: #38bdf8;
+  --color-fd-primary-foreground: #04121c;
+  --color-fd-secondary: #141b26;
+  --color-fd-secondary-foreground: #e6edf5;
+  --color-fd-accent: #1a2331;
+  --color-fd-accent-foreground: #e6edf5;
+  --color-fd-ring: #38bdf8;
+  --tenshi-logo: #38bdf8;
+  --tenshi-glow: rgb(59 130 246 / 0.95);
+  --tenshi-halo: rgb(56 189 248 / 0.35);
+  --tenshi-pink: #f472b6;
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted: #141b26;
+  --color-fd-secondary: #141b26;
+  --color-fd-muted-foreground: #a9b5c6;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}

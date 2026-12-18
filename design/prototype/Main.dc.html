@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tenshi - Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Unbounded:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#07090D;--surface:#0D1117;--surface2:#141B26;--border:#1F2836;--text:#E6EDF5;--muted:#8D9AAD;--soft:#A9B5C6;--accent:#38BDF8;--onaccent:#04121C;--pink:#F472B6;--ok:#34D399;--logo:#38BDF8;--glow:rgb(59 130 246 / .95);--halo:rgb(56 189 248 / .35);--dot:rgb(255 255 255 / .06);--rain:#38BDF8;--rain-head:#E0F7FF;--rain-pink:#F472B6;--rain-glow:rgb(56 189 248 / .75);--word:#FFFFFF;--word-glow:rgb(255 255 255 / .35)}
+.t-light{--bg:#F5F7FB;--surface:#FFFFFF;--surface2:#EEF2F7;--border:#DCE3EC;--text:#0B1220;--muted:#526075;--soft:#3B4A5E;--accent:#0369A1;--onaccent:#FFFFFF;--pink:#BE185D;--ok:#047857;--logo:#0284C7;--glow:rgb(56 189 248 / .55);--halo:rgb(14 165 233 / .18);--dot:rgb(11 18 32 / .07);--rain:#0284C7;--rain-head:#0B1220;--rain-pink:#BE185D;--rain-glow:transparent;--word:#0B1220;--word-glow:rgb(14 165 233 / .25)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.dots{background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px}
+.lift{transition:border-color .2s,transform .2s}.lift:hover{border-color:var(--accent)!important;transform:translateY(-2px)}
+.btn{transition:filter .2s,box-shadow .2s}.btn:hover{filter:brightness(1.08);box-shadow:0 0 24px var(--halo);text-decoration:none}
+@media (prefers-reduced-motion: reduce){.lift,.btn{transition:none}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none">
+<svg viewBox="2 4 124.5 113" width="30" height="27" aria-hidden="true" style="fill: none; stroke: var(--logo); filter: drop-shadow(0 0 1px var(--glow)) drop-shadow(0 0 1.5px var(--glow))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em">TENSHI</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500">
+<a href="Docs.dc.html" style="color: var(--muted)">Docs</a>
+<a href="Learn.dc.html" style="color: var(--muted)">Learn</a>
+<a href="#modules" style="color: var(--muted)">Features</a>
+<a href="#shapes" style="color: var(--muted)">SaaS models</a>
+<a href="#roadmap" style="color: var(--muted)">Roadmap</a>
+</div>
+<div style="flex: 1 1 0"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted)">v2.1</span>
+<span style="font-size: 13px; color: var(--muted); font-weight: 600">EN · ES</span>
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="height: 40px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px Inter, sans-serif">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>{{themeName}}
+</button>
+<a href="https://github.com/fabian7593/Tenshi-Backend" aria-label="Tenshi on GitHub" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+</a>
+<a href="Docs.dc.html" class="btn" style="padding: 10px 18px; border-radius: 10px; background: var(--accent); color: var(--onaccent); font-weight: 700; font-size: 15px">Get started</a>
+</div>
+</nav>
+</header>
+
+<section class="dots" style="position: relative; overflow: hidden; border-bottom: 1px solid var(--border)">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 42% 48% at 50% 50%, rgb(0 0 0 / .14) 0%, rgb(0 0 0 / .14) 60%, #000 100%); mask-image: radial-gradient(ellipse 42% 48% at 50% 50%, rgb(0 0 0 / .14) 0%, rgb(0 0 0 / .14) 60%, #000 100%)">
+<canvas ref="{{rainRef}}" style="display: block; width: 100%; height: 100%"></canvas>
+</div>
+<div style="position: relative; max-width: 1000px; margin: 0 auto; padding: 64px 24px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<svg viewBox="2 4 124.5 113" width="176" height="160" aria-hidden="true" style="fill: none; stroke: var(--logo); filter: drop-shadow(0 0 1px var(--glow)) drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 14px var(--halo))" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: .1em; color: var(--word); text-shadow: 0 0 18px var(--word-glow)">TENSHI</span>
+<span style="font-family: 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .3em; color: var(--soft)">天使</span>
+</div>
+<h1 style="margin: 6px 0 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.12">The AI SaaS framework<span style="color: var(--pink)">.</span></h1>
+<p style="margin: 0; max-width: 700px; font-size: 19px; color: var(--soft)">Login, roles, companies, plans, payments and AI with credits are already made, as modules you turn on or off. You write only what makes your product different.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px">
+<a href="Docs.dc.html" class="btn" style="padding: 14px 24px; border-radius: 12px; background: var(--accent); color: var(--onaccent); font-weight: 700; font-size: 16px">Get started in 5 minutes</a>
+<a href="#tour" class="btn" style="padding: 14px 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>The 10-minute tour</a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 12px; border: 1px solid #1F2836; background: #05070A; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #E6EDF5">
+<span style="color: #F472B6">$</span><span>npm run tenshi init</span>
+<button type="button" onClick="{{copyInit}}" aria-label="Copy the command" style="margin-left: 8px; min-width: 64px; height: 34px; border-radius: 8px; border: 1px solid #1F2836; background: #141B26; color: #A9B5C6; font-size: 12px; cursor: pointer">{{copyLabel}}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted)">
+<span>Open source · Apache-2.0</span><span aria-hidden="true">·</span><span>TypeScript · Next.js</span><span aria-hidden="true">·</span><span>Backend 2.1 · phase 3 finishing</span>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1100px; margin: 0 auto; padding: 72px 24px">
+<div style="text-align: center; margin-bottom: 28px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">ONE TASK, THREE WAYS</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2">Run a command, write a prompt, or let an agent do it</h2>
+<p style="margin: 10px auto 0; max-width: 680px; color: var(--soft)">Every guide shows the same task three ways, so you can work by hand, with Claude Code, or hand it to an agent.</p>
+</div>
+<div style="border-radius: 16px; border: 1px solid var(--border); background: #05070A; overflow: hidden; box-shadow: 0 24px 80px -30px var(--halo)">
+<div role="tablist" aria-label="How to run it" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid #1F2836; background: #0D1117">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="padding: 9px 16px; border-radius: 9px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.label}}</button>
+</sc-for>
+<div style="flex: 1 1 0"></div>
+<span style="align-self: center; padding-right: 8px; font-size: 12px; color: #A9B5C6; font-family: 'JetBrains Mono', monospace">Set up a SaaS with AI</span>
+</div>
+<div style="padding: 26px 28px; min-height: 280px; font-family: 'JetBrains Mono', monospace; font-size: 14.5px; line-height: 1.9; color: #E6EDF5; overflow-x: auto">
+<sc-if value="{{isCmd}}" hint-placeholder-val="{{ true }}">
+<div><span style="color: #F472B6">$</span> npm run tenshi init</div>
+<div style="color: #A9B5C6">? Pick a shortcut  Basic · SaaS · <span style="color: #38BDF8">SaaS with AI</span> · One by one</div>
+<div><span style="color: #34D399">✓</span> tenshi-config.json written, one small file per environment</div>
+<div><span style="color: #34D399">✓</span> database ready · super admin created</div>
+<div><span style="color: #F472B6">$</span> npm run dev</div>
+<div style="color: #A9B5C6; white-space: pre-wrap">  Tenshi 2.1 ready · <span style="color: #38BDF8">GET /health → 200</span></div>
+</sc-if>
+<sc-if value="{{isPrompt}}" hint-placeholder-val="{{ false }}">
+<div><span style="color: #C4B5FD">&gt; /tenshi-init</span> I sell an app to bakeries. Each bakery pays every month, its team signs in, and the AI answers from its own files.</div>
+<div style="margin-top: 10px; white-space: pre-wrap"><span style="color: #38BDF8">●</span> tenshi-saas-shape    <span style="color: #A9B5C6">→ Team: one account, many companies</span></div>
+<div style="white-space: pre-wrap"><span style="color: #38BDF8">●</span> tenshi-billing-setup <span style="color: #A9B5C6">→ plans by seats, a free trial</span></div>
+<div style="white-space: pre-wrap"><span style="color: #38BDF8">●</span> tenshi-ai-setup      <span style="color: #A9B5C6">→ chat on the company files, paid with credits</span></div>
+<div style="color: #A9B5C6; margin-top: 10px">It writes the config and the plans file, and asks before anything costs money.</div>
+</sc-if>
+<sc-if value="{{isAgent}}" hint-placeholder-val="{{ false }}">
+<div style="color: #A9B5C6">tenshi-advisor · reading docs/en/BUILD-AND-SELL.md</div>
+<div style="margin-top: 6px">Plan for <span style="color: #F472B6">"bakery SaaS"</span></div>
+<div style="white-space: pre-wrap">1  Shape of the SaaS     tenshi-saas-shape      <span style="color: #34D399">done</span></div>
+<div style="white-space: pre-wrap">2  Plans and prices      tenshi-billing-setup   <span style="color: #34D399">done</span></div>
+<div style="white-space: pre-wrap">3  Payments, sandbox     tenshi-payments-setup  <span style="color: #38BDF8">running</span></div>
+<div style="white-space: pre-wrap">4  AI with credits       tenshi-ai-setup        <span style="color: #A9B5C6">next</span></div>
+<div style="white-space: pre-wrap">5  Check everything      tenshi-verify          <span style="color: #A9B5C6">next</span></div>
+<div style="color: #A9B5C6; margin-top: 6px">It never asks for a password or an API key: you write those in .env.</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="tour" style="background: var(--surface); border-block: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 999 1 560px; min-width: 0; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid #1F2836; background: #05070A; position: relative; display: grid; place-items: center; overflow: hidden">
+<svg viewBox="2 4 124.5 113" width="320" height="290" aria-hidden="true" style="position: absolute; opacity: .2; fill: none; stroke: #38BDF8; filter: drop-shadow(0 0 3px rgb(59 130 246 / .95)) drop-shadow(0 0 14px rgb(56 189 248 / .35))" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<span style="position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #38BDF8; color: #04121C; box-shadow: 0 0 40px rgb(56 189 248 / .55)"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></span>
+<span style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #E6EDF5; font-weight: 600">Tenshi in 10 minutes · coming soon on YouTube</span>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">THE TOUR</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.2">All of Tenshi in one video</h2>
+<ol style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="6">
+<li style="display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg)"><span style="font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 13px">{{c.n}}</span><span style="font-weight: 600">{{c.t}}</span></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="modules" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">BATTERIES INCLUDED</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2">Everything a SaaS needs. Already made.</h2>
+<p style="margin: 10px 0 32px; max-width: 680px; color: var(--soft)">Each part is a module you turn on or off in tenshi-config.json. Every card says whether its screens are ready or still being built.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{modules}}" as="m" hint-placeholder-count="12">
+<div class="lift" style="padding: 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 9px; border-radius: 7px; background: var(--surface2); color: var(--accent)">{{m.key}}</span>
+<span style="font-size: 11.5px; font-weight: 700; color: {{m.stColor}}">{{m.status}}</span>
+</div>
+<span style="font-weight: 700; font-size: 17px">{{m.title}}</span>
+<span style="color: var(--soft); font-size: 14.5px">{{m.text}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="shapes" style="background: var(--surface); border-block: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">SAAS MODELS</p>
+<h2 style="margin: 0 0 32px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2">Pick the shape of your SaaS. Change it later.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{shapes}}" as="s" hint-placeholder-count="4">
+<div class="lift" style="padding: 24px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 18px">{{s.title}}</span>
+<span style="color: var(--soft); font-size: 14.5px">{{s.text}}</span>
+<span style="margin-top: auto; font-size: 13px; color: var(--accent); font-weight: 600">{{s.who}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">SPEC-DRIVEN</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.2">Built spec first, documented to the last detail</h2>
+<p style="margin: 12px 0 0; color: var(--soft)">Every feature of Tenshi starts as a spec and ends with tests and docs in English and Spanish. The same method works for your own features.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<div style="padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">{{s.n}}</div>
+<div style="font-weight: 700; margin-top: 4px">{{s.t}}</div>
+<div style="font-size: 13px; color: var(--soft); margin-top: 2px">{{s.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: var(--surface); border-block: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px">
+<div>
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">LEARN</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2">From zero to senior in ten lessons</h2>
+<p style="margin: 10px 0 0; max-width: 640px; color: var(--soft)">Each lesson has a short video, the guide and the tests to study, so you can explain every part in an interview.</p>
+</div>
+<a href="Learn.dc.html" class="btn" style="padding: 12px 20px; border-radius: 12px; background: var(--accent); color: var(--onaccent); font-weight: 700">Start the course</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px">
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="10">
+<a href="Learn.dc.html" class="lift" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-decoration: none">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--surface2); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px">{{l.n}}</span>
+<span style="font-weight: 600; font-size: 14.5px; line-height: 1.35">{{l.t}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="roadmap" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">ROADMAP</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2">Built in the open, phase by phase</h2>
+<p style="margin: 10px 0 32px; max-width: 700px; color: var(--soft)">The backend 2.1 is out. The web grows in phases, and each one ends with tests, docs and a review of the real app.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="6">
+<li style="padding: 18px; border-radius: 14px; border: 1px solid {{p.bd}}; background: var(--surface); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{p.dot}}; box-shadow: 0 0 10px {{p.dot}}"></span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; color: {{p.dot}}">{{p.state}}</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">Phase {{p.n}}</span>
+<span style="font-weight: 700; font-size: 17px">{{p.t}}</span>
+<span style="color: var(--soft); font-size: 14px">{{p.d}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section style="background: var(--surface); border-block: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<div class="lift" style="padding: 26px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">Tenshi-Backend</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px">The API</span>
+<span style="color: var(--soft); font-size: 14.5px">Express, TypeORM and MariaDB or MySQL. Your code lives in src/, the framework in tenshi/.</span>
+<a href="https://github.com/fabian7593/Tenshi-Backend" style="margin-top: auto; font-weight: 600">View on GitHub →</a>
+</div>
+<div class="lift" style="padding: 26px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">Tenshi-Frontend</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px">The app</span>
+<span style="color: var(--soft); font-size: 14.5px">Next.js, React and Tailwind: sign-in, companies, plans, chat and every screen, in five languages.</span>
+<a href="https://github.com/fabian7593/Tenshi-Frontend" style="margin-top: auto; font-weight: 600">View on GitHub →</a>
+</div>
+<div class="lift" style="padding: 26px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">Tenshi-Website</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px">This site</span>
+<span style="color: var(--soft); font-size: 14.5px">The docs of both repos, the course and the changelog. Docs for agents too: llms.txt and every page as Markdown.</span>
+<a href="https://github.com/fabian7593/Tenshi-Website" style="margin-top: auto; font-weight: 600">View on GitHub →</a>
+</div>
+</div>
+</section>
+
+<footer class="dots">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 38px; line-height: 1.15">Start in three commands</h2>
+<p style="margin: 12px 0 0; color: var(--soft)">Node.js 22.13+ and MariaDB 11.7+ or MySQL 8+. What changed in each version is in the changelog.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: 20px 22px; border-radius: 14px; border: 1px solid #1F2836; background: #05070A; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #E6EDF5; overflow-x: auto">
+<div><span style="color: #F472B6">$</span> git clone …/Tenshi-Backend.git my-app &amp;&amp; npm ci</div>
+<div><span style="color: #F472B6">$</span> npm run tenshi init</div>
+<div><span style="color: #F472B6">$</span> npm run dev</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: .08em">TENSHI <span style="font-family: 'Noto Sans JP', sans-serif; color: var(--pink); font-weight: 500">天使</span></span>
+<a href="Docs.dc.html" style="color: var(--muted)">Docs</a>
+<a href="Learn.dc.html" style="color: var(--muted)">Learn</a>
+<a href="#roadmap" style="color: var(--muted)">Roadmap</a>
+<a href="Docs.dc.html" style="color: var(--muted)">Changelog</a>
+<a href="Docs.dc.html" style="color: var(--muted)">llms.txt</a>
+<span style="flex: 1 1 0"></span>
+<span style="color: var(--muted)">Apache-2.0 · v2.1</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'cmd', theme: null, copied: false }; this.setRainCanvas = (el) => { this.canvas = el; }; }
+  componentDidMount() { this.startRain(); }
+  componentDidUpdate() { if (this.mq && this.mq.matches && this.drawRain) this.drawRain(0); }
+  componentWillUnmount() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.ro) this.ro.disconnect();
+    if (this.mq && this.onMq) this.mq.removeEventListener('change', this.onMq);
+  }
+  startRain() {
+    const cv = this.canvas; if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ';
+    const WORDS = ['愛', '天使', '勝利', '忍耐', '闘志', '希望', '勇気', '夢', '光', '力', '信念', '感謝', '平和', '幸運', '成功', '未来', '心', '魂', '自由', '調和', '創造', '絆', '努力', '喜', '情熱', '無限', '輝', '知恵'];
+    const KANJI = WORDS.join('');
+    try { if (document.fonts) document.fonts.load('700 24px "Noto Sans JP"', KANA + KANJI + '7'); } catch (e) {}
+    // three depths: far (small, dim, slow), middle, near (big, bright, fast)
+    const LAYERS = [
+      { fs: 11, alpha: 0.3, speed: [40, 75], density: 0.6 },
+      { fs: 17, alpha: 0.6, speed: [75, 130], density: 0.45 },
+      { fs: 27, alpha: 1, speed: [130, 220], density: 0.28 }
+    ];
+    const pick = (t) => t[Math.floor(Math.random() * t.length)];
+    const glyph = () => (Math.random() < 0.6 ? pick(KANA) : pick(KANJI));
+    const makeTrail = (n) => {
+      const t = [];
+      while (t.length < n) {
+        const r = Math.random();
+        if (r < 0.12) t.push(...pick(WORDS).split(''));
+        else if (r < 0.135) t.push('7', '7', '7');
+        else t.push(glyph());
+      }
+      return t.slice(0, n);
+    };
+    let W = 0, H = 0, cols = [];
+    const build = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = [];
+      LAYERS.forEach((L, li) => {
+        for (let i = 0; i < Math.ceil(W / L.fs); i++) {
+          if (Math.random() > L.density) continue;
+          cols.push({ li, x: i * L.fs + L.fs / 2, y: Math.random() * H * 1.3, v: L.speed[0] + Math.random() * (L.speed[1] - L.speed[0]), trail: makeTrail(6 + Math.floor(Math.random() * 20)), pink: Math.random() < 0.12 });
+        }
+      });
+    };
+    const draw = (dt) => {
+      const light = this.rainTheme === 'light';
+      const trailC = light ? [2, 132, 199] : [56, 189, 248];
+      const pinkC = light ? [190, 24, 93] : [244, 114, 182];
+      const headC = light ? [11, 18, 32] : [224, 247, 255];
+      const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      let layer = -1;
+      for (const col of cols) {
+        const L = LAYERS[col.li];
+        if (col.li !== layer) { layer = col.li; ctx.font = '700 ' + L.fs + 'px "Noto Sans JP", "Yu Gothic", Meiryo, monospace'; }
+        col.y -= col.v * dt;
+        const head = Math.round(col.y / L.fs) * L.fs; // jumps cell by cell, like the film
+        const n = col.trail.length;
+        if (head + n * L.fs < 0) { col.y = H + Math.random() * H * 0.5; col.trail = makeTrail(n); continue; }
+        if (Math.random() < 0.08) col.trail[1 + Math.floor(Math.random() * (n - 1))] = glyph();
+        for (let k = n - 1; k >= 0; k--) {
+          const y = head + k * L.fs;
+          if (y < -L.fs || y > H + L.fs) continue;
+          if (k === 0) {
+            ctx.shadowColor = light ? 'rgba(0,0,0,0)' : 'rgba(56,189,248,0.95)'; ctx.shadowBlur = L.fs * 0.7;
+            ctx.fillStyle = rgba(headC, L.alpha);
+          } else {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = rgba(col.pink ? pinkC : trailC, L.alpha * (1 - k / n) * 0.9);
+          }
+          ctx.fillText(col.trail[k], col.x, y);
+        }
+      }
+      ctx.shadowBlur = 0;
+    };
+    this.drawRain = draw;
+    let last = 0;
+    const loop = (now) => { const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; draw(dt); this.raf = requestAnimationFrame(loop); };
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const run = () => {
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = null; last = 0;
+      if (this.mq.matches) draw(0); else this.raf = requestAnimationFrame(loop);
+    };
+    this.onMq = run; this.mq.addEventListener('change', this.onMq);
+    build();
+    this.ro = new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== H) { build(); if (this.mq.matches) draw(0); } });
+    this.ro.observe(cv);
+    run();
+  }
+  renderVals() {
+    const theme = this.state.theme ?? this.props.theme ?? 'dark';
+    const tab = this.state.tab;
+    this.rainTheme = theme;
+    const tabs = [['cmd', 'Command'], ['prompt', 'Prompt'], ['agent', 'Agent']].map(([id, label]) => {
+      const sel = tab === id;
+      return { label, sel: sel ? 'true' : 'false', bg: sel ? '#141B26' : 'transparent', fg: sel ? '#38BDF8' : '#A9B5C6', bd: sel ? '#38BDF8' : '#1F2836', pick: () => this.setState({ tab: id }) };
+    });
+    const ready = 'var(--ok)', building = 'var(--accent)', later = 'var(--muted)';
+    const PH = { done: ['DONE', 'var(--ok)'], now: ['FINISHING', 'var(--accent)'], started: ['STARTED', 'var(--pink)'], next: ['NEXT', 'var(--muted)'] };
+    const phase = (n, t, d, s) => ({ n, t, d, state: PH[s][0], dot: PH[s][1], bd: s === 'now' ? 'var(--accent)' : 'var(--border)' });
+    return {
+      rootClass: 't-' + theme,
+      themeName: theme === 'dark' ? 'Dark' : 'Light',
+      themeLabel: theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      copyInit: () => { try { navigator.clipboard.writeText('npm run tenshi init'); } catch (e) {} this.setState({ copied: true }); },
+      rainRef: this.setRainCanvas,
+      tabs, isCmd: tab === 'cmd', isPrompt: tab === 'prompt', isAgent: tab === 'agent',
+      chapters: [
+        { n: '01', t: 'What Tenshi is and what it already does' },
+        { n: '02', t: 'The shape of your SaaS: person, team or agency' },
+        { n: '03', t: 'Plans, prices and payments' },
+        { n: '04', t: 'AI with credits, without losing money' },
+        { n: '05', t: 'Commands, prompts and agents' },
+        { n: '06', t: 'Go live' }
+      ],
+      modules: [
+        { key: 'auth', title: 'Accounts and 2FA', text: 'Sign-up, login, sessions, OAuth and codes from an app.', status: 'Ready', stColor: ready },
+        { key: 'roles', title: 'Roles and permissions', text: 'Levels, and nobody manages a role at or above their own.', status: 'Ready', stColor: ready },
+        { key: 'organizations', title: 'Companies and agencies', text: 'Tenant isolation that fails closed, seats, brands and domains.', status: 'Ready', stColor: ready },
+        { key: 'billing', title: 'Plans and coupons', text: 'Prices, trials, coupons, plan changes and business metrics.', status: 'Ready', stColor: ready },
+        { key: 'payments', title: 'Payments', text: 'Stripe, PayPal, Tilopay or manual, without double charges.', status: 'Ready', stColor: ready },
+        { key: 'credits', title: 'AI credits', text: 'A wallet, packs and rates, with margin rules so AI never costs you money.', status: 'Ready', stColor: ready },
+        { key: 'ai', title: 'Chat and agents', text: 'Models by level, chat on your own files, agents that resume.', status: 'Phase 3 · finishing', stColor: building },
+        { key: 'rag', title: 'Search with citations', text: 'Embeddings, hybrid search and answers that cite their source.', status: 'Phase 3 · finishing', stColor: building },
+        { key: 'guardrails', title: 'Guardrails', text: 'The OWASP LLM Top 10, and an AI that never invents your prices.', status: 'Phase 3 · finishing', stColor: building },
+        { key: 'reports', title: 'Reports and schedules', text: 'Questions in words, dashboards, Excel, PDF and PowerPoint.', status: 'Phase 3 · finishing', stColor: building },
+        { key: 'mcp', title: 'MCP, webhooks and jobs', text: 'Plug Tenshi into any agent; signed webhooks and durable jobs.', status: 'Screens in phase 4', stColor: later },
+        { key: 'i18n', title: 'Five languages', text: 'English, Spanish, Portuguese, Japanese and Chinese.', status: 'Ready', stColor: ready }
+      ],
+      shapes: [
+        { title: 'Personal', text: 'One person signs in and pays for themself.', who: 'Like a writing or notes app' },
+        { title: 'Team', text: 'One account owns many companies and invites its team.', who: 'Like a project tool' },
+        { title: 'Agency', text: 'An agency gives each client a workspace under its brand.', who: 'Like a marketing platform' },
+        { title: 'Brands', text: 'One company runs several brands of its own.', who: 'Like a group of stores' }
+      ],
+      steps: [
+        { n: '01', t: 'Constitution', d: 'The rules that never change' },
+        { n: '02', t: 'Spec', d: 'What and why' },
+        { n: '03', t: 'Plan', d: 'How, step by step' },
+        { n: '04', t: 'Code', d: 'Small, readable layers' },
+        { n: '05', t: 'Tests', d: 'Unit, e2e, security' },
+        { n: '06', t: 'Docs', d: 'English and Spanish' }
+      ],
+      lessons: [
+        { n: '1', t: 'Layers and a request from end to end' },
+        { n: '2', t: 'Modules and the generator' },
+        { n: '3', t: 'Auth, roles and permissions' },
+        { n: '4', t: 'Transactions and concurrency' },
+        { n: '5', t: 'Multi-tenant' },
+        { n: '6', t: 'Payments and reconciliation' },
+        { n: '7', t: 'Cache' },
+        { n: '8', t: 'Queue and agents' },
+        { n: '9', t: 'RAG and embeddings' },
+        { n: '10', t: 'Guardrails, MCP and evals' }
+      ],
+      phases: [
+        phase('0', 'Specification', 'Specs, design system and the visual direction.', 'done'),
+        phase('1', 'Foundation', 'Sign-in, themes, languages, account, roles, the generator and the skills.', 'done'),
+        phase('2', 'SaaS', 'Companies and agencies, plans, coupons, payments and credits.', 'done'),
+        phase('3', 'AI', 'Chat on your files, agents, prompts, usage and margins, an honest AI.', 'now'),
+        phase('4', 'Platform operations', 'Webhooks, jobs, uploads, imports, notifications, MCP servers, logs and email.', 'next'),
+        phase('5', 'Launch', 'This site, the videos and a Claude Code plugin with the skills of both repos.', 'started')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

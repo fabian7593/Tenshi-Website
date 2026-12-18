@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tenshi - Learn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Unbounded:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#07090D;--surface:#0D1117;--surface2:#141B26;--border:#1F2836;--text:#E6EDF5;--muted:#8D9AAD;--soft:#A9B5C6;--accent:#38BDF8;--onaccent:#04121C;--pink:#F472B6;--ok:#34D399;--logo:#38BDF8;--glow:rgb(59 130 246 / .95);--halo:rgb(56 189 248 / .35);--dot:rgb(255 255 255 / .06);--rain:#38BDF8;--rain-head:#E0F7FF;--rain-pink:#F472B6;--rain-glow:rgb(56 189 248 / .75);--word:#FFFFFF;--word-glow:rgb(255 255 255 / .35)}
+.t-light{--bg:#F5F7FB;--surface:#FFFFFF;--surface2:#EEF2F7;--border:#DCE3EC;--text:#0B1220;--muted:#526075;--soft:#3B4A5E;--accent:#0369A1;--onaccent:#FFFFFF;--pink:#BE185D;--ok:#047857;--logo:#0284C7;--glow:rgb(56 189 248 / .55);--halo:rgb(14 165 233 / .18);--dot:rgb(11 18 32 / .07);--rain:#0284C7;--rain-head:#0B1220;--rain-pink:#BE185D;--rain-glow:transparent;--word:#0B1220;--word-glow:rgb(14 165 233 / .25)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.row{transition:border-color .2s,background .2s}.row:hover{border-color:var(--accent)!important}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.row{transition:none}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="border-bottom: 1px solid var(--border)">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--text)">
+<svg viewBox="2 4 124.5 113" width="28" height="25" aria-hidden="true" style="fill: none; stroke: var(--logo); filter: drop-shadow(0 0 1px var(--glow)) drop-shadow(0 0 1.5px var(--glow))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em">TENSHI</span>
+<span style="font-size: 14px; color: var(--muted)">Learn</span>
+</a>
+<div style="flex: 1 1 0"></div>
+<a href="Docs.dc.html" style="font-size: 14px; font-weight: 600; color: var(--muted)">Docs</a>
+<a href="https://github.com/fabian7593/Tenshi-Backend" style="font-size: 14px; font-weight: 600; color: var(--muted)">GitHub</a>
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="height: 38px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px Inter, sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>{{themeName}}</button>
+</nav>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 36px 24px 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="min-width: 0">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--pink)">FREE COURSE · 10 LESSONS</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.2">Learn Tenshi, from a request to agents</h1>
+</div>
+<div style="flex: 0 1 340px; min-width: 240px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--soft)"><span>Your progress</span><span style="font-family: 'JetBrains Mono', monospace; color: var(--accent)">{{doneCount}} / 10</span></div>
+<div role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{doneCount}}" style="margin-top: 8px; height: 8px; border-radius: 999px; background: var(--surface2); overflow: hidden"><div style="height: 100%; width: {{pct}}; background: var(--accent); border-radius: 999px"></div></div>
+<div style="margin-top: 6px; font-size: 12px; color: var(--muted)">Saved in this browser. No account needed.</div>
+</div>
+</section>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid #1F2836; background: #05070A; position: relative; display: grid; place-items: center; overflow: hidden">
+<svg viewBox="2 4 124.5 113" width="300" height="272" aria-hidden="true" style="position: absolute; opacity: .18; fill: none; stroke: #38BDF8; filter: drop-shadow(0 0 3px rgb(59 130 246 / .95)) drop-shadow(0 0 14px rgb(56 189 248 / .35))" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<button type="button" aria-label="Play the lesson" style="position: relative; width: 80px; height: 80px; border-radius: 50%; border: none; background: #38BDF8; color: #04121C; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 40px rgb(56 189 248 / .55)"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></button>
+<span style="position: absolute; left: 20px; top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #38BDF8">Lesson {{cur.n}}</span>
+<span style="position: absolute; left: 20px; bottom: 16px; font-size: 14px; font-weight: 600; color: #E6EDF5">{{cur.t}} · video coming soon</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.25">{{cur.n}}. {{cur.t}}</h2>
+<button type="button" onClick="{{toggleDone}}" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--accent); background: {{doneBg}}; color: {{doneFg}}; font: 700 14px Inter, sans-serif; cursor: pointer">{{doneLabel}}</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">READ</div>
+<div style="margin-top: 8px; font-weight: 600">{{cur.guide}}</div>
+<a href="Docs.dc.html" style="display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600">Open the guide →</a>
+</div>
+<div style="padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">STUDY THE TESTS</div>
+<div style="margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); word-break: break-all">{{cur.t1}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); word-break: break-all">{{cur.t2}}</div>
+</div>
+<div style="padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">THEN YOU CAN EXPLAIN</div>
+<div style="margin-top: 8px; color: var(--soft)">{{cur.x}}</div>
+</div>
+</div>
+</main>
+
+<aside style="flex: 1 1 320px; min-width: 0; max-width: 420px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface)">
+<div style="padding: 4px 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted)">THE TEN LESSONS</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="10">
+<li><button type="button" class="row" onClick="{{l.pick}}" aria-current="{{l.current}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: var(--text); font: 600 14px Inter, sans-serif; text-align: left; cursor: pointer">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: {{l.badgeBg}}; color: {{l.badgeFg}}; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{l.badge}}</span>
+<span style="flex: 1 1 0; line-height: 1.35">{{l.t}}</span>
+</button></li>
+</sc-for>
+</ol>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cur: 2, done: [0, 1], theme: null }; }
+  renderVals() {
+    const L = [
+      ['Layers and a request from end to end', 'Layers and a request', 'AuthAndCrud.e2e.test.ts', 'GenericController.test.ts', 'What each layer does and where a validation error is born.'],
+      ['Modules and the generator', 'Modules and the generator', 'ModuleGenerator.e2e.test.ts', 'SpecGenerator.e2e.test.ts', 'Why a module is one declaration, and why we generate instead of copy and paste.'],
+      ['Auth, roles and permissions', 'Authentication, 2FA, Roles and permissions', 'RbacSessions.e2e.test.ts', 'TwoFactor.e2e.test.ts', 'JWT and sessions, one role per user, and anti-escalation.'],
+      ['Transactions and concurrency', 'Transactions and concurrency', 'Transactions.test.ts', 'TransactionScope.test.ts', 'Atomicity, savepoints, deadlock retry and row locks.'],
+      ['Multi-tenant', 'Multi-tenant', 'Organizations.e2e.test.ts', 'Tenancy.test.ts', 'Tenant isolation that fails closed.'],
+      ['Payments and reconciliation', 'Billing, Payments', 'Payments.e2e.test.ts', 'BillingPlans.e2e.test.ts', 'Idempotency keys, the unknown state, proration and coupons.'],
+      ['Cache', 'Cache', 'Cache.e2e.test.ts', 'Cache.test.ts', 'Tags, single-flight, ETag and invalidation between processes.'],
+      ['Queue and agents', 'Queue and jobs, AI and agents, AI credits', 'JobQueue.test.ts', 'AgentRuns.e2e.test.ts', 'Leases, retries, resumable runs and the credit ledger.'],
+      ['RAG and embeddings', 'Embeddings, RAG and semantic matching', 'Rag.e2e.test.ts', 'Embeddings.e2e.test.ts', 'Vectors, hybrid search, RRF and citations.'],
+      ['Guardrails, MCP and evals', 'Guardrails, MCP, Prompts and evals', 'OwaspLlmTop10.test.ts', 'Mcp.e2e.test.ts', 'Prompt injection defenses, human approval and measuring AI quality.']
+    ];
+    const { cur, done } = this.state;
+    const theme = this.state.theme ?? this.props.theme ?? 'dark';
+    const isDone = done.includes(cur);
+    const c = L[cur];
+    return {
+      rootClass: 't-' + theme,
+      themeName: theme === 'dark' ? 'Dark' : 'Light',
+      themeLabel: theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      cur: { n: String(cur + 1), t: c[0], guide: c[1], t1: c[2], t2: c[3], x: c[4] },
+      doneCount: String(done.length), pct: (done.length * 10) + '%',
+      doneLabel: isDone ? 'Completed' : 'Mark as completed',
+      doneBg: isDone ? 'var(--accent)' : 'transparent', doneFg: isDone ? 'var(--onaccent)' : 'var(--accent)',
+      toggleDone: () => this.setState({ done: isDone ? done.filter((i) => i !== cur) : done.concat(cur) }),
+      lessons: L.map((l, i) => {
+        const d = done.includes(i), here = i === cur;
+        return {
+          t: l[0], badge: d ? '✓' : String(i + 1), current: here ? 'step' : 'false',
+          bd: here ? 'var(--accent)' : 'var(--border)', bg: here ? 'var(--surface2)' : 'transparent',
+          badgeBg: d ? 'var(--ok)' : 'var(--surface2)', badgeFg: d ? 'var(--onaccent)' : 'var(--accent)',
+          pick: () => this.setState({ cur: i })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

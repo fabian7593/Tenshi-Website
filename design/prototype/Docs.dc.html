@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tenshi docs - Plans and prices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Unbounded:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#07090D;--surface:#0D1117;--surface2:#141B26;--border:#1F2836;--text:#E6EDF5;--muted:#8D9AAD;--soft:#A9B5C6;--accent:#38BDF8;--onaccent:#04121C;--pink:#F472B6;--ok:#34D399;--logo:#38BDF8;--glow:rgb(59 130 246 / .95);--halo:rgb(56 189 248 / .35);--dot:rgb(255 255 255 / .06);--rain:#38BDF8;--rain-head:#E0F7FF;--rain-pink:#F472B6;--rain-glow:rgb(56 189 248 / .75);--word:#FFFFFF;--word-glow:rgb(255 255 255 / .35)}
+.t-light{--bg:#F5F7FB;--surface:#FFFFFF;--surface2:#EEF2F7;--border:#DCE3EC;--text:#0B1220;--muted:#526075;--soft:#3B4A5E;--accent:#0369A1;--onaccent:#FFFFFF;--pink:#BE185D;--ok:#047857;--logo:#0284C7;--glow:rgb(56 189 248 / .55);--halo:rgb(14 165 233 / .18);--dot:rgb(11 18 32 / .07);--rain:#0284C7;--rain-head:#0B1220;--rain-pink:#BE185D;--rain-glow:transparent;--word:#0B1220;--word-glow:rgb(14 165 233 / .25)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.side a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:14px}.side a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.act{transition:border-color .2s}.act:hover{border-color:var(--accent)!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.act{transition:none}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid var(--border); background: var(--bg)">
+<nav style="max-width: 1360px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--text)">
+<svg viewBox="2 4 124.5 113" width="28" height="25" aria-hidden="true" style="fill: none; stroke: var(--logo); filter: drop-shadow(0 0 1px var(--glow)) drop-shadow(0 0 1.5px var(--glow))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M24.2 7.2H93M98.5 7.2h8.3M24.2 7.2 5.5 35.2M106.8 7.2l16.4 28M5.5 35.2h28.8M43.2 35.2h58.1M107.2 35.2h16M24.2 7.2l19 28L64.5 7.2 84 35.2l22.8-28M5.5 35.2l41.3 54.8M51.3 96.6l11.9 16.9M123.2 35.2l-60 78.3M43.2 35.2l20 78.3M84 35.2l-4.3 16.8M78.3 59.2l-15.1 54.3"></path></svg>
+<span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em">TENSHI</span>
+<span style="font-size: 14px; color: var(--muted)">Docs</span>
+</a>
+<label style="flex: 1 1 280px; max-width: 460px; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search the docs</span>
+<input type="search" placeholder="Search the docs, or ask AI" style="flex: 1 1 0; min-width: 0; border: none; background: transparent; color: var(--text); font: inherit; outline: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border)">Ctrl K</span>
+</label>
+<div style="flex: 1 1 0"></div>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted)">Version
+<select style="padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px Inter, sans-serif"><option>2.1 (latest)</option><option>Next · phase 3</option></select>
+</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted)">Language
+<select style="padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px Inter, sans-serif"><option>English</option><option>Español</option></select>
+</label>
+<a href="Learn.dc.html" style="font-size: 14px; font-weight: 600">Learn</a>
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="height: 38px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px Inter, sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>{{themeName}}</button>
+</nav>
+</header>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 40px">
+
+<aside class="side" style="flex: 1 1 240px; max-width: 280px; padding: 28px 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface)">
+<span style="flex: 1 1 0; text-align: center; padding: 6px; border-radius: 7px; background: var(--surface2); color: var(--accent); font-size: 13px; font-weight: 600">Backend</span>
+<span style="flex: 1 1 0; text-align: center; padding: 6px; border-radius: 7px; color: var(--muted); font-size: 13px; font-weight: 600">Web</span>
+</div>
+<div><div style="padding: 0 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">START HERE</div>
+<a href="#top">Build your SaaS and sell it</a><a href="#top">What you can build</a><a href="#top">Getting started</a><a href="Learn.dc.html">Learning path</a></div>
+<div><div style="padding: 0 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">SET IT UP</div>
+<a href="#top">Shape of your product</a><a href="#top">The skills</a>
+<a href="#top" style="background: var(--surface2); color: var(--accent); font-weight: 600">Plans and prices</a>
+<a href="#top">Payments sandbox</a><a href="#top">Configuration</a><a href="#top">Deployment</a></div>
+<div><div style="padding: 0 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--pink)">MODULES</div>
+<a href="#top">Billing</a><a href="#top">Payments</a><a href="#top">AI credits</a><a href="#top">AI and agents</a><a href="#top">Multi-tenant</a><a href="#top">Guardrails</a></div>
+</aside>
+
+<main id="top" style="flex: 999 1 560px; min-width: 0; max-width: 780px; padding: 32px 0 64px">
+<div style="font-size: 13px; color: var(--muted)">Docs <span aria-hidden="true">/</span> Set it up <span aria-hidden="true">/</span> <span style="color: var(--text)">Plans and prices</span></div>
+<h1 style="margin: 12px 0 8px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.2">Plans and prices</h1>
+<p style="margin: 0; font-size: 18px; color: var(--soft)">Create the plans of your SaaS, their prices, trials and coupons, in one file the database reads.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px">
+<button type="button" class="act" onClick="{{copyPage}}" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px Inter, sans-serif; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>{{copyLabel}}</button>
+<a href="#top" class="act" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600">Open in Claude</a>
+<a href="#top" class="act" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600">Edit on GitHub</a>
+</div>
+
+<div style="display: flex; gap: 16px; align-items: center; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 32px">
+<div style="flex: none; width: 132px; aspect-ratio: 16 / 9; border-radius: 9px; background: #05070A; display: grid; place-items: center; border: 1px solid #1F2836"><svg width="26" height="26" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></div>
+<div><div style="font-weight: 700">Watch: plans and prices</div><div style="font-size: 14px; color: var(--muted)">A short video of this page. Coming soon on YouTube.</div></div>
+</div>
+
+<h2 id="how" style="margin: 0 0 6px; font-size: 24px">Set it up</h2>
+<p style="margin: 0 0 16px; color: var(--soft)">The same step three ways. Pick the one you like: they write the same files.</p>
+<div style="border-radius: 14px; border: 1px solid #1F2836; background: #05070A; overflow: hidden">
+<div role="tablist" aria-label="How to run it" style="display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid #1F2836; background: #0D1117">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="padding: 8px 14px; border-radius: 8px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 20px 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; overflow-x: auto; color: #E6EDF5">
+<sc-if value="{{isCmd}}" hint-placeholder-val="{{ true }}">
+<div style="color: #8D9AAD"># your plans, prices and coupons, like automation/specs/plans.example.json</div>
+<div><span style="color: #F472B6">$</span> npm run tenshi plans -- apply</div>
+</sc-if>
+<sc-if value="{{isPrompt}}" hint-placeholder-val="{{ false }}">
+<div><span style="color: #C4B5FD">&gt; /tenshi-billing-setup</span> Three plans by number of people, with a 14-day trial.</div>
+<div style="color: #8D9AAD">It asks what grows when a customer grows, then writes the plans file.</div>
+</sc-if>
+<sc-if value="{{isAgent}}" hint-placeholder-val="{{ false }}">
+<div style="color: #8D9AAD">tenshi-advisor runs tenshi-billing-setup, applies the plans in the sandbox and checks them with tenshi-verify.</div>
+</sc-if>
+</div>
+</div>
+
+<h2 id="choose" style="margin: 36px 0 10px; font-size: 24px">Which one do I choose?</h2>
+<div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border)">
+<table style="width: 100%; border-collapse: collapse; font-size: 14.5px">
+<thead><tr style="background: var(--surface); text-align: left"><th style="padding: 12px 14px">Your SaaS</th><th style="padding: 12px 14px">Charge</th><th style="padding: 12px 14px">Key</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid var(--border)"><td style="padding: 12px 14px">Grows with the team</td><td style="padding: 12px 14px; color: var(--soft)">Per person (seats)</td><td style="padding: 12px 14px; font-family: 'JetBrains Mono', monospace; color: var(--accent)">SEATS</td></tr>
+<tr style="border-top: 1px solid var(--border)"><td style="padding: 12px 14px">Grows with usage</td><td style="padding: 12px 14px; color: var(--soft)">By size, with limits</td><td style="padding: 12px 14px; font-family: 'JetBrains Mono', monospace; color: var(--accent)">PLANS.*</td></tr>
+<tr style="border-top: 1px solid var(--border)"><td style="padding: 12px 14px">Uses AI that costs you</td><td style="padding: 12px 14px; color: var(--soft)">Credits in packs</td><td style="padding: 12px 14px; font-family: 'JetBrains Mono', monospace; color: var(--accent)">CREDITS.*</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="margin-top: 28px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); display: flex; gap: 12px">
+<span style="color: var(--pink); font-weight: 700">Note</span>
+<span style="color: var(--soft)">Prices are never written in the code: they live in the database, so you change them without a release.</span>
+</div>
+
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#top" class="act" style="flex: 1 1 240px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); color: var(--text)"><div style="font-size: 13px; color: var(--muted)">Previous</div><div style="font-weight: 700">The skills</div></a>
+<a href="#top" class="act" style="flex: 1 1 240px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); color: var(--text); text-align: right"><div style="font-size: 13px; color: var(--muted)">Next</div><div style="font-weight: 700">Payments sandbox</div></a>
+</div>
+</main>
+
+<aside style="flex: 1 1 200px; max-width: 240px; padding: 32px 0; display: flex; flex-direction: column; gap: 18px; font-size: 14px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted)">ON THIS PAGE</div>
+<a href="#how" style="color: var(--accent)">Set it up</a>
+<a href="#choose" style="color: var(--muted)">Which one do I choose?</a>
+<a href="#top" style="color: var(--muted)">Coupons and trials</a>
+<a href="#top" style="color: var(--muted)">Change a plan</a>
+<div style="margin-top: 10px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface)">
+<div style="font-weight: 700">Ask AI about this page</div>
+<div style="color: var(--muted); margin-top: 4px">Answers come only from these docs.</div>
+</div>
+<div style="padding: 14px; border-radius: 12px; border: 1px solid var(--border)">
+<div style="font-weight: 700">Was this useful?</div>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button type="button" class="act" style="flex: 1 1 0; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px Inter, sans-serif; cursor: pointer">Yes</button>
+<button type="button" class="act" style="flex: 1 1 0; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px Inter, sans-serif; cursor: pointer">No</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'cmd', copied: false, theme: null }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const theme = this.state.theme ?? this.props.theme ?? 'dark';
+    const tabs = [['cmd', 'Command'], ['prompt', 'Prompt'], ['agent', 'Agent']].map(([id, label]) => {
+      const sel = tab === id;
+      return { label, sel: sel ? 'true' : 'false', bg: sel ? '#141B26' : 'transparent', fg: sel ? '#38BDF8' : '#8D9AAD', bd: sel ? '#38BDF8' : '#1F2836', pick: () => this.setState({ tab: id }) };
+    });
+    return {
+
+      rootClass: 't-' + theme,
+      themeName: theme === 'dark' ? 'Dark' : 'Light',
+      themeLabel: theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      tabs, isCmd: tab === 'cmd', isPrompt: tab === 'prompt', isAgent: tab === 'agent',
+      copyLabel: this.state.copied ? 'Copied as Markdown' : 'Copy page as Markdown',
+      copyPage: () => this.setState({ copied: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

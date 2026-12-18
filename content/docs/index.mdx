@@ -1,0 +1,42 @@
+---
+title: Tenshi documentation
+description: The AI SaaS framework. These docs cover version 2.1, the first one published here.
+---
+
+Tenshi gives you the parts every SaaS needs, already made: accounts and 2FA, roles, companies and agencies, plans,
+payments, AI with credits and the screens for all of it. You write only what makes your product different.
+
+<Callout title="Docs start at 2.1">
+  Version 2.1 is the first version documented on this site. Nothing older is published, and there is no upgrade path
+  from older versions.
+</Callout>
+
+## Where the docs come from
+
+This site does not keep its own copy of the docs. At build time it reads the `docs/en` and `docs/es` folders of the
+two code repositories, so a page here always matches the code it describes.
+
+<Cards>
+  <Card title="Tenshi Backend" href="https://github.com/fabian7593/Tenshi-Backend">
+    The API: modules, the generator, the skills and the learning path.
+  </Card>
+  <Card title="Tenshi Frontend" href="https://github.com/fabian7593/Tenshi-Frontend">
+    The app: templates, every screen, the backend-for-frontend and its security.
+  </Card>
+  <Card title="Roadmap" href="/docs/roadmap">
+    What is done, what is being finished and what comes next.
+  </Card>
+  <Card title="Videos" href="/docs/videos">
+    The tour, the course and the shorts, and how each one is made.
+  </Card>
+</Cards>
+
+## Three ways to do every task
+
+Every guide shows the same task three ways:
+
+- **Command**: you run it yourself, for example `npm run tenshi init`.
+- **Prompt**: you ask Claude Code with a skill, for example `/tenshi-init`.
+- **Agent**: `tenshi-advisor` plans the steps and runs the skills for you.
+
+None of them asks you for a password or an API key: you write those in your `.env` file.
