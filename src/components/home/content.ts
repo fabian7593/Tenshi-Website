@@ -9,7 +9,6 @@ import type { Text } from '@/lib/i18n';
 export type ModuleStatus = 'ready' | 'building' | 'later';
 
 const READY: Text = { en: 'Ready', es: 'Listo' };
-const FINISHING: Text = { en: 'Phase 3 · finishing', es: 'Fase 3 · terminando' };
 
 export const MODULES: { key: string; title: Text; text: Text; status: ModuleStatus; label: Text }[] = [
   {
@@ -79,8 +78,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
       en: 'Models by level that pass an exam, chat on your own files, agents that resume.',
       es: 'Modelos por nivel que pasan un examen, chat sobre tus propios archivos, agentes que se reanudan.',
     },
-    status: 'building',
-    label: FINISHING,
+    status: 'ready',
+    label: READY,
   },
   {
     key: 'rag',
@@ -89,8 +88,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
       en: 'Embeddings, hybrid search and answers that cite their source.',
       es: 'Embeddings, búsqueda híbrida y respuestas que citan su fuente.',
     },
-    status: 'building',
-    label: FINISHING,
+    status: 'ready',
+    label: READY,
   },
   {
     key: 'guardrails',
@@ -99,8 +98,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
       en: 'The OWASP LLM Top 10 of 2026, and an AI that never invents your prices.',
       es: 'El OWASP LLM Top 10 de 2026, y una IA que nunca inventa tus precios.',
     },
-    status: 'building',
-    label: FINISHING,
+    status: 'ready',
+    label: READY,
   },
   {
     key: 'reports',
@@ -109,8 +108,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
       en: 'Questions in words, dashboards, Excel, PDF and PowerPoint.',
       es: 'Preguntas con palabras, tableros, Excel, PDF y PowerPoint.',
     },
-    status: 'building',
-    label: FINISHING,
+    status: 'ready',
+    label: READY,
   },
   {
     key: 'mcp',
@@ -219,7 +218,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
       en: 'Chat on your files, agents, prompts, usage and margins, an honest AI.',
       es: 'Chat sobre tus archivos, agentes, prompts, uso y márgenes, una IA honesta.',
     },
-    state: 'now',
+    state: 'done',
   },
   {
     n: '4',
@@ -228,7 +227,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
       en: 'Webhooks, jobs, uploads, imports, notifications, MCP servers, logs and email.',
       es: 'Webhooks, trabajos, archivos, importaciones, notificaciones, servidores MCP, logs y correo.',
     },
-    state: 'next',
+    state: 'now',
   },
   {
     n: '5',
@@ -243,7 +242,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
 
 export const PHASE_LABEL: Record<PhaseState, Text> = {
   done: { en: 'DONE', es: 'HECHA' },
-  now: { en: 'FINISHING', es: 'TERMINANDO' },
+  now: { en: 'IN PROGRESS', es: 'EN CURSO' },
   started: { en: 'STARTED', es: 'INICIADA' },
   next: { en: 'NEXT', es: 'SIGUIENTE' },
 };

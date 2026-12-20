@@ -29,7 +29,7 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 - **Home** (`src/components/home/home-page.tsx`, texts in `src/components/home/content.ts` and `src/lib/dictionary.ts`): hero with the rising rain, the
   init command with a copy button, the three ways (Command / Prompt / Agent), the tour video, the modules with their
   status, the SaaS shapes, the spec-driven method, the course, the roadmap, the three repositories and "Start in
-  three commands". The three ways show only skills that are public; `tenshi-advisor` is marked as phase 3.
+  three commands". The three ways show only skills that are public.
 - **Docs**: a Tenshi section (welcome, roadmap, videos) and two tabs, Backend and Frontend, with the copied guides.
   Inside the docs the top links keep only Docs: Learn, Features, SaaS models and Roadmap lead to the home page and
   would take the reader out of the docs (the logo still goes home).

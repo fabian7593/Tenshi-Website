@@ -76,7 +76,7 @@ function ways(lang: Lang): { title: string; label: string; items: Way[] } {
     label: es ? 'Agente' : 'Agent',
     lines: (
       <>
-        <div className="text-[#a9b5c6]">tenshi-advisor · {es ? 'llega con la fase 3' : 'arrives with phase 3'}</div>
+        <div className="text-[#a9b5c6]">tenshi-advisor · {es ? 'un skill de Claude Code' : 'a Claude Code skill'}</div>
         <div className="mt-1.5">
           {es ? 'Plan para ' : 'Plan for '}
           <span className="text-[#f472b6]">{es ? '«SaaS de panaderías»' : '"bakery SaaS"'}</span>
