@@ -37,6 +37,7 @@ const REPOS = [
       '---Set it up---',
       'product-shapes',
       'saas-models',
+      'who-decides-what',
       'configuration',
       'payments-sandbox',
       'deployment',
@@ -96,6 +97,17 @@ const REPOS = [
       'ai-usage',
       'reports',
       'schedules',
+      'ai-memory',
+      'ai-tools',
+      'connect-your-ai',
+      'customer-chat',
+      '---Operations---',
+      'webhooks',
+      'background-tasks',
+      'files-and-imports',
+      'email-and-announcements',
+      'logs-cache-and-flags',
+      'menu-and-modules',
       '---Reference---',
       'generator',
       'languages',
@@ -118,6 +130,7 @@ const SEPARATORS_ES = {
   Reference: 'Referencia',
   Sell: 'Vende',
   AI: 'IA',
+  Operations: 'Operaciones',
 };
 
 const INDEX_TEXT = {
