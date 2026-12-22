@@ -1,0 +1,59 @@
+# Builds the site and publishes it on GitHub Pages: https://fabian7593.github.io/Tenshi-Website/
+# It runs on every push to main, by hand, and once a day so the guides copied from Tenshi-Backend and Tenshi-Frontend
+# (scripts/sync-docs.mjs, run by `npm run build`) stay fresh.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *' # every day at 06:00 UTC
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deployment at a time; a run already deploying is never cancelled halfway
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # the README asks for Node.js 22.13 or newer
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - run: npm ci
+
+      # the site lives under /Tenshi-Website on GitHub Pages; a local build without these stays at /
+      - run: npm run build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

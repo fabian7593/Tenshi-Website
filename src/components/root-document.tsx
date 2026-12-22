@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Provider } from '@/components/provider';
 import { getDictionary } from '@/lib/dictionary';
 import type { Lang } from '@/lib/i18n';
+import { siteUrl } from '@/lib/shared';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const unbounded = Unbounded({ subsets: ['latin'], weight: ['600', '800'], variable: '--font-unbounded' });
@@ -26,5 +27,10 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
 
 export function siteMetadata(lang: Lang): Metadata {
   const t = getDictionary(lang).meta;
-  return { title: { default: t.title, template: '%s | Tenshi' }, description: t.description };
+  return {
+    // the social images of the docs (`/og/docs/...`) are resolved from here, base path included
+    metadataBase: new URL(`${siteUrl}/`),
+    title: { default: t.title, template: '%s | Tenshi' },
+    description: t.description,
+  };
 }

@@ -14,7 +14,7 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 | Topic | Decision | Why |
 | --- | --- | --- |
 | Stack | Next.js + Fumadocs, static export | Docs, search, `llms.txt` and "copy as Markdown" are built in; the same stack as Tenshi Frontend |
-| Hosting | Cloudflare Pages or GitHub Pages; no domain needed to start | Free for static sites; buy a domain before the first video is published |
+| Hosting | GitHub Pages at https://fabian7593.github.io/Tenshi-Website/, built by `.github/workflows/pages.yml` on every push to `main`, by hand and once a day; the base path `/Tenshi-Website` comes from `PAGES_BASE_PATH`, so a local build stays at `/` | Free for static sites, and the daily build keeps the copied guides fresh; buy a domain before the first video is published |
 | Repository | Its own repository, `Tenshi-Website` | The site has its own release rhythm; the code repositories stay clean |
 | Docs source | Copied at build time from `docs/en` and `docs/es` of Tenshi-Backend (`release/2.1.0`) and Tenshi-Frontend (`main`) by `scripts/sync-docs.mjs` | One source of truth: the site never keeps a copy that can drift |
 | Versions | 2.1 is the first published version; nothing older is shown | 2.1 is the first version of the current Tenshi, with no upgrade path from older ones |

@@ -11,7 +11,7 @@ import {
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
 import type { Lang } from '@/lib/i18n';
-import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import { getPageImageUrl, gitConfig, withBasePath } from '@/lib/shared';
 import { source } from '@/lib/source';
 
 /** A page of the docs in a language. Both route trees (`/docs` and `/es/docs`) render it. */
@@ -20,7 +20,8 @@ export async function DocsPageView({ lang, slug }: { lang: Lang; slug?: string[]
   if (!page) notFound();
 
   const { body: MDX, toc } = await page.data.load();
-  const markdownUrl = `/llms.mdx${page.url}.md`;
+  // fetched by the copy button and opened by "View as Markdown": a plain address, so it needs the base path
+  const markdownUrl = withBasePath(`/llms.mdx${page.url}.md`);
   // the loader keeps the path without the language: the Spanish file of `roadmap.mdx` is `roadmap.es.mdx`
   const file = lang === 'en' ? page.path : page.path.replace(/\.(mdx?)$/, `.${lang}.$1`);
 

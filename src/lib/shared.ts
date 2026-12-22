@@ -2,6 +2,20 @@ export const appName = 'Tenshi';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
+/**
+ * The path the site is served under: empty locally, `/Tenshi-Website` on GitHub Pages (see next.config.mjs). next/link
+ * and the router add it on their own; a plain `<a>`, a fetch or a link written into a text file needs `withBasePath`.
+ */
+export const basePath = process.env.TENSHI_BASE_PATH ?? '';
+
+/** The full address of the site, with the base path: the base of the social images. */
+export const siteUrl = process.env.TENSHI_SITE_URL ?? 'http://localhost:3000';
+
+/** `/llms.txt` becomes `/Tenshi-Website/llms.txt` on GitHub Pages. */
+export function withBasePath(path: string): string {
+  return `${basePath}${path}`;
+}
+
 /** The latest released version. The docs start here: nothing older is published. */
 export const currentVersion = '2.1';
 

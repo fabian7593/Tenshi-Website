@@ -1,12 +1,15 @@
 # Tenshi Website
 
+**Live site: [fabian7593.github.io/Tenshi-Website](https://fabian7593.github.io/Tenshi-Website/)**
+
 **English** · [Español](README.es.md)
 
 The product and documentation site of [Tenshi](https://github.com/fabian7593/Tenshi-Backend), the AI SaaS framework.
 It is built with Next.js and Fumadocs and exported as a static site.
 
-> **Status: phase 5 started.** The home page, the docs of both code repositories and the course are in place, in
-> English (`/`) and Spanish (`/es`). The videos come next. See the [roadmap](content/docs/roadmap.mdx).
+> **Status: phase 4 is done and phase 5 (launch) comes next.** The home page, the docs of both code repositories and
+> the course are in place, in English (`/`) and Spanish (`/es`). The videos come next. See the
+> [roadmap](content/docs/roadmap.mdx).
 
 ## The Tenshi repositories
 
@@ -29,6 +32,17 @@ npm run build    # static export in out/
 `dev` and `build` first copy the guides of both code repositories (`npm run sync-docs`, it needs git and the
 network). To read another branch or a local checkout, set `TENSHI_BACKEND_REF`, `TENSHI_FRONTEND_REF`,
 `TENSHI_BACKEND_DIR` or `TENSHI_FRONTEND_DIR`; see [the spec](specs/001-site.md#how-the-docs-are-copied).
+
+## Deployment
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and publishes it on GitHub Pages on every
+push to `main`, when run by hand and once a day, so the copied guides stay fresh. GitHub Pages serves it under
+`/Tenshi-Website`: the workflow sets `PAGES_BASE_PATH` and `PAGES_SITE_URL`, and a local build without them stays at `/`.
+To try the GitHub Pages build locally:
+
+```bash
+PAGES_BASE_PATH=/Tenshi-Website npm run build
+```
 
 ## Where things are
 

@@ -18,7 +18,7 @@ import { VideoPlaceholder } from '@/components/video-placeholder';
 import { getDictionary } from '@/lib/dictionary';
 import { localize, type Lang } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
-import { currentVersion, repos } from '@/lib/shared';
+import { currentVersion, repos, withBasePath } from '@/lib/shared';
 
 const STATUS_COLOR: Record<ModuleStatus, string> = {
   ready: 'text-[var(--tenshi-ok)]',
@@ -291,7 +291,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <Link href={to('/docs/videos')} className="text-fd-muted-foreground hover:text-fd-foreground">
               {t.footer.videos}
             </Link>
-            <a href="/llms.txt" className="text-fd-muted-foreground hover:text-fd-foreground">
+            <a href={withBasePath('/llms.txt')} className="text-fd-muted-foreground hover:text-fd-foreground">
               llms.txt
             </a>
             <span className="flex-1" />
