@@ -118,8 +118,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
       en: 'Plug Tenshi into any agent; signed webhooks and durable jobs.',
       es: 'Conecta Tenshi a cualquier agente; webhooks firmados y trabajos que no se pierden.',
     },
-    status: 'later',
-    label: { en: 'Screens in phase 4', es: 'Pantallas en la fase 4' },
+    status: 'ready',
+    label: READY,
   },
   {
     key: 'i18n',
@@ -227,7 +227,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
       en: 'Webhooks, jobs, uploads, imports, notifications, MCP servers, logs and email.',
       es: 'Webhooks, trabajos, archivos, importaciones, notificaciones, servidores MCP, logs y correo.',
     },
-    state: 'now',
+    state: 'done',
   },
   {
     n: '5',
@@ -236,7 +236,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
       en: 'This site, the videos and a Claude Code plugin with the skills of both repos.',
       es: 'Este sitio, los videos y un plugin de Claude Code con los skills de los dos repos.',
     },
-    state: 'started',
+    state: 'next',
   },
 ];
 

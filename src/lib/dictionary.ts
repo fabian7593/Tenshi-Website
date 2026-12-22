@@ -18,7 +18,7 @@ const en = {
     tour: 'The 10-minute tour',
     openSource: 'Open source · Apache-2.0',
     stack: 'TypeScript · Next.js',
-    phase: 'phase 4 in progress',
+    phase: 'phase 4 done, phase 5 next',
   },
   copy: { copy: 'Copy', copied: 'Copied', label: 'Copy the command' },
   ways: {
@@ -120,7 +120,7 @@ const es: Dictionary = {
     tour: 'El recorrido de 10 minutos',
     openSource: 'Código abierto · Apache-2.0',
     stack: 'TypeScript · Next.js',
-    phase: 'fase 4 en curso',
+    phase: 'fase 4 terminada, sigue la fase 5',
   },
   copy: { copy: 'Copiar', copied: 'Copiado', label: 'Copiar el comando' },
   ways: {
