@@ -233,10 +233,10 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, the videos and a Claude Code plugin with the skills of both repos.',
-      es: 'Este sitio, los videos y un plugin de Claude Code con los skills de los dos repos.',
+      en: 'This site, version 2.1.0 and the Claude Code plugin are out. The videos and the pictures of the app come next.',
+      es: 'Este sitio, la versión 2.1.0 y el plugin de Claude Code ya salieron. Siguen los videos y las capturas de la app.',
     },
-    state: 'next',
+    state: 'started',
   },
 ];
 

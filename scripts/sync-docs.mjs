@@ -19,7 +19,7 @@ const REPOS = [
   {
     key: 'backend',
     name: 'Tenshi-Backend',
-    ref: process.env.TENSHI_BACKEND_REF || 'release/2.1.0',
+    ref: process.env.TENSHI_BACKEND_REF || 'main',
     localDir: process.env.TENSHI_BACKEND_DIR,
     title: 'Backend',
     description: {

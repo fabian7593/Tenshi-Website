@@ -18,7 +18,7 @@ const en = {
     tour: 'The 10-minute tour',
     openSource: 'Open source · Apache-2.0',
     stack: 'TypeScript · Next.js',
-    phase: 'phase 4 done, phase 5 next',
+    phase: 'now in phase 5',
   },
   copy: { copy: 'Copy', copied: 'Copied', label: 'Copy the command' },
   ways: {
@@ -76,10 +76,11 @@ const en = {
     },
   },
   footer: {
-    title: 'Start in three commands',
-    before: 'Node.js 22.13 or newer and MariaDB or MySQL. The',
+    title: 'Start in two commands',
+    before: 'In Claude Code, the plugin asks what you want to sell, downloads the backend and the web, and leaves them running. By hand, the',
     guide: 'getting started guide',
-    after: 'takes you from nothing to a running API.',
+    after: 'has every step.',
+    ask: 'I want a SaaS for hair salons',
     videos: 'Videos',
   },
   course: {
@@ -120,7 +121,7 @@ const es: Dictionary = {
     tour: 'El recorrido de 10 minutos',
     openSource: 'Código abierto · Apache-2.0',
     stack: 'TypeScript · Next.js',
-    phase: 'fase 4 terminada, sigue la fase 5',
+    phase: 'ahora en la fase 5',
   },
   copy: { copy: 'Copiar', copied: 'Copiado', label: 'Copiar el comando' },
   ways: {
@@ -178,10 +179,11 @@ const es: Dictionary = {
     },
   },
   footer: {
-    title: 'Empieza con tres comandos',
-    before: 'Node.js 22.13 o más nuevo y MariaDB o MySQL. La',
+    title: 'Empieza con dos comandos',
+    before: 'En Claude Code, el plugin te pregunta qué quieres vender, descarga el backend y la web, y los deja en marcha. A mano, la',
     guide: 'guía para empezar',
-    after: 'te lleva de cero a una API funcionando.',
+    after: 'tiene todos los pasos.',
+    ask: 'Quiero un SaaS para peluquerías',
     videos: 'Videos',
   },
   course: {

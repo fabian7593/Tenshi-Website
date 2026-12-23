@@ -265,13 +265,13 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <div className="min-w-0 flex-[1_1_460px] overflow-x-auto rounded-[14px] border border-[#1f2836] bg-[#05070a] px-[22px] py-5 font-mono text-sm leading-loose text-[#e6edf5]">
               <div>
-                <span className="text-[#f472b6]">$</span> git clone {repos.backend}.git my-app
+                <span className="text-[#f472b6]">&gt;</span> /plugin marketplace add fabian7593/Tenshi-Backend
               </div>
               <div>
-                <span className="text-[#f472b6]">$</span> cd my-app &amp;&amp; npm ci &amp;&amp; npm run tenshi init
+                <span className="text-[#f472b6]">&gt;</span> /plugin install tenshi@tenshi
               </div>
               <div>
-                <span className="text-[#f472b6]">$</span> npm run dev
+                <span className="text-[#f472b6]">&gt;</span> {t.footer.ask}
               </div>
             </div>
           </div>

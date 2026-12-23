@@ -13,7 +13,7 @@ export type Lesson = {
   explain: Text;
 };
 
-const backendRef = 'release/2.1.0';
+const backendRef = 'v2.1.0';
 export const testUrl = (path: string) => `${repos.backend}/blob/${backendRef}/${path}`;
 
 export const LESSONS: Lesson[] = [
