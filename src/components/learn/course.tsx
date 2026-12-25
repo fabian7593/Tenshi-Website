@@ -2,9 +2,11 @@
 import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import { VideoPlaceholder } from '@/components/video-placeholder';
+import { VideoPlayer } from '@/components/video-player';
 import { getDictionary } from '@/lib/dictionary';
 import { localize, type Lang } from '@/lib/i18n';
-import { LESSONS, testUrl } from '@/lib/lessons';
+import { LESSONS, lessonMark, lessonVideo, testUrl } from '@/lib/lessons';
+import { getVideo } from '@/lib/videos';
 
 const STORAGE_KEY = 'tenshi-course-done';
 const NOTHING_DONE: number[] = [];
@@ -65,6 +67,8 @@ export function Course({ lang }: { lang: Lang }) {
   const fromAddress = useSyncExternalStore(noSubscription, lessonInAddress, () => 0);
   const [picked, setPicked] = useState<number | null>(null);
   const current = picked ?? fromAddress;
+  // The lesson whose video was started: another lesson shows its picture again
+  const [playing, setPlaying] = useState<number | null>(null);
 
   const pick = (i: number) => {
     setPicked(i);
@@ -75,6 +79,8 @@ export function Course({ lang }: { lang: Lang }) {
   };
 
   const lesson = LESSONS[current]!;
+  const video = getVideo(lessonVideo(lesson, current), lang);
+  const label = lesson.special ? t.special : `${t.lesson} ${current + 1}`;
   const isDone = done.includes(current);
   const percent = Math.round((done.length / LESSONS.length) * 100);
 
@@ -108,14 +114,23 @@ export function Course({ lang }: { lang: Lang }) {
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-start gap-7 px-6 pb-16">
         <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-[18px]">
-          <VideoPlaceholder
-            label={`${t.lesson} ${current + 1}`}
-            caption={`${lesson.title[lang]} · ${t.videoSoon}`}
-            lang={lang}
-          />
+          {video ? (
+            <VideoPlayer
+              key={current}
+              video={video}
+              label={label}
+              title={lesson.title[lang]}
+              lang={lang}
+              from={playing === current ? 0 : null}
+              onPlay={() => setPlaying(current)}
+            />
+          ) : (
+            <VideoPlaceholder label={label} caption={`${lesson.title[lang]} · ${t.videoSoon}`} lang={lang} />
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-2xl font-semibold leading-snug">
-              {current + 1}. {lesson.title[lang]}
+              {lesson.special ? '' : `${current + 1}. `}
+              {lesson.title[lang]}
             </h2>
             <button
               type="button"
@@ -181,7 +196,7 @@ export function Course({ lang }: { lang: Lang }) {
                         finished ? 'bg-[var(--tenshi-ok)] text-fd-primary-foreground' : 'bg-fd-secondary text-fd-primary'
                       }`}
                     >
-                      {finished ? '✓' : i + 1}
+                      {finished ? '✓' : lessonMark(l, i)}
                     </span>
                     <span className="flex-1 leading-snug">{l.title[lang]}</span>
                   </button>

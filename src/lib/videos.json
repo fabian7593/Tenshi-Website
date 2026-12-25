@@ -1,0 +1,282 @@
+{
+  "architecture": {
+    "en": {
+      "seconds": 290,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 285,
+      "bytes": 0
+    }
+  },
+  "clip-chat": {
+    "en": {
+      "seconds": 13,
+      "bytes": 850068
+    },
+    "es": {
+      "seconds": 13,
+      "bytes": 959588
+    }
+  },
+  "clip-checkout": {
+    "en": {
+      "seconds": 13,
+      "bytes": 1696020
+    },
+    "es": {
+      "seconds": 13,
+      "bytes": 1786384
+    }
+  },
+  "clip-credits": {
+    "en": {
+      "seconds": 11,
+      "bytes": 1743405
+    },
+    "es": {
+      "seconds": 11,
+      "bytes": 1846066
+    }
+  },
+  "clip-plan": {
+    "en": {
+      "seconds": 15,
+      "bytes": 2276799
+    },
+    "es": {
+      "seconds": 15,
+      "bytes": 2386726
+    }
+  },
+  "clip-roles": {
+    "en": {
+      "seconds": 12,
+      "bytes": 875998
+    },
+    "es": {
+      "seconds": 12,
+      "bytes": 944744
+    }
+  },
+  "clip-signin": {
+    "en": {
+      "seconds": 12,
+      "bytes": 687399
+    },
+    "es": {
+      "seconds": 12,
+      "bytes": 822590
+    }
+  },
+  "clip-visitor": {
+    "en": {
+      "seconds": 16,
+      "bytes": 763330
+    },
+    "es": {
+      "seconds": 15,
+      "bytes": 736260
+    }
+  },
+  "clip-webhook": {
+    "en": {
+      "seconds": 10,
+      "bytes": 767826
+    },
+    "es": {
+      "seconds": 10,
+      "bytes": 831904
+    }
+  },
+  "create-a-saas": {
+    "en": {
+      "seconds": 249,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 237,
+      "bytes": 0
+    }
+  },
+  "lesson-01": {
+    "en": {
+      "seconds": 122,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 120,
+      "bytes": 0
+    }
+  },
+  "lesson-02": {
+    "en": {
+      "seconds": 265,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 258,
+      "bytes": 0
+    }
+  },
+  "lesson-03": {
+    "en": {
+      "seconds": 134,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 131,
+      "bytes": 0
+    }
+  },
+  "lesson-04": {
+    "en": {
+      "seconds": 248,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 248,
+      "bytes": 0
+    }
+  },
+  "lesson-05": {
+    "en": {
+      "seconds": 193,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 189,
+      "bytes": 0
+    }
+  },
+  "lesson-06": {
+    "en": {
+      "seconds": 141,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 142,
+      "bytes": 0
+    }
+  },
+  "lesson-07": {
+    "en": {
+      "seconds": 126,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 126,
+      "bytes": 0
+    }
+  },
+  "lesson-08": {
+    "en": {
+      "seconds": 140,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 142,
+      "bytes": 0
+    }
+  },
+  "lesson-09": {
+    "en": {
+      "seconds": 135,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 138,
+      "bytes": 0
+    }
+  },
+  "lesson-10": {
+    "en": {
+      "seconds": 177,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 174,
+      "bytes": 0
+    }
+  },
+  "security": {
+    "en": {
+      "seconds": 339,
+      "bytes": 0
+    },
+    "es": {
+      "seconds": 319,
+      "bytes": 0
+    }
+  },
+  "tour": {
+    "es": {
+      "seconds": 375,
+      "bytes": 0,
+      "chapters": [
+        {
+          "at": 0.01,
+          "title": "Qué es Tenshi"
+        },
+        {
+          "at": 32.01,
+          "title": "La app real: empresa, roles y tu lado"
+        },
+        {
+          "at": 77.01,
+          "title": "Quién es tu cliente y quién paga"
+        },
+        {
+          "at": 118.01,
+          "title": "El dinero: planes, cobros y métricas"
+        },
+        {
+          "at": 214.01,
+          "title": "La IA, sin facturas sorpresa"
+        },
+        {
+          "at": 282.01,
+          "title": "Tu turno: del plugin a tu producto"
+        },
+        {
+          "at": 332.01,
+          "title": "En línea"
+        }
+      ]
+    },
+    "en": {
+      "seconds": 379,
+      "bytes": 0,
+      "chapters": [
+        {
+          "at": 0.01,
+          "title": "What Tenshi is"
+        },
+        {
+          "at": 32.01,
+          "title": "The real app: company, roles and your side"
+        },
+        {
+          "at": 78.01,
+          "title": "Who your customer is, and who pays"
+        },
+        {
+          "at": 121.01,
+          "title": "Money: plans, payments and numbers"
+        },
+        {
+          "at": 220.01,
+          "title": "AI without surprise bills"
+        },
+        {
+          "at": 285.01,
+          "title": "Your turn: from the plugin to your product"
+        },
+        {
+          "at": 335.01,
+          "title": "Online"
+        }
+      ]
+    }
+  }
+}

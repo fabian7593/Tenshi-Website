@@ -2,9 +2,9 @@
 
 **English** · [Español](../es/VIDEO-GUIDE.md)
 
-How the Tenshi videos are planned, recorded and published. The videos do not exist yet: this guide is the plan, made
-from what the software already does. Every video comes from a docs page, shows the real app and links back to that
-page.
+How the Tenshi videos are planned, made and published. The tour, a SaaS from zero, the course, the special lesson and the
+clips of the home page exist, in English and Spanish. The other series are the plan. Every video comes from a docs page,
+shows the real app and links back to that page.
 
 ## The rules
 
@@ -15,59 +15,83 @@ page.
 3. **Nothing private on screen.** A clean demo database with demo companies and demo users, a browser profile without
    your accounts, no real emails, no keys, no `.env` files, no paths of your computer. Payments run in the sandbox.
 4. **One idea per video.** If a video needs two ideas, it is two videos.
-5. **English first, Spanish second.** Each video is recorded in English and then in Spanish (or dubbed), with captions
-   in both. The titles follow the docs: English is the master, Spanish is the mirror.
-6. **Every video says its version.** The first frame and the description say "Tenshi 2.1". When a feature changes,
-   its docs page marks the video as "recorded on 2.1" until it is recorded again.
+5. **The same film in both languages.** The words, the texts drawn on screen and the pictures of the app are in the
+   language of the voice, with captions in both. The titles follow the docs: English is the master, Spanish is the mirror.
+6. **The version goes in the description, never in the picture.** A number on the screen makes a video look old with the
+   next release, also when nothing it shows has changed. When something it shows does change, its docs page marks the
+   video as "recorded on 2.1" until it is recorded again.
 
 ## The series
 
-| Series | Format | Length | When |
+| Series | Format | Length | Status |
 | --- | --- | --- | --- |
-| 1. The tour | 16:9 | 10 min | When phase 3 is closed |
-| 2. The course | 16:9 | 8 to 15 min each, 10 lessons | Now: the backend 2.1 is released |
-| 3. Build and sell | 16:9 | 10 to 15 min each, 6 episodes | After phase 3; the last episode after phase 4 |
-| 4. The app, screen by screen | 16:9 | 3 to 6 min each | Each screen when its phase is closed |
-| 5. Three ways | 16:9 | 2 to 4 min each | Any time, one per skill |
-| 6. Shorts | 9:16 | 30 to 60 s | Any time, cut from the other series |
-| 7. What's new | 16:9 | 3 to 8 min | With every release, from the changelog |
+| 1. The tour | 16:9 | 6 min | Made |
+| The clips of the home page | 16:9, without sound | 10 to 30 s each, 8 clips | Made |
+| 2. The course | 16:9 | 2 to 4 min each, 10 lessons | Made |
+| The special lesson: security | 16:9 | 5 min | Made |
+| Create a SaaS, from start to finish | 16:9 | 4 min | Made |
+| The architecture | 16:9 | 5 min | Made, not published: it waits for PostgreSQL and SQL Server |
+| 3. Build and sell | 16:9 | 10 to 15 min each, 6 episodes | Planned |
+| 4. The app, screen by screen | 16:9 | 3 to 6 min each | Planned |
+| 5. Three ways | 16:9 | 2 to 4 min each | Planned, one per skill |
+| 6. Shorts | 9:16 | 30 to 60 s | Planned, cut from the other series |
+| 7. What's new | 16:9 | 3 to 8 min | Planned, with every release, from the changelog |
 
-### 1. The tour: "Tenshi in 10 minutes"
+### 1. The tour: "Tenshi in 6 minutes"
 
 The video on the home page. It answers "what is this and why should I care" for someone who has never heard of
 Tenshi.
 
+The times are the ones of the English voice. The exact ones of both are in `src/lib/videos.json`.
+
 | Chapter | Time | What you show | Source |
 | --- | --- | --- | --- |
-| 01 What Tenshi is and what it already does | 0:00 | The module table, then the app signed in | Backend `README.md` |
-| 02 The shape of your SaaS | 1:30 | Personal, Team, Agency, Brands, with one example each | Backend `docs/en/SAAS-MODELS.md` |
-| 03 Plans, prices and payments | 3:00 | A plans file applied, the plans screen, a sandbox checkout | `docs/en/BUILD-AND-SELL.md`, Frontend `plans-and-prices.md`, `checkout.md` |
-| 04 AI with credits, without losing money | 5:00 | The chat on a company file with citations, the credits wallet, the margin rule | Frontend `ai.md`, `credits.md`, `ai-usage.md` |
-| 05 Commands, prompts and agents | 7:00 | The same task by command, by `/tenshi-init` and by `tenshi-advisor` | Backend `docs/en/SKILLS.md` |
-| 06 Go live | 8:30 | Production config, the health check, where to go next | Backend `docs/en/DEPLOYMENT.md` |
+| 01 What Tenshi is | 0:00 | Everything a SaaS needs around the idea, and what is already made | Backend `README.md` |
+| 02 The real app | 0:32 | A company, its team and its roles; then your side, the platform; languages and brand | Frontend `README.md` |
+| 03 Who your customer is, and who pays | 1:18 | One company, or an agency with its customers, and where the money goes | Backend `docs/en/SAAS-MODELS.md` |
+| 04 Money | 2:01 | The plans, what the AI may cost with an example in numbers, a sandbox payment, the ways to be paid, the metrics | Frontend `plans-and-prices.md`, `checkout.md`; Backend `docs/en/BUILD-AND-SELL.md` |
+| 05 AI without surprise bills | 3:40 | The chat on a company file with its source, the credits, the provider you choose, an agent that asks first | Frontend `ai.md`, `credits.md`, `ai-usage.md` |
+| 06 Your turn | 4:45 | The plugin, a landing page, a module with one command | Backend `docs/en/SKILLS.md` |
+| 07 Online | 5:35 | The checks before going live, and where to go next | Backend `docs/en/DEPLOYMENT.md` |
 
 ### 2. The course: "From zero to senior in ten lessons"
 
 The Learn page. One lesson per step of the backend learning path (`docs/en/LEARNING-PATH.md`). Each lesson has the
 same shape:
 
-1. **The question** (30 s): what this lesson answers, said in one sentence.
-2. **The guide** (3 to 6 min): the docs page on screen, with the diagram or table that explains it.
-3. **The tests** (3 to 5 min): open the test files of the lesson, run them, read one case aloud.
-4. **Then you can explain** (1 min): the sentence the viewer can now say in an interview.
+1. **The question:** a story of one minute of a real day, and what it leaves open.
+2. **The drawing:** the idea of the guide, one piece at a time.
+3. **The code:** the lines of Tenshi that do it, with their technical names.
+4. **The test:** one case of a real test file and its real run.
+5. **Your turn, and then you can explain:** the command to run it, and what the viewer can now say in an interview.
 
-| Lesson | Tests on screen |
+A lesson is short on purpose: it opens the subject, and the guide and the tests of the page do the rest.
+
+| Lesson | Test on screen |
 | --- | --- |
-| 1 Layers and a request from end to end | `AuthAndCrud.e2e.test.ts`, `GenericController.test.ts` |
-| 2 Modules and the generator | `ModuleGenerator.e2e.test.ts`, `SpecGenerator.e2e.test.ts` |
-| 3 Auth, roles and permissions | `RbacSessions.e2e.test.ts`, `TwoFactor.e2e.test.ts` |
-| 4 Transactions and concurrency | `Transactions.test.ts`, `TransactionScope.test.ts` |
-| 5 Multi-tenant | `Organizations.e2e.test.ts`, `Tenancy.test.ts` |
-| 6 Payments and reconciliation | `Payments.e2e.test.ts`, `BillingPlans.e2e.test.ts` |
-| 7 Cache | `Cache.e2e.test.ts`, `Cache.test.ts` |
-| 8 Queue and agents | `JobQueue.test.ts`, `AgentRuns.e2e.test.ts` |
-| 9 RAG and embeddings | `Rag.e2e.test.ts`, `Embeddings.e2e.test.ts` |
-| 10 Guardrails, MCP and evals | `OwaspLlmTop10.test.ts`, `Mcp.e2e.test.ts` |
+| 1 Layers and a request from end to end | `test/e2e/AuthAndCrud.e2e.test.ts` |
+| 2 Modules and the generator | `test/e2e/ModuleGenerator.e2e.test.ts` |
+| 3 Auth, roles and permissions | `test/e2e/RbacSessions.e2e.test.ts` |
+| 4 Transactions and concurrency | `test/integration/Transactions.test.ts` |
+| 5 Multi-tenant | `test/e2e/Organizations.e2e.test.ts` |
+| 6 Payments and reconciliation | `test/e2e/Payments.e2e.test.ts` |
+| 7 Cache | `test/unit/Cache.test.ts` |
+| 8 Queue and agents | `test/integration/JobQueue.test.ts` |
+| 9 RAG and embeddings | `test/e2e/Rag.e2e.test.ts` |
+| 10 Guardrails, MCP and evals | `test/unit/OwaspLlmTop10.test.ts` |
+
+### The special lesson: "Ten attacks on a real app"
+
+All the security in one lesson. Huellas, an example SaaS for veterinary clinics, receives ten attacks, one after another,
+and the video shows what answers each one: the middleware, the rate limit, the locked account, the sessions, the roles, the
+company of each query, SQL, CORS, the AI and the payments. Then, what changes with several servers, the audit and the logs,
+going live, and what is up to whoever runs it. The answers on screen are the ones the app gave. It follows
+`docs/en/SECURITY.md` of the Backend.
+
+### Create a SaaS, from start to finish
+
+The same Huellas, from an empty folder to its first customer: the decision, the project, the data, the screens, the brand,
+the plans, the landing page and, six months later, the AI.
 
 ### 3. Build and sell: one SaaS from zero to the first sale
 
@@ -114,28 +138,42 @@ demo of the biggest change.
 ## How each video is made
 
 1. **Pick the page.** Name the docs page and the version. Read it from top to bottom.
-2. **Write the script.** Use the page's own headings as chapters. Short sentences, the words of the docs, one example.
-3. **Prepare the demo.** A fresh install with demo data, the app at 1920×1080, the browser zoom at 125 %, the dark
-   theme unless the video is about the light one, notifications off.
-4. **Record.** Screen and voice apart, so the voice can be fixed without recording again. Record the Spanish version
-   with the same script, translated.
-5. **Edit.** Cut the waits, zoom where the eye must go, add the chapter titles, captions in English and Spanish.
-6. **Check before publishing.** No secrets, no real emails, no paths, no personal accounts; the version on screen is
-   the released one; every command shown exists in the docs.
-7. **Publish.** Title, description and chapters from the templates below. Then add the video to its docs page.
+2. **Write the words**, in both languages. Short sentences, one example with a name, and the technical word next to the
+   simple one. Read them aloud before going on.
+3. **Prepare the demo.** The app of the released version, with a complete demo world for each language: companies, people,
+   plans, payments and weeks of use, with emails that end in `.example` or in `example.com`.
+4. **The voice.** Yours, or the one of a service, never a copy of a real person without their permission. Listen to it whole
+   and check it against the script. The time of each word drives everything that comes next. If a machine made it, the
+   description says so.
+5. **The pictures of the app.** From the real app, at twice the size, so the text stays sharp. Before keeping one, read it: a
+   test word, an id, a token, an email of somebody or an error means doing it again.
+6. **The film.** Each piece enters when its word is said and stays while it is talked about. The screens of the product go
+   from the front, whole and still; the camera moves only between scenes. Lists stay on screen all together.
+7. **Every fact is real.** Each command, answer and number on screen comes from running it.
+8. **Look at it.** Watch every scene, listen to it, read the captions. No flashes, nothing covered, nothing cut.
+9. **Export** at 1440p and 60 pictures a second for YouTube, at -14 LUFS, with captions and a cover.
+
+The clips of the home page are recordings of the app without sound, at most 3 MB each.
 
 ## Titles and descriptions
 
-- **Title:** `<What you will do> | Tenshi <version>`. Example: "Plans, prices and coupons in one file | Tenshi 2.1".
+- **Title:** `<What you will do> | Tenshi <version>`. Example: "Plans, prices and coupons in one file | Tenshi 2.2".
 - **Description:** one sentence on what the video shows, the link to the docs page, the link to the repository, the
   chapters with their times, and the version.
 - **Thumbnail:** the dark background, the diamond with its blue glow, at most four words in the display font, one
   word in pink.
 
+## Where each video lives
+
+The videos play from YouTube, inside this site: a static site has a limit of size, and YouTube gives each visitor the quality
+that their connection can take. Nothing of YouTube is loaded before the visitor presses play. To publish one, upload it and
+paste its id (the text after `watch?v=`) in `src/lib/youtube.json`. The clips are files of the site.
+
 ## Where each video appears on the site
 
-- **Home:** the tour.
-- **Learn:** the course, with the progress of each visitor saved in their browser.
+- **Home:** the tour, with its chapters, and the eight clips of real screens.
+- **Learn:** the course and the special lesson, with the progress of each visitor saved in their browser.
+- **Docs, Videos:** Create a SaaS.
 - **Docs pages:** the video card at the top of its page, and the "Command / Prompt / Agent" tabs.
 - **Changelog:** the "What's new" video of each release.
 

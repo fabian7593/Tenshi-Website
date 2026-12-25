@@ -2,8 +2,8 @@ import type { Text } from './i18n';
 import { repos } from './shared';
 
 /**
- * The free course: the ten steps of the learning path of Tenshi Backend (docs/en/LEARNING-PATH.md). Each lesson
- * points to its guides on this site (the path of the English page; the course adds `/es` in Spanish) and to the tests
+ * The free course: the ten steps of the learning path of Tenshi Backend (docs/en/LEARNING-PATH.md), and one special
+ * lesson with all the security. Each lesson points to its guides on this site (the path of the English page; the course adds `/es` in Spanish) and to the tests
  * worth studying in the backend repository. The titles of the guides are the titles of their pages.
  */
 export type Lesson = {
@@ -11,9 +11,13 @@ export type Lesson = {
   guides: { title: Text; href: string }[];
   tests: string[];
   explain: Text;
+  /** The name of its video in `src/lib/videos.json`, when it is not the one of its number (`lesson-01`). */
+  video?: string;
+  /** A lesson outside the ten steps: it shows its label instead of a number. */
+  special?: true;
 };
 
-const backendRef = 'v2.1.0';
+const backendRef = 'v2.2.0';
 export const testUrl = (path: string) => `${repos.backend}/blob/${backendRef}/${path}`;
 
 export const LESSONS: Lesson[] = [
@@ -139,4 +143,35 @@ export const LESSONS: Lesson[] = [
       es: 'Defensas contra prompt injection, aprobación humana y cómo medir la calidad de la IA.',
     },
   },
+  {
+    special: true,
+    video: 'security',
+    title: { en: 'Security: ten attacks and what stops them', es: 'Seguridad: diez ataques y qué los frena' },
+    guides: [
+      { title: { en: 'Security', es: 'Seguridad' }, href: '/docs/backend/security' },
+      { title: { en: 'Authentication', es: 'Autenticación' }, href: '/docs/backend/modules/auth' },
+      { title: { en: 'Multi-tenant', es: 'Multi-tenant' }, href: '/docs/backend/modules/multi-tenant' },
+      {
+        title: { en: 'Roles and permissions', es: 'Roles y permisos' },
+        href: '/docs/backend/modules/roles-and-permissions',
+      },
+      { title: { en: 'Audit and logs', es: 'Auditoría y registros' }, href: '/docs/backend/modules/audit-and-logs' },
+    ],
+    tests: [
+      'test/unit/RateLimitMiddleware.test.ts',
+      'test/unit/SqlInjectionGuard.test.ts',
+      'test/unit/StartupGuard.test.ts',
+      'test/e2e/TenancyIsolation.e2e.test.ts',
+      'test/integration/ClusterState.test.ts',
+    ],
+    explain: {
+      en: 'What stops each attack: the middleware, the rate limit, the sessions, the roles, the company of each query, the audit, and what changes with several servers.',
+      es: 'Qué frena cada ataque: el middleware, el rate limit, las sesiones, los roles, la empresa de cada consulta, la auditoría, y qué cambia con varios servidores.',
+    },
+  },
 ];
+
+/** What goes in the small square of a lesson: its number, or a star for the special one. */
+export const lessonMark = (lesson: Lesson, index: number) => (lesson.special ? '★' : String(index + 1));
+export const lessonVideo = (lesson: Lesson, index: number) =>
+  lesson.video ?? `lesson-${String(index + 1).padStart(2, '0')}`;

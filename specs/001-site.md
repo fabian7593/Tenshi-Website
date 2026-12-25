@@ -6,7 +6,7 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 
 1. Explain what Tenshi is in one screen, with visual impact, to a developer who has never heard of it.
 2. Publish exact, versioned docs for both code repositories, in English with a Spanish mirror.
-3. Teach: a 10-minute tour, a 10-lesson course and the build-and-sell series (see `docs/en/VIDEO-GUIDE.md`).
+3. Teach: a 6-minute tour, a 10-lesson course with a special one on security and the build-and-sell series (see `docs/en/VIDEO-GUIDE.md`).
 4. Serve agents as well as people: `llms.txt`, `llms-full.txt` and every page as Markdown.
 
 ## Decisions
@@ -27,10 +27,13 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 ## Pages
 
 - **Home** (`src/components/home/home-page.tsx`, texts in `src/components/home/content.ts` and `src/lib/dictionary.ts`): hero with the rising rain, the
-  init command with a copy button, the three ways (Command / Prompt / Agent), the tour video, the modules with their
+  init command with a copy button, the three ways (Command / Prompt / Agent), the tour video with its chapters, the eight clips of real screens, the modules with their
   status, the SaaS shapes, the spec-driven method, the course, the roadmap, the three repositories and "Start in
   three commands". The three ways show only skills that are public.
-- **Docs**: a Tenshi section (welcome, roadmap, videos) and two tabs, Backend and Frontend, with the copied guides.
+- **Docs**: a Tenshi section (welcome, roadmap, videos) and two tabs, Backend and Frontend, with the copied guides. The
+  `mermaid` blocks of the guides are drawn while the site is built (`src/lib/draw-diagram.ts`), so the visitor downloads no
+  script for them and one drawing serves both themes. One that cannot be drawn is a warning of the build, and the page
+  shows its code.
   Inside the docs the top links keep only Docs: Learn, Features, SaaS models and Roadmap lead to the home page and
   would take the reader out of the docs (the logo still goes home).
   Search (Ctrl K), copy as Markdown, open in Claude and edit on GitHub on every page; "edit" opens the source file in
@@ -39,6 +42,20 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
   real tests to study and what you can explain afterwards. The progress is saved in the browser (no account) and
   `?lesson=3` opens a lesson.
 - **Roadmap** (`/docs/roadmap`) and **Videos** (`/docs/videos`).
+
+## Videos
+
+- The videos with a voice play from YouTube, inside the page (`src/components/video-player.tsx`): their full files are more than
+  what GitHub Pages takes. `src/lib/youtube.json` has the id of each one in each language; while it is empty, the page says that
+  the video is not published yet, or plays the file of the site when there is one.
+- The clips are files of the site: `public/videos/<id>.<en|es>.mp4` and their still picture `.jpg`, without sound.
+- `src/lib/videos.json` has the length and the chapters of each video. The still pictures and the captions are in
+  `public/videos/`. How the videos are made is in `docs/en/VIDEO-GUIDE.md`.
+- A page shows the video of its language. If only the other language exists, it says so and brings the captions. If none
+  exists, it says that it is not recorded yet.
+- Nothing is downloaded before the visitor presses play, except the still picture, and nothing of YouTube is loaded either. A clip starts only when it is on screen,
+  always without sound, and it never starts by itself when the visitor asks for reduced motion.
+- Limits: a clip 3 MB.
 
 ## Languages
 
@@ -102,7 +119,7 @@ faster). It is a texture behind the title, so it stays subtle, and a radial mask
 - A GitHub organization: the repositories stay under the owner's account.
 - A version selector: 2.1 is the only version.
 - "Ask AI" and "Was this useful?": both need a server or a paid API, and the site is static.
-- The videos: every video spot is a placeholder until the video is recorded.
+- Build and sell, one video per screen, the shorts and the other series of `docs/en/VIDEO-GUIDE.md`.
 
 ## Links between the repositories
 

@@ -12,7 +12,11 @@ const config = {
   output: 'export',
   trailingSlash: true,
   basePath,
+  // GitHub Pages serves files only: nothing there can resize a picture, so each one is shown as it is
+  images: { unoptimized: true },
   reactStrictMode: true,
+  // a busy computer can need more than the default minute for one page
+  staticPageGenerationTimeout: 300,
   // next/link and the router add the base path on their own; src/lib/shared.ts reads these for everything else
   env: { TENSHI_BASE_PATH: basePath, TENSHI_SITE_URL: siteUrl },
   // each language has its own root layout, so the 404 page brings its own <html>

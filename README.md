@@ -7,8 +7,8 @@
 The product and documentation site of [Tenshi](https://github.com/fabian7593/Tenshi-Backend), the AI SaaS framework.
 It is built with Next.js and Fumadocs and exported as a static site.
 
-> **Status: Tenshi 2.1.0 and its Claude Code plugin are out (phase 5).** The home page, the docs of both code repositories and
-> the course are in place, in English (`/`) and Spanish (`/es`). The videos and the pictures of the app come next. See the
+> **Status: Tenshi 2.2.0 and its Claude Code plugin are out (phase 5).** The home page, the docs of both code repositories and
+> the course are in place, in English (`/`) and Spanish (`/es`). The tour, the clips and the course are on video in both languages. The pictures of the app come next. See the
 > [roadmap](content/docs/roadmap.mdx).
 
 ## The Tenshi repositories
@@ -51,7 +51,7 @@ PAGES_BASE_PATH=/Tenshi-Website npm run build
 | `content/docs/` | The pages of this site; `backend/` and `frontend/` are copied at build time and not committed |
 | `src/app/` | The routes of each language (`(en)` at `/`, `(es)` at `/es`), search, `llms.txt`, `llms-full.txt` and the Markdown of each page |
 | `src/components/` | The diamond, the hero rain, the home sections and the course |
-| `src/lib/lessons.ts` | The ten lessons of the course |
+| `src/lib/lessons.ts` | The ten lessons of the course and the special one |
 | `src/lib/dictionary.ts` | The texts of the site's screens, in English and Spanish |
 | `scripts/sync-docs.mjs` | Copies the guides of the code repositories |
 | `specs/` | What the site must do and why |

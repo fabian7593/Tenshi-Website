@@ -9,6 +9,8 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { Diagram } from '@/components/docs/diagram';
+import { SiteVideo } from '@/components/docs/site-video';
 import { getMDXComponents } from '@/components/mdx';
 import type { Lang } from '@/lib/i18n';
 import { getPageImageUrl, gitConfig, withBasePath } from '@/lib/shared';
@@ -44,6 +46,9 @@ export async function DocsPageView({ lang, slug }: { lang: Lang; slug?: string[]
           components={getMDXComponents({
             // links to other pages by their relative file path, resolved in the same language
             a: createRelativeLink(source, page),
+            // the ```mermaid blocks (src/lib/remark-diagrams.ts)
+            Diagram: (props) => <Diagram {...props} lang={lang} />,
+            SiteVideo: (props: { name: string; title: string }) => <SiteVideo {...props} lang={lang} />,
           })}
         />
       </DocsBody>

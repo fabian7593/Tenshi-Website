@@ -2,7 +2,7 @@ import type { Text } from '@/lib/i18n';
 
 /**
  * The words of the home page, in English and Spanish side by side so both stay the same. Every module, skill and
- * command named here exists in the released code (backend 2.1, Tenshi Frontend main); what is still being built says
+ * command named here exists in the released code (backend 2.2, Tenshi Frontend 2.2); what is still being built says
  * so.
  */
 
@@ -131,6 +131,46 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     status: 'ready',
     label: READY,
   },
+  {
+    key: 'tables',
+    title: { en: 'Tables of your own', es: 'Tus propias tablas' },
+    text: {
+      en: 'One command writes the table, its API and its screens. Each company or person sees only its own rows.',
+      es: 'Un comando escribe la tabla, su API y sus pantallas. Cada empresa o persona ve solo sus filas.',
+    },
+    status: 'ready',
+    label: READY,
+  },
+  {
+    key: 'udc',
+    title: { en: 'Lists you edit', es: 'Listas que tú editas' },
+    text: {
+      en: 'The options of your forms, on a screen and in each language. No code.',
+      es: 'Las opciones de tus formularios, en una pantalla y en cada idioma. Sin código.',
+    },
+    status: 'ready',
+    label: READY,
+  },
+  {
+    key: 'landing',
+    title: { en: 'A landing page', es: 'Una landing' },
+    text: {
+      en: 'Four kinds, for how your customers buy. A skill writes the words with you.',
+      es: 'Cuatro tipos, según cómo compran tus clientes. Un skill escribe los textos contigo.',
+    },
+    status: 'ready',
+    label: READY,
+  },
+  {
+    key: 'notification',
+    title: { en: 'Notices and emails', es: 'Avisos y correos' },
+    text: {
+      en: 'In the app and by email, in the language of each person, who chooses what to receive.',
+      es: 'En la app y por correo, en el idioma de cada persona, que elige qué recibir.',
+    },
+    status: 'ready',
+    label: READY,
+  },
 ];
 
 export const SHAPES: { title: Text; text: Text; who: Text }[] = [
@@ -175,13 +215,58 @@ export const SPEC_STEPS: { n: string; t: Text; d: Text }[] = [
   { n: '06', t: { en: 'Docs', es: 'Docs' }, d: { en: 'English and Spanish', es: 'Inglés y español' } },
 ];
 
+/** The short clips of the home page: `public/videos/<id>.<lang>.mp4`. */
+export const CLIPS: { id: string; t: Text; d: Text }[] = [
+  {
+    id: 'clip-chat',
+    t: { en: 'The AI answers with its sources', es: 'La IA responde con sus fuentes' },
+    d: { en: 'The answer comes from the files of the company, and says which one.', es: 'La respuesta sale de los archivos de la empresa, y dice de cuál.' },
+  },
+  {
+    id: 'clip-checkout',
+    t: { en: 'A payment in test mode', es: 'Un pago en modo de prueba' },
+    d: { en: 'The owner of a company chooses a plan, pays, and the plan starts. No card is charged.', es: 'El dueño de una empresa elige un plan, paga y el plan empieza. No se cobra ninguna tarjeta.' },
+  },
+  {
+    id: 'clip-plan',
+    t: { en: 'A plan and its prices', es: 'Un plan y sus precios' },
+    d: { en: 'Its limits, its prices, and the most that its AI could cost you.', es: 'Sus límites, sus precios y lo máximo que te puede costar su IA.' },
+  },
+  {
+    id: 'clip-credits',
+    t: { en: 'The credits and their history', es: 'Los créditos y su historial' },
+    d: { en: 'How many are left, and what each one was used for.', es: 'Cuántos quedan y en qué se usó cada uno.' },
+  },
+  {
+    id: 'clip-visitor',
+    t: { en: 'The chat for the customers of a company', es: 'El chat para los clientes de una empresa' },
+    d: { en: 'It lives on the website of the company, answers with its files, and can call a person.', es: 'Vive en el sitio web de la empresa, responde con sus archivos y puede llamar a una persona.' },
+  },
+  {
+    id: 'clip-roles',
+    t: { en: 'Nobody sees more than their level', es: 'Nadie ve más que su nivel' },
+    d: { en: 'An administrator does not see the role of the owner, and gives only the roles below their own.', es: 'Un administrador no ve el rol de la dueña, y solo da los roles que están debajo del suyo.' },
+  },
+  {
+    id: 'clip-signin',
+    t: { en: 'Signing in with a second step', es: 'Entrar con un segundo paso' },
+    d: { en: 'The password first, and then the code of the phone.', es: 'Primero la contraseña, y después el código del teléfono.' },
+  },
+  {
+    id: 'clip-webhook',
+    t: { en: 'A webhook and its delivery', es: 'Un webhook y su entrega' },
+    d: { en: 'The company sends what happens to its other tools, and sees that it arrived.', es: 'La empresa envía lo que pasa a sus otras herramientas, y ve que llegó.' },
+  },
+];
+
 export const TOUR_CHAPTERS: Text[] = [
-  { en: 'What Tenshi is and what it already does', es: 'Qué es Tenshi y qué ya hace' },
-  { en: 'The shape of your SaaS: person, team or agency', es: 'La forma de tu SaaS: persona, equipo o agencia' },
-  { en: 'Plans, prices and payments', es: 'Planes, precios y pagos' },
-  { en: 'AI with credits, without losing money', es: 'IA con créditos, sin perder dinero' },
-  { en: 'Commands, prompts and agents', es: 'Comandos, prompts y agentes' },
-  { en: 'Go live', es: 'Salir a producción' },
+  { en: 'What Tenshi is', es: 'Qué es Tenshi' },
+  { en: 'The real app: company, roles and your side', es: 'La app real: empresa, roles y tu lado' },
+  { en: 'Who your customer is, and who pays', es: 'Quién es tu cliente y quién paga' },
+  { en: 'Money: plans, payments and numbers', es: 'El dinero: planes, cobros y métricas' },
+  { en: 'AI without surprise bills', es: 'La IA, sin facturas sorpresa' },
+  { en: 'Your turn: from the plugin to your product', es: 'Tu turno: del plugin a tu producto' },
+  { en: 'Online', es: 'En línea' },
 ];
 
 export type PhaseState = 'done' | 'now' | 'started' | 'next';
@@ -233,8 +318,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.1.0 and the Claude Code plugin are out. The videos and the pictures of the app come next.',
-      es: 'Este sitio, la versión 2.1.0 y el plugin de Claude Code ya salieron. Siguen los videos y las capturas de la app.',
+      en: 'This site, version 2.2.0, the Claude Code plugin and the videos are out. The pictures of the app come next.',
+      es: 'Este sitio, la versión 2.2.0, el plugin de Claude Code y los videos ya salieron. Siguen las capturas de la app.',
     },
     state: 'started',
   },

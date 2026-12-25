@@ -2,9 +2,9 @@
 
 [English](../en/VIDEO-GUIDE.md) · **Español**
 
-Cómo se planean, se graban y se publican los videos de Tenshi. Los videos aún no existen: esta guía es el plan, hecho a
-partir de lo que el software ya hace. Cada video sale de una página de la documentación, muestra la app real y enlaza
-de vuelta a esa página.
+Cómo se planean, se hacen y se publican los videos de Tenshi. El recorrido, un SaaS desde cero, el curso, la lección especial
+y los clips de la página de inicio ya existen, en inglés y en español. Las demás series son el plan. Cada video sale de una
+página de la documentación, muestra la app real y enlaza de vuelta a esa página.
 
 ## Las reglas
 
@@ -16,58 +16,82 @@ de vuelta a esa página.
    del navegador sin tus cuentas, sin correos reales, sin claves, sin archivos `.env`, sin rutas de tu computadora.
    Los pagos van en el sandbox.
 4. **Una idea por video.** Si un video necesita dos ideas, son dos videos.
-5. **Primero en inglés, después en español.** Cada video se graba en inglés y luego en español (o se dobla), con
-   subtítulos en los dos. Los títulos siguen la documentación: el inglés es el maestro y el español, el espejo.
-6. **Cada video dice su versión.** El primer cuadro y la descripción dicen «Tenshi 2.1». Cuando una función cambia, su
-   página marca el video como «grabado en 2.1» hasta que se grabe de nuevo.
+5. **La misma película en los dos idiomas.** Las palabras, los textos dibujados y las imágenes de la app van en el idioma de
+   la voz, con subtítulos en los dos. Los títulos siguen la documentación: el inglés es el maestro y el español, el espejo.
+6. **La versión va en la descripción, nunca en la imagen.** Un número en la pantalla hace que el video se vea viejo con
+   la siguiente versión, aunque nada de lo que muestra haya cambiado. Cuando algo de lo que muestra sí cambia, su página
+   marca el video como «grabado en 2.1» hasta que se grabe de nuevo.
 
 ## Las series
 
-| Serie | Formato | Duración | Cuándo |
+| Serie | Formato | Duración | Estado |
 | --- | --- | --- | --- |
-| 1. El recorrido | 16:9 | 10 min | Cuando se cierre la fase 3 |
-| 2. El curso | 16:9 | 8 a 15 min cada una, 10 lecciones | Ya: el backend 2.1 está publicado |
-| 3. Construir y vender | 16:9 | 10 a 15 min cada uno, 6 episodios | Después de la fase 3; el último después de la fase 4 |
-| 4. La app, pantalla por pantalla | 16:9 | 3 a 6 min cada uno | Cada pantalla cuando se cierre su fase |
-| 5. Tres maneras | 16:9 | 2 a 4 min cada uno | Cuando sea, uno por skill |
-| 6. Shorts | 9:16 | 30 a 60 s | Cuando sea, recortados de las otras series |
-| 7. Novedades | 16:9 | 3 a 8 min | Con cada versión, a partir del changelog |
+| 1. El recorrido | 16:9 | 6 min | Hecho |
+| Los clips de la página de inicio | 16:9, sin sonido | 10 a 30 s cada uno, 8 clips | Hechos |
+| 2. El curso | 16:9 | 2 a 4 min cada una, 10 lecciones | Hecho |
+| La lección especial: la seguridad | 16:9 | 5 min | Hecha |
+| Crear un SaaS, de principio a fin | 16:9 | 4 min | Hecho |
+| La arquitectura | 16:9 | 5 min | Hecho, sin publicar: espera a PostgreSQL y SQL Server |
+| 3. Construir y vender | 16:9 | 10 a 15 min cada uno, 6 episodios | Planeado |
+| 4. La app, pantalla por pantalla | 16:9 | 3 a 6 min cada uno | Planeado |
+| 5. Tres maneras | 16:9 | 2 a 4 min cada uno | Planeado, uno por skill |
+| 6. Shorts | 9:16 | 30 a 60 s | Planeado, recortados de las otras series |
+| 7. Novedades | 16:9 | 3 a 8 min | Planeado, con cada versión, a partir del changelog |
 
-### 1. El recorrido: «Tenshi en 10 minutos»
+### 1. El recorrido: «Tenshi en 6 minutos»
 
 El video de la página de inicio. Responde «qué es esto y por qué me importa» a alguien que nunca oyó de Tenshi.
 
+Los tiempos son los de la voz en inglés. Los exactos de las dos están en `src/lib/videos.json`.
+
 | Capítulo | Tiempo | Qué muestras | Fuente |
 | --- | --- | --- | --- |
-| 01 Qué es Tenshi y qué ya hace | 0:00 | La tabla de módulos y después la app con la sesión iniciada | `README.md` del Backend |
-| 02 La forma de tu SaaS | 1:30 | Personal, Equipo, Agencia, Marcas, con un ejemplo de cada una | `docs/en/SAAS-MODELS.md` del Backend |
-| 03 Planes, precios y pagos | 3:00 | Un archivo de planes aplicado, la pantalla de planes, un cobro en el sandbox | `docs/en/BUILD-AND-SELL.md`, `plans-and-prices.md` y `checkout.md` del Frontend |
-| 04 IA con créditos, sin perder dinero | 5:00 | El chat sobre un archivo de la empresa con citas, la billetera de créditos, la regla de margen | `ai.md`, `credits.md` y `ai-usage.md` del Frontend |
-| 05 Comandos, prompts y agentes | 7:00 | La misma tarea con un comando, con `/tenshi-init` y con `tenshi-advisor` | `docs/en/SKILLS.md` del Backend |
-| 06 Salir a producción | 8:30 | La configuración de producción, el chequeo de salud, a dónde ir después | `docs/en/DEPLOYMENT.md` del Backend |
+| 01 Qué es Tenshi | 0:00 | Todo lo que un SaaS necesita alrededor de la idea, y qué ya está hecho | `README.md` del Backend |
+| 02 La app real | 0:32 | Una empresa, su equipo y sus roles; después tu lado, la plataforma; idiomas y marca | `README.md` del Frontend |
+| 03 Quién es tu cliente y quién paga | 1:18 | Una empresa, o una agencia con sus clientes, y a dónde va el dinero | `docs/en/SAAS-MODELS.md` del Backend |
+| 04 El dinero | 2:01 | Los planes, lo que puede costar la IA con un ejemplo en números, un pago de prueba, las maneras de cobrar, las métricas | `plans-and-prices.md` y `checkout.md` del Frontend; `docs/en/BUILD-AND-SELL.md` del Backend |
+| 05 La IA, sin facturas sorpresa | 3:40 | El chat sobre un archivo de la empresa con su fuente, los créditos, el proveedor que elijas, un agente que pregunta antes | `ai.md`, `credits.md` y `ai-usage.md` del Frontend |
+| 06 Tu turno | 4:45 | El plugin, una landing, un módulo con un comando | `docs/en/SKILLS.md` del Backend |
+| 07 En línea | 5:35 | Las revisiones antes de salir y a dónde ir después | `docs/en/DEPLOYMENT.md` del Backend |
 
 ### 2. El curso: «De cero a senior en diez lecciones»
 
 La página Learn. Una lección por cada paso de la ruta de aprendizaje del backend (`docs/en/LEARNING-PATH.md`). Todas
 las lecciones tienen la misma forma:
 
-1. **La pregunta** (30 s): lo que responde la lección, dicho en una frase.
-2. **La guía** (3 a 6 min): la página de la documentación en pantalla, con el diagrama o la tabla que lo explica.
-3. **Las pruebas** (3 a 5 min): abre los archivos de prueba de la lección, córrelos y lee un caso en voz alta.
-4. **Ya puedes explicar** (1 min): la frase que quien mira ya puede decir en una entrevista.
+1. **La pregunta:** la historia de un minuto de un día real, y lo que deja abierto.
+2. **El dibujo:** la idea de la guía, pieza por pieza.
+3. **El código:** las líneas de Tenshi que lo hacen, con sus nombres técnicos.
+4. **La prueba:** un caso de un archivo de prueba real y su corrida real.
+5. **Tu turno, y ya puedes explicar:** el comando para correrla, y lo que quien mira ya puede decir en una entrevista.
 
-| Lección | Pruebas en pantalla |
+Una lección es corta a propósito: abre el tema, y la guía y las pruebas de la página hacen el resto.
+
+| Lección | Prueba en pantalla |
 | --- | --- |
-| 1 Capas y una petición de punta a punta | `AuthAndCrud.e2e.test.ts`, `GenericController.test.ts` |
-| 2 Módulos y el generador | `ModuleGenerator.e2e.test.ts`, `SpecGenerator.e2e.test.ts` |
-| 3 Autenticación, roles y permisos | `RbacSessions.e2e.test.ts`, `TwoFactor.e2e.test.ts` |
-| 4 Transacciones y concurrencia | `Transactions.test.ts`, `TransactionScope.test.ts` |
-| 5 Multiempresa | `Organizations.e2e.test.ts`, `Tenancy.test.ts` |
-| 6 Pagos y conciliación | `Payments.e2e.test.ts`, `BillingPlans.e2e.test.ts` |
-| 7 Caché | `Cache.e2e.test.ts`, `Cache.test.ts` |
-| 8 Colas y agentes | `JobQueue.test.ts`, `AgentRuns.e2e.test.ts` |
-| 9 RAG y embeddings | `Rag.e2e.test.ts`, `Embeddings.e2e.test.ts` |
-| 10 Barandas, MCP y evaluaciones | `OwaspLlmTop10.test.ts`, `Mcp.e2e.test.ts` |
+| 1 Capas y una petición de punta a punta | `test/e2e/AuthAndCrud.e2e.test.ts` |
+| 2 Módulos y el generador | `test/e2e/ModuleGenerator.e2e.test.ts` |
+| 3 Autenticación, roles y permisos | `test/e2e/RbacSessions.e2e.test.ts` |
+| 4 Transacciones y concurrencia | `test/integration/Transactions.test.ts` |
+| 5 Multiempresa | `test/e2e/Organizations.e2e.test.ts` |
+| 6 Pagos y conciliación | `test/e2e/Payments.e2e.test.ts` |
+| 7 Caché | `test/unit/Cache.test.ts` |
+| 8 Colas y agentes | `test/integration/JobQueue.test.ts` |
+| 9 RAG y embeddings | `test/e2e/Rag.e2e.test.ts` |
+| 10 Barandas, MCP y evaluaciones | `test/unit/OwaspLlmTop10.test.ts` |
+
+### La lección especial: «Diez ataques a una app de verdad»
+
+Toda la seguridad en una lección. Huellas, un SaaS de ejemplo para clínicas veterinarias, recibe diez ataques, uno tras otro,
+y el video muestra qué responde a cada uno: el middleware, el rate limit, la cuenta que se cierra, las sesiones, los roles, la
+empresa de cada consulta, SQL, CORS, la IA y los pagos. Después, qué cambia con varios servidores, la auditoría y los
+registros, al publicar, y lo que le toca a quien lo administra. Las respuestas en pantalla son las que dio la app. Sigue
+`docs/en/SECURITY.md` del Backend.
+
+### Crear un SaaS, de principio a fin
+
+La misma Huellas, de una carpeta vacía a su primer cliente: la decisión, el proyecto, los datos, las pantallas, la marca, los
+planes, la página de presentación y, seis meses después, la IA.
 
 ### 3. Construir y vender: un SaaS de cero a la primera venta
 
@@ -115,32 +139,42 @@ demostración del cambio más grande.
 ## Cómo se hace cada video
 
 1. **Elige la página.** Nombra la página de la documentación y la versión. Léela de arriba abajo.
-2. **Escribe el guion.** Usa los títulos de la misma página como capítulos. Frases cortas, las palabras de la
-   documentación, un ejemplo.
-3. **Prepara la demostración.** Una instalación limpia con datos de prueba, la app a 1920×1080, el zoom del navegador
-   al 125 %, el tema oscuro salvo que el video sea sobre el claro, las notificaciones apagadas.
-4. **Graba.** Pantalla y voz por separado, para poder corregir la voz sin grabar de nuevo. Graba la versión en
-   español con el mismo guion, traducido.
-5. **Edita.** Corta las esperas, acerca la imagen donde debe ir la vista, agrega los títulos de los capítulos y los
-   subtítulos en inglés y en español.
-6. **Revisa antes de publicar.** Sin secretos, sin correos reales, sin rutas, sin cuentas personales; la versión en
-   pantalla es la publicada; cada comando que aparece existe en la documentación.
-7. **Publica.** Título, descripción y capítulos con las plantillas de abajo. Después agrega el video a su página de la
-   documentación.
+2. **Escribe las palabras**, en los dos idiomas. Frases cortas, un ejemplo con nombre, y la palabra técnica junto a la
+   sencilla. Léelas en voz alta antes de seguir.
+3. **Prepara la demostración.** La app de la versión publicada, con un mundo de demostración completo para cada idioma:
+   empresas, personas, planes, pagos y semanas de uso, con correos que terminan en `.example` o en `example.com`.
+4. **La voz.** La tuya, o la de un servicio, nunca la copia de una persona real sin su permiso. Escúchala entera y compárala
+   con el guion. El tiempo de cada palabra mueve todo lo que sigue. Si la hizo una máquina, la descripción lo dice.
+5. **Las imágenes de la app.** De la app real, al doble de tamaño, para que el texto quede nítido. Antes de guardar una,
+   léela: una palabra de prueba, un id, un token, el correo de alguien o un error obligan a hacerla de nuevo.
+6. **La película.** Cada pieza entra cuando se dice su palabra y se queda mientras se habla de ella. Las pantallas del
+   producto van de frente, enteras y quietas; la cámara se mueve solo entre escenas. Las listas quedan todas a la vez.
+7. **Todo dato es real.** Cada comando, respuesta y número en pantalla sale de haberlo corrido.
+8. **Míralo.** Mira cada escena, escúchala, lee los subtítulos. Sin destellos, sin nada tapado, sin nada cortado.
+9. **Exporta** a 1440p y 60 cuadros por segundo para YouTube, a -14 LUFS, con subtítulos y miniatura.
+
+Los clips de la página de inicio son grabaciones de la app sin sonido, de 3 MB como máximo.
 
 ## Títulos y descripciones
 
 - **Título:** `<Lo que vas a hacer> | Tenshi <versión>`. Ejemplo: «Planes, precios y cupones en un solo archivo |
-  Tenshi 2.1».
+  Tenshi 2.2».
 - **Descripción:** una frase sobre lo que muestra el video, el enlace a la página de la documentación, el enlace al
   repositorio, los capítulos con sus tiempos y la versión.
 - **Miniatura:** el fondo oscuro, el diamante con su brillo azul, cuatro palabras como máximo en la letra de títulos,
   una palabra en rosado.
 
+## Dónde vive cada video
+
+Los videos se reproducen desde YouTube, dentro de este sitio: un sitio estático tiene un límite de tamaño, y YouTube da a cada
+visitante la calidad que aguanta su conexión. No se carga nada de YouTube antes de que el visitante presione reproducir. Para
+publicar uno, súbelo y pega su id (el texto después de `watch?v=`) en `src/lib/youtube.json`. Los clips son archivos del sitio.
+
 ## Dónde aparece cada video en el sitio
 
-- **Inicio:** el recorrido.
-- **Learn:** el curso, con el avance de cada visitante guardado en su navegador.
+- **Inicio:** el recorrido, con sus capítulos, y los ocho clips de pantallas reales.
+- **Learn:** el curso y la lección especial, con el avance de cada visitante guardado en su navegador.
+- **Docs, Videos:** Crear un SaaS.
 - **Páginas de la documentación:** la tarjeta del video arriba de su página y las pestañas «Comando / Prompt /
   Agente».
 - **Changelog:** el video de novedades de cada versión.

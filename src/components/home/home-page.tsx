@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { DiamondMark } from '@/components/diamond-mark';
 import { CopyCommand } from '@/components/home/copy-command';
+import { Clips } from '@/components/home/clips';
 import { MatrixRain } from '@/components/home/matrix-rain';
 import {
   MODULES,
@@ -9,15 +10,14 @@ import {
   PHASES,
   SHAPES,
   SPEC_STEPS,
-  TOUR_CHAPTERS,
   type ModuleStatus,
   type PhaseState,
 } from '@/components/home/content';
 import { ThreeWaysDemo } from '@/components/home/three-ways-demo';
-import { VideoPlaceholder } from '@/components/video-placeholder';
+import { Tour } from '@/components/home/tour';
 import { getDictionary } from '@/lib/dictionary';
 import { localize, type Lang } from '@/lib/i18n';
-import { LESSONS } from '@/lib/lessons';
+import { LESSONS, lessonMark } from '@/lib/lessons';
 import { currentVersion, repos, withBasePath } from '@/lib/shared';
 
 const STATUS_COLOR: Record<ModuleStatus, string> = {
@@ -102,20 +102,23 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <section id="tour" className="scroll-mt-16 border-y border-fd-border bg-fd-card">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-10 px-6 py-[72px]">
-          <VideoPlaceholder caption={t.tour.caption} lang={lang} className="min-w-0 flex-[999_1_560px]" />
-          <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5">
-            <Eyebrow>{t.tour.eyebrow}</Eyebrow>
-            <Title className="-mt-2">{t.tour.title}</Title>
-            <ol className="mt-1 flex flex-col gap-1.5">
-              {TOUR_CHAPTERS.map((chapter, i) => (
-                <li key={chapter.en} className="flex items-baseline gap-3 rounded-[10px] border border-fd-border bg-fd-background px-3 py-2.5">
-                  <span className="font-mono text-[13px] text-fd-primary">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-semibold">{chapter[lang]}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <Tour
+            lang={lang}
+            heading={
+              <>
+                <Eyebrow>{t.tour.eyebrow}</Eyebrow>
+                <Title className="-mt-2">{t.tour.title}</Title>
+              </>
+            }
+          />
         </div>
+      </section>
+
+      <section id="clips" className="mx-auto w-full max-w-[1200px] scroll-mt-16 px-6 pt-20">
+        <Eyebrow>{t.clips.eyebrow}</Eyebrow>
+        <Title>{t.clips.title}</Title>
+        <p className="mb-8 mt-2.5 max-w-[680px] text-fd-muted-foreground">{t.clips.text}</p>
+        <Clips lang={lang} />
       </section>
 
       <section id="modules" className="mx-auto w-full max-w-[1200px] scroll-mt-16 px-6 py-20">
@@ -192,7 +195,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 className="tenshi-lift flex items-center gap-3 rounded-xl border border-fd-border bg-fd-background px-4 py-3.5"
               >
                 <span className="grid size-[34px] flex-none place-items-center rounded-[9px] bg-fd-secondary font-mono text-sm font-semibold text-fd-primary">
-                  {i + 1}
+                  {lessonMark(lesson, i)}
                 </span>
                 <span className="text-[14.5px] font-semibold leading-snug">{lesson.title[lang]}</span>
               </Link>

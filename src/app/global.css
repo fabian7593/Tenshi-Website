@@ -105,3 +105,76 @@ html > body[data-scroll-locked] {
     transform: none;
   }
 }
+
+/* The diagrams of the guides (src/components/docs/diagram.tsx): the drawing reads these names, so it follows the theme */
+.diagram {
+  --diagram-line: color-mix(in srgb, var(--color-fd-primary) 60%, var(--color-fd-card));
+  --mermaid-fontFamily: var(--font-inter), sans-serif;
+  --mermaid-background: var(--color-fd-card);
+  --mermaid-primaryColor: var(--color-fd-secondary);
+  --mermaid-mainBkg: var(--color-fd-secondary);
+  --mermaid-actorBkg: var(--color-fd-secondary);
+  --mermaid-stateBkg: var(--color-fd-secondary);
+  --mermaid-labelBoxBkgColor: var(--color-fd-secondary);
+  --mermaid-primaryBorderColor: var(--diagram-line);
+  --mermaid-nodeBorder: var(--diagram-line);
+  --mermaid-actorBorder: var(--diagram-line);
+  --mermaid-labelBoxBorderColor: var(--diagram-line);
+  --mermaid-primaryTextColor: var(--color-fd-foreground);
+  --mermaid-nodeTextColor: var(--color-fd-foreground);
+  --mermaid-actorTextColor: var(--color-fd-foreground);
+  --mermaid-stateLabelColor: var(--color-fd-foreground);
+  --mermaid-labelTextColor: var(--color-fd-foreground);
+  --mermaid-signalTextColor: var(--color-fd-foreground);
+  --mermaid-loopTextColor: var(--color-fd-foreground);
+  --mermaid-textColor: var(--color-fd-foreground);
+  --mermaid-titleColor: var(--color-fd-foreground);
+  --mermaid-lineColor: var(--color-fd-muted-foreground);
+  --mermaid-arrowheadColor: var(--color-fd-muted-foreground);
+  --mermaid-signalColor: var(--color-fd-muted-foreground);
+  --mermaid-transitionColor: var(--color-fd-muted-foreground);
+  --mermaid-actorLineColor: var(--color-fd-border);
+  --mermaid-sequenceNumberColor: var(--color-fd-card);
+  --mermaid-edgeLabelBackground: var(--color-fd-card);
+  --mermaid-flowchartEdgeLabelBackground: var(--color-fd-card);
+  --mermaid-stateEdgeLabelBackground: var(--color-fd-card);
+  --mermaid-flowchartEdgeLabelColor: var(--color-fd-muted-foreground);
+  --mermaid-stateEdgeLabelColor: var(--color-fd-muted-foreground);
+  --mermaid-transitionLabelColor: var(--color-fd-muted-foreground);
+  --mermaid-tertiaryColor: var(--color-fd-background);
+  --mermaid-clusterBkg: var(--color-fd-background);
+  --mermaid-tertiaryBorderColor: var(--color-fd-border);
+  --mermaid-clusterBorder: var(--color-fd-border);
+  --mermaid-noteBkgColor: color-mix(in srgb, var(--color-fd-primary) 14%, var(--color-fd-card));
+  --mermaid-noteBorderColor: var(--diagram-line);
+  --mermaid-noteTextColor: var(--color-fd-foreground);
+}
+/* A drawing that does not fit gets smaller, but never so small that it cannot be read: then its box scrolls */
+.diagram-box {
+  overflow-x: auto;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background: var(--color-fd-card);
+  padding: 1.25rem;
+}
+.diagram-box > svg {
+  display: block;
+  height: auto;
+  min-width: calc(var(--diagram-width) * 0.75);
+  margin-inline: auto;
+}
+@media (max-width: 40rem) {
+  .diagram-box {
+    padding: 0.75rem;
+  }
+}
+.diagram summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-fd-muted-foreground);
+}
+.diagram summary:hover {
+  color: var(--color-fd-foreground);
+}

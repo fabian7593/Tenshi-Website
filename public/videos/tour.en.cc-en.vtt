@@ -1,0 +1,423 @@
+WEBVTT
+
+00:00:05.600 --> 00:00:08.395
+Most of a SaaS is the
+same in every product.
+
+00:00:08.415 --> 00:00:10.814
+The sign-in, the
+companies and their teams,
+
+00:00:10.834 --> 00:00:13.405
+the plans, the payments, the emails,
+
+00:00:13.425 --> 00:00:15.358
+and now the AI.
+
+00:00:18.000 --> 00:00:19.447
+This is Tenshi:
+
+00:00:19.467 --> 00:00:23.019
+an open source framework
+to build a SaaS with AI.
+
+00:00:23.269 --> 00:00:26.435
+With Tenshi, all of that
+is already made and tested,
+
+00:00:26.455 --> 00:00:29.693
+so you work only on what
+makes your product different.
+
+00:00:33.800 --> 00:00:35.718
+What you are going to see is the real app,
+
+00:00:35.738 --> 00:00:37.729
+with demo companies.
+
+00:00:37.829 --> 00:00:41.419
+This is Luna Bakery, one of the
+companies that use this SaaS,
+
+00:00:41.439 --> 00:00:43.805
+and you are looking at it as its owner.
+
+00:00:44.105 --> 00:00:46.075
+The owner invites the team by email,
+
+00:00:46.095 --> 00:00:48.210
+and each person gets a role.
+
+00:00:48.310 --> 00:00:50.766
+A role opens only what that person needs,
+
+00:00:50.786 --> 00:00:53.477
+and nobody can give a
+role above their own.
+
+00:00:54.177 --> 00:00:55.728
+And this is your side.
+
+00:00:55.748 --> 00:00:59.145
+You are the super admin,
+the owner of the SaaS.
+
+00:00:59.165 --> 00:01:02.288
+From here you see every
+company, the plan of each one,
+
+00:01:02.308 --> 00:01:04.745
+and you can suspend one or enter to help,
+
+00:01:04.765 --> 00:01:06.636
+always leaving a trace.
+
+00:01:07.236 --> 00:01:10.359
+It comes in five languages,
+in light and in dark,
+
+00:01:10.379 --> 00:01:12.622
+and it works the same on a phone.
+
+00:01:13.022 --> 00:01:16.884
+Your name, your logo and
+your colors go in one file.
+
+00:01:19.200 --> 00:01:23.828
+Before writing any code, one question
+decides the shape of your SaaS:
+
+00:01:23.848 --> 00:01:25.558
+who is your customer?
+
+00:01:26.358 --> 00:01:30.007
+It can be one person, who
+uses it alone and pays alone.
+
+00:01:30.027 --> 00:01:31.245
+It can be a company:
+
+00:01:31.265 --> 00:01:34.057
+its owner invites a team,
+and they work together.
+
+00:01:34.077 --> 00:01:36.086
+Or it can be an agency:
+
+00:01:36.106 --> 00:01:38.467
+one account that manages
+several businesses,
+
+00:01:38.487 --> 00:01:41.035
+and each business has its own space.
+
+00:01:41.335 --> 00:01:43.925
+And who pays whom is always clear.
+
+00:01:43.945 --> 00:01:45.673
+The super admin is you:
+
+00:01:45.693 --> 00:01:48.123
+you collect, and you never pay.
+
+00:01:48.143 --> 00:01:50.490
+The owner of a company is your customer:
+
+00:01:50.510 --> 00:01:52.892
+the owner chooses the
+plan and pays for it.
+
+00:01:52.912 --> 00:01:54.697
+The team works with the role it was given,
+
+00:01:54.717 --> 00:01:56.479
+and does not pay.
+
+00:01:56.679 --> 00:01:59.884
+All of this is configuration, not code.
+
+00:02:02.000 --> 00:02:03.948
+Now, the money.
+
+00:02:04.348 --> 00:02:06.157
+You create your plans on this screen,
+
+00:02:06.177 --> 00:02:07.799
+as the super admin.
+
+00:02:07.819 --> 00:02:10.609
+Each plan has a price by month or by year,
+
+00:02:10.629 --> 00:02:13.980
+its limits, such as how many
+people or how many files,
+
+00:02:14.000 --> 00:02:15.795
+and what it includes.
+
+00:02:16.095 --> 00:02:19.587
+AI costs you money every
+time a customer uses it.
+
+00:02:19.607 --> 00:02:23.012
+So Tenshi checks each
+plan before it is saved.
+
+00:02:23.212 --> 00:02:26.018
+An example, you charge
+seven dollars a month.
+
+00:02:26.038 --> 00:02:29.028
+Even if your customer uses
+all the AI in the plan,
+
+00:02:29.048 --> 00:02:31.168
+it costs you less than two dollars.
+
+00:02:31.188 --> 00:02:32.450
+The plan is fine.
+
+00:02:32.650 --> 00:02:35.963
+But if it could cost you six,
+you would earn almost nothing,
+
+00:02:35.983 --> 00:02:38.236
+and Tenshi does not let you save it.
+
+00:02:39.136 --> 00:02:41.378
+This is what your customer sees.
+
+00:02:41.398 --> 00:02:44.354
+The owner of Rivera
+Garage has the free plan.
+
+00:02:44.374 --> 00:02:48.274
+The owner compares the
+plans, chooses Pro, and pays.
+
+00:02:49.674 --> 00:02:53.764
+The plan starts at that moment, and
+the receipt is ready to download.
+
+00:02:54.164 --> 00:02:56.806
+To charge for real,
+you turn on a provider:
+
+00:02:56.826 --> 00:03:00.520
+Stripe, PayPal, Tilopay for
+cards in Central America,
+
+00:03:00.540 --> 00:03:03.374
+or a bank transfer that
+you approve by hand.
+
+00:03:03.674 --> 00:03:05.654
+And you choose how they pay you.
+
+00:03:05.674 --> 00:03:09.573
+Automatic, the card is charged by
+itself every month or every year,
+
+00:03:09.593 --> 00:03:11.230
+depending on the plan.
+
+00:03:11.250 --> 00:03:13.263
+In advance, several months at once,
+
+00:03:13.283 --> 00:03:17.454
+with a discount if you want,
+or one single payment for life.
+
+00:03:17.474 --> 00:03:20.444
+And by hand, your
+customer makes a transfer,
+
+00:03:20.464 --> 00:03:23.755
+uploads the receipt, and the
+plan starts when you confirm it.
+
+00:03:24.255 --> 00:03:27.230
+The renewals, the cards
+that fail, the coupons,
+
+00:03:27.250 --> 00:03:31.698
+the refunds and the change of plan in
+the middle of a month are already solved.
+
+00:03:32.098 --> 00:03:33.892
+And you follow the business here:
+
+00:03:33.912 --> 00:03:36.159
+the income of each month, who arrived,
+
+00:03:36.179 --> 00:03:38.175
+who left, and why.
+
+00:03:41.400 --> 00:03:44.276
+The AI is there from the first day.
+
+00:03:44.476 --> 00:03:47.485
+The owner of the bakery asks
+about a price and the hours,
+
+00:03:47.505 --> 00:03:49.732
+and the answer comes from
+the files of the company,
+
+00:03:49.752 --> 00:03:51.852
+with the source of what it says.
+
+00:03:52.452 --> 00:03:56.219
+Each company has its own, and
+no other company can read them.
+
+00:03:56.619 --> 00:03:58.851
+Every answer spends credits.
+
+00:03:58.871 --> 00:04:02.784
+When they run out, the company buys
+a pack or waits for the next month.
+
+00:04:02.804 --> 00:04:06.323
+There is no surprise
+bill, for them or for you.
+
+00:04:06.723 --> 00:04:10.398
+While you build, you can use a
+local model that costs nothing.
+
+00:04:10.418 --> 00:04:12.574
+In production you change
+the configuration,
+
+00:04:12.594 --> 00:04:16.736
+and the same app uses
+OpenAI, Anthropic or Gemini.
+
+00:04:16.756 --> 00:04:18.417
+And they are not the only ones.
+
+00:04:18.437 --> 00:04:20.903
+It also works with Groq, with OpenRouter,
+
+00:04:20.923 --> 00:04:24.498
+and with any other AI that
+is compatible with OpenAI.
+
+00:04:25.598 --> 00:04:30.146
+Agents do a task in several steps,
+and ask before they change anything.
+
+00:04:32.246 --> 00:04:34.740
+Tasks can be scheduled, so
+they repeat by themselves,
+
+00:04:34.760 --> 00:04:37.251
+every day or every week.
+
+00:04:37.751 --> 00:04:40.036
+And the reports turn
+your data into charts,
+
+00:04:40.056 --> 00:04:41.641
+ready to download.
+
+00:04:46.000 --> 00:04:48.051
+Now, your turn.
+
+00:04:48.071 --> 00:04:50.868
+Tenshi is made to work with an AI agent.
+
+00:04:50.888 --> 00:04:54.354
+In Claude Code you install the
+plugin with these two commands,
+
+00:04:54.374 --> 00:04:56.678
+and then you say it in your own words:
+
+00:04:56.698 --> 00:04:59.712
+I want a SaaS for, and your idea.
+
+00:05:00.112 --> 00:05:02.832
+It asks you a few
+questions, one at a time.
+
+00:05:02.852 --> 00:05:04.965
+It downloads the backend and the web,
+
+00:05:04.985 --> 00:05:09.066
+installs them, and ends when you
+are signed in to your own product.
+
+00:05:09.866 --> 00:05:11.946
+Another skill makes your landing page.
+
+00:05:11.966 --> 00:05:14.356
+It asks what you sell and how people buy,
+
+00:05:14.376 --> 00:05:16.971
+and recommends one of four kinds:
+
+00:05:18.671 --> 00:05:20.118
+The rule is simple:
+
+00:05:20.138 --> 00:05:22.694
+scripts first, and the AI second.
+
+00:05:22.714 --> 00:05:24.951
+This command writes a whole new module:
+
+00:05:24.971 --> 00:05:29.894
+its table, its rules, its routes,
+its tests and its documentation.
+
+00:05:29.914 --> 00:05:33.185
+It takes seconds, and it
+always comes out the same.
+
+00:05:36.000 --> 00:05:38.080
+Your product works on your computer.
+
+00:05:38.100 --> 00:05:41.070
+Now it goes online, on the
+server that you prefer,
+
+00:05:41.090 --> 00:05:44.241
+with Docker or with Node and PM2.
+
+00:05:44.341 --> 00:05:47.192
+Before that, this command
+checks the configuration.
+
+00:05:47.212 --> 00:05:49.202
+It tells you what is missing by its name,
+
+00:05:49.222 --> 00:05:51.397
+and it never shows a password.
+
+00:05:51.417 --> 00:05:53.754
+And the server protects you from yourself:
+
+00:05:53.774 --> 00:05:56.497
+in production it does not
+start with the test payments,
+
+00:05:56.517 --> 00:05:59.664
+with test keys, or
+without a secure address.
+
+00:05:59.764 --> 00:06:01.954
+Then you open this address.
+
+00:06:01.974 --> 00:06:05.126
+If it answers OK, your backend is alive.
+
+00:06:05.826 --> 00:06:09.616
+Everything you saw is open
+source, with the Apache license.
+
+00:06:10.116 --> 00:06:11.622
+Bring your idea.
+
+00:06:11.642 --> 00:06:13.647
+The rest is already made.
