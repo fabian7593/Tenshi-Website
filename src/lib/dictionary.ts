@@ -10,7 +10,7 @@ const en = {
     description:
       'Login, roles, companies, plans, payments and AI with credits, already made as modules. Open source, Apache-2.0.',
   },
-  nav: { docs: 'Docs', learn: 'Learn', features: 'Features', shapes: 'SaaS models', roadmap: 'Roadmap' },
+  nav: { docs: 'Docs', app: 'The\u00a0app', learn: 'Learn', features: 'Features', shapes: 'SaaS models', roadmap: 'Roadmap' },
   hero: {
     title: 'The AI SaaS framework',
     text: 'Login, roles, companies, plans, payments and AI with credits are already made, as modules you turn on or off. You write only what makes your product different.',
@@ -38,6 +38,7 @@ const en = {
     list: 'Pick a clip',
     play: 'Play',
     pause: 'Pause',
+    steps: 'See the app, step by step →',
   },
   modules: {
     eyebrow: 'BATTERIES INCLUDED',
@@ -72,7 +73,7 @@ const en = {
     view: 'View on GitHub →',
     backend: {
       title: 'The API',
-      text: 'Express, TypeORM and MariaDB or MySQL. Your code lives in src/, the framework in tenshi/.',
+      text: 'Express, TypeORM and MariaDB, MySQL, PostgreSQL or SQL Server. Your code lives in src/, the framework in tenshi/.',
     },
     frontend: {
       title: 'The app',
@@ -91,7 +92,30 @@ const en = {
     ask: 'I want a SaaS for hair salons',
     videos: 'Videos',
   },
+  app: {
+    metaTitle: 'See the app, step by step',
+    metaDescription: 'Fourteen screens of the real app in order: from the visitor who sees the prices to the company that pays, its team, its AI, an agency and you.',
+    eyebrow: 'THE APP, STEP BY STEP',
+    title: 'See the app, step by step',
+    text: 'One story in fourteen screens: a visitor arrives, creates a company, pays, invites a team and works. At the end, what you see as the owner of the app.',
+    note: 'Real screens of two demo apps made with Tenshi: Huellas, for veterinary clinics, and the app as you download it. The companies and the people are invented.',
+    chapters: 'The parts of the story',
+    step: 'Step',
+    who: 'WHO',
+    go: 'WHERE',
+    see: 'WHAT YOU SEE',
+    side: { visitor: 'Visitor', company: 'Company', agency: 'Agency', platform: 'Platform' },
+    larger: 'See it larger',
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+    endTitle: 'Now make yours',
+    endText: 'Tell Claude Code what you want to sell. It downloads Tenshi, asks you what it needs and leaves the app running.',
+    start: 'Get started',
+    tour: 'Watch it on video',
+  },
   course: {
+    seeApp: 'Never seen the app? See it step by step first\u00a0→',
     metaTitle: 'Learn Tenshi',
     metaDescription: 'A free course in ten lessons, from a request end to end to RAG, guardrails and agents, and a special one on security.',
     eyebrow: 'FREE COURSE · 10 LESSONS + SECURITY',
@@ -127,7 +151,7 @@ const es: Dictionary = {
     description:
       'Login, roles, empresas, planes, pagos e IA con créditos, ya hechos como módulos. Código abierto, Apache-2.0.',
   },
-  nav: { docs: 'Docs', learn: 'Aprende', features: 'Funciones', shapes: 'Modelos de SaaS', roadmap: 'Roadmap' },
+  nav: { docs: 'Docs', app: 'La\u00a0app', learn: 'Aprende', features: 'Funciones', shapes: 'Modelos de SaaS', roadmap: 'Roadmap' },
   hero: {
     title: 'El framework de SaaS con IA',
     text: 'El login, los roles, las empresas, los planes, los pagos y la IA con créditos ya están hechos, como módulos que enciendes o apagas. Tú escribes solo lo que hace distinto a tu producto.',
@@ -155,6 +179,7 @@ const es: Dictionary = {
     list: 'Elige un clip',
     play: 'Reproducir',
     pause: 'Pausar',
+    steps: 'Mira la app, paso a paso →',
   },
   modules: {
     eyebrow: 'TODO INCLUIDO',
@@ -189,7 +214,7 @@ const es: Dictionary = {
     view: 'Ver en GitHub →',
     backend: {
       title: 'La API',
-      text: 'Express, TypeORM y MariaDB o MySQL. Tu código vive en src/, el framework en tenshi/.',
+      text: 'Express, TypeORM y MariaDB, MySQL, PostgreSQL o SQL Server. Tu código vive en src/, el framework en tenshi/.',
     },
     frontend: {
       title: 'La app',
@@ -208,7 +233,30 @@ const es: Dictionary = {
     ask: 'Quiero un SaaS para peluquerías',
     videos: 'Videos',
   },
+  app: {
+    metaTitle: 'Mira la app, paso a paso',
+    metaDescription: 'Catorce pantallas de la app real en orden: desde el visitante que mira los precios hasta la empresa que paga, su equipo, su IA, una agencia y tú.',
+    eyebrow: 'LA APP, PASO A PASO',
+    title: 'Mira la app, paso a paso',
+    text: 'Una historia en catorce pantallas: llega un visitante, crea su empresa, paga, invita a su equipo y trabaja. Al final, lo que ves tú como dueño de la app.',
+    note: 'Pantallas reales de dos apps de ejemplo hechas con Tenshi: Huellas, para veterinarias, y la app tal como la descargas. Las empresas y las personas son inventadas.',
+    chapters: 'Las partes de la historia',
+    step: 'Paso',
+    who: 'QUIÉN',
+    go: 'DÓNDE',
+    see: 'QUÉ SE VE',
+    side: { visitor: 'Visitante', company: 'Empresa', agency: 'Agencia', platform: 'Plataforma' },
+    larger: 'Ver más grande',
+    close: 'Cerrar',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    endTitle: 'Ahora haz la tuya',
+    endText: 'Dile a Claude Code qué quieres vender. Descarga Tenshi, te pregunta lo que necesita y deja la app en marcha.',
+    start: 'Empezar',
+    tour: 'Verla en video',
+  },
   course: {
+    seeApp: '¿Todavía no has visto la app? Mírala primero paso a paso\u00a0→',
     metaTitle: 'Aprende Tenshi',
     metaDescription: 'Un curso gratis de diez lecciones, desde una petición de principio a fin hasta RAG, guardrails y agentes, y una especial de seguridad.',
     eyebrow: 'CURSO GRATIS · 10 LECCIONES + SEGURIDAD',

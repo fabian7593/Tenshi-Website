@@ -2,7 +2,7 @@ import type { Text } from '@/lib/i18n';
 
 /**
  * The words of the home page, in English and Spanish side by side so both stay the same. Every module, skill and
- * command named here exists in the released code (backend 2.2, Tenshi Frontend 2.2); what is still being built says
+ * command named here exists in the released code (backend 2.3, Tenshi Frontend 2.3); what is still being built says
  * so.
  */
 
@@ -318,8 +318,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.2.0, the Claude Code plugin and the videos are out. The pictures of the app come next.',
-      es: 'Este sitio, la versión 2.2.0, el plugin de Claude Code y los videos ya salieron. Siguen las capturas de la app.',
+      en: 'This site, version 2.3.0, the Claude Code plugin, the first videos and the app in pictures are out. The rest of the videos come next.',
+      es: 'Este sitio, la versión 2.3.0, el plugin de Claude Code, los primeros videos y la app en imágenes ya salieron. Sigue el resto de los videos.',
     },
     state: 'started',
   },

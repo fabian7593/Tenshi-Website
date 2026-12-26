@@ -7,15 +7,16 @@
 El sitio del producto y de la documentación de [Tenshi](https://github.com/fabian7593/Tenshi-Backend), el framework
 de SaaS con IA. Está hecho con Next.js y Fumadocs y se exporta como sitio estático.
 
-> **Estado: Tenshi 2.2.0 y su plugin de Claude Code ya salieron (fase 5).** La página de inicio, la documentación de los dos
-> repositorios de código y el curso están listos, en inglés (`/`) y en español (`/es`). El recorrido, los clips y el curso están en video en los dos idiomas. Siguen las capturas de la app. Mira
+> **Estado: Tenshi 2.3.0 y su plugin de Claude Code ya salieron (fase 5).** La página de inicio, la documentación de los dos
+> repositorios de código y el curso están listos, en inglés (`/`) y en español (`/es`). La app se muestra paso a paso en
+> imágenes, en los dos idiomas, y sigue el resto de los videos. Mira
 > el [roadmap](content/docs/roadmap.mdx).
 
 ## Los repositorios de Tenshi
 
 | Repositorio | Qué es |
 | --- | --- |
-| [Tenshi-Backend](https://github.com/fabian7593/Tenshi-Backend) | La API: Express, TypeORM y MariaDB o MySQL, los módulos, el generador y los skills |
+| [Tenshi-Backend](https://github.com/fabian7593/Tenshi-Backend) | La API: Express, TypeORM y MariaDB, MySQL, PostgreSQL o SQL Server, los módulos, el generador y los skills |
 | [Tenshi-Frontend](https://github.com/fabian7593/Tenshi-Frontend) | La app: Next.js, React y Tailwind, todas las pantallas, en cinco idiomas |
 | [Tenshi-Website](https://github.com/fabian7593/Tenshi-Website) | Este sitio: la documentación de los dos repositorios, el curso, el roadmap y los videos |
 

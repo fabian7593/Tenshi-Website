@@ -119,6 +119,9 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Title>{t.clips.title}</Title>
         <p className="mb-8 mt-2.5 max-w-[680px] text-fd-muted-foreground">{t.clips.text}</p>
         <Clips lang={lang} />
+        <Link href={to('/app')} className="tenshi-btn mt-7 inline-block rounded-xl bg-fd-primary px-5 py-3 font-bold text-fd-primary-foreground">
+          {t.clips.steps}
+        </Link>
       </section>
 
       <section id="modules" className="mx-auto w-full max-w-[1200px] scroll-mt-16 px-6 py-20">
@@ -284,6 +287,9 @@ export function HomePage({ lang }: { lang: Lang }) {
             </span>
             <Link href={to('/docs')} className="text-fd-muted-foreground hover:text-fd-foreground">
               {t.nav.docs}
+            </Link>
+            <Link href={to('/app')} className="text-fd-muted-foreground hover:text-fd-foreground">
+              {t.nav.app}
             </Link>
             <Link href={to('/learn')} className="text-fd-muted-foreground hover:text-fd-foreground">
               {t.nav.learn}

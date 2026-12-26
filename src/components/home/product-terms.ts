@@ -44,6 +44,8 @@ export const PRODUCT_TERMS: string[] = [
   'TypeORM',
   'MariaDB',
   'MySQL',
+  'PostgreSQL',
+  'SQL Server',
   'Redis',
   'Express',
   'Next.js',

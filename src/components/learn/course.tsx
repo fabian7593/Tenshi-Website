@@ -90,6 +90,9 @@ export function Course({ lang }: { lang: Lang }) {
         <div className="min-w-0">
           <p className="mb-1.5 text-[13px] font-bold tracking-[.12em] text-[var(--tenshi-pink)]">{t.eyebrow}</p>
           <h1 className="font-display text-[28px] font-semibold leading-tight md:text-[34px]">{t.title}</h1>
+          <Link href={localize(lang, '/app')} className="mt-2 inline-block font-semibold text-fd-primary hover:underline">
+            {t.seeApp}
+          </Link>
         </div>
         <div className="min-w-[240px] flex-[0_1_340px]">
           <div className="flex justify-between text-sm text-fd-muted-foreground">

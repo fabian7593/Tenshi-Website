@@ -30,6 +30,7 @@ const REPOS = [
       '---Start here---',
       'what-you-can-build',
       'getting-started',
+      'databases',
       'build-and-sell',
       'learning-path',
       'working-with-claude',

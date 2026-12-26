@@ -31,7 +31,7 @@ function ways(lang: Lang): { title: string; label: string; items: Way[] } {
           <span className="text-[#f472b6]">$</span> npm run dev
         </div>
         <div className="text-[#a9b5c6]">
-          {'  '}Tenshi 2.2 ready · <span className="text-[#38bdf8]">GET /health → 200</span>
+          {'  '}Tenshi 2.3 ready · <span className="text-[#38bdf8]">GET /health → 200</span>
         </div>
       </>
     ),

@@ -41,6 +41,11 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 - **Learn** (`/learn`, lessons in `src/lib/lessons.ts`, screen in `src/components/learn/course.tsx`): ten lessons, each with its video, the guides to read, two
   real tests to study and what you can explain afterwards. The progress is saved in the browser (no account) and
   `?lesson=3` opens a lesson.
+- **The app** (`/app`, steps in `src/components/app-tour/steps.ts`, screen in `src/components/app-tour/app-tour.tsx`): one story in fourteen
+  screens of the real app, from the visitor to the super admin. Each step says who does it (visitor, company, agency or
+  platform, with the role), where they click and what they see. The pictures are in `public/app/<en|es>/<name>.webp`, 1600 px
+  wide and under 200 KB, always of the app in the language of the page and with invented companies. The numbered dots are drawn
+  over the picture, never inside its file. A picture opens larger when it is pressed.
 - **Roadmap** (`/docs/roadmap`) and **Videos** (`/docs/videos`).
 
 ## Videos

@@ -11,6 +11,7 @@ import { currentVersion, repos } from './shared';
 export function baseOptions(lang: Lang, { inDocs = false }: { inDocs?: boolean } = {}): BaseLayoutProps {
   const t = getDictionary(lang).nav;
   const siteLinks = [
+    { text: t.app, url: localize(lang, '/app') },
     { text: t.learn, url: localize(lang, '/learn') },
     { text: t.features, url: localize(lang, '/#modules') },
     { text: t.shapes, url: localize(lang, '/#shapes') },
@@ -23,7 +24,10 @@ export function baseOptions(lang: Lang, { inDocs = false }: { inDocs?: boolean }
         <span className="flex items-center gap-2.5">
           <DiamondMark size={26} />
           <span className="font-display text-[17px] font-extrabold tracking-[.08em]">TENSHI</span>
-          <span className="rounded-full border border-fd-border px-2 py-0.5 font-mono text-xs text-fd-muted-foreground">
+          {/* On a small laptop the links of the site need its place; inside the docs there is room. */}
+          <span
+            className={`rounded-full border border-fd-border px-2 py-0.5 font-mono text-xs text-fd-muted-foreground ${inDocs ? '' : 'lg:max-xl:hidden'}`}
+          >
             v{currentVersion}
           </span>
         </span>
