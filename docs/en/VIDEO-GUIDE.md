@@ -2,8 +2,8 @@
 
 **English** · [Español](../es/VIDEO-GUIDE.md)
 
-How the Tenshi videos are planned, made and published. The tour, a SaaS from zero, the course, the special lesson and the
-clips of the home page exist, in English and Spanish. The other series are the plan. Every video comes from a docs page,
+How the Tenshi videos are planned, made and published. The tour, a SaaS from zero, the architecture, the course and the
+special lesson exist, in English and Spanish. The other series are the plan. Every video comes from a docs page,
 shows the real app and links back to that page.
 
 ## The rules
@@ -26,7 +26,6 @@ shows the real app and links back to that page.
 | Series | Format | Length | Status |
 | --- | --- | --- | --- |
 | 1. The tour | 16:9 | 6 min | Made |
-| The clips of the home page | 16:9, without sound | 10 to 30 s each, 8 clips | Made |
 | 2. The course | 16:9 | 2 to 4 min each, 10 lessons | Made |
 | The special lesson: security | 16:9 | 5 min | Made |
 | Create a SaaS, from start to finish | 16:9 | 4 min | Made |
@@ -153,8 +152,6 @@ demo of the biggest change.
 8. **Look at it.** Watch every scene, listen to it, read the captions. No flashes, nothing covered, nothing cut.
 9. **Export** at 1440p and 60 pictures a second for YouTube, at -14 LUFS, with captions and a cover.
 
-The clips of the home page are recordings of the app without sound, at most 3 MB each.
-
 ## Titles and descriptions
 
 - **Title:** `<What you will do> | Tenshi <version>`. Example: "Plans, prices and coupons in one file | Tenshi 2.2".
@@ -167,11 +164,11 @@ The clips of the home page are recordings of the app without sound, at most 3 MB
 
 The videos play from YouTube, inside this site: a static site has a limit of size, and YouTube gives each visitor the quality
 that their connection can take. Nothing of YouTube is loaded before the visitor presses play. To publish one, upload it and
-paste its id (the text after `watch?v=`) in `src/lib/youtube.json`. The clips are files of the site.
+paste its id (the text after `watch?v=`) in `src/lib/youtube.json`.
 
 ## Where each video appears on the site
 
-- **Home:** the tour, with its chapters, and the eight clips of real screens.
+- **Home:** the tour, with its chapters, and one player with the list of the videos that teach the most.
 - **Learn:** the course and the special lesson, with the progress of each visitor saved in their browser.
 - **Docs, Videos:** Create a SaaS.
 - **Docs pages:** the video card at the top of its page, and the "Command / Prompt / Agent" tabs.

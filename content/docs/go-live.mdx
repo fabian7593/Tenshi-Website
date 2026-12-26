@@ -1,0 +1,133 @@
+---
+title: Put it on the internet
+description: One server, one domain and one command. The database, the backend, the web and the https padlock.
+---
+
+This is the simplest way: **one server with Docker runs everything**. If you already have Vercel, PM2 or a managed database,
+go to [Deployment of the backend](/docs/backend/deployment) and [of the web](/docs/frontend/deployment).
+
+## What you need
+
+| | Why |
+| --- | --- |
+| A Linux server with Docker | Any company that rents servers (VPS). Docker Compose 2.24.4 or newer |
+| A domain | The address of your app, for example `app.example.com` |
+| An email service | Resend, Brevo or your SMTP: to confirm accounts and send receipts |
+| An account in Stripe, PayPal or Tilopay | To charge. You can also begin with bank transfers |
+
+**What you pay:** the server, the domain, the email if you send a lot, and the fee of the payment company for each charge.
+Tenshi takes nothing.
+
+## 1. Point the domain to the server
+
+In the page where you bought the domain, create a record of type `A`: the name `app` and the IP of the server. Open the ports
+80 and 443 in the firewall of the server.
+
+## 2. Prepare the settings, on your computer
+
+In the folder of the backend. Change `app.example.com` for your address:
+
+```bash
+npm run tenshi config set -- --env=prod \
+  COMPANY.BACKEND_HOST=https://app.example.com/ COMPANY.FRONT_END_HOST=https://app.example.com/ \
+  COMPANY.LOGIN_URL=https://app.example.com/ COMPANY.LANDING_PAGE=https://app.example.com/ \
+  PAYMENTS.RETURN_URL=https://app.example.com/billing/return \
+  "PAYMENTS.CANCEL_URL=https://app.example.com/billing/plans?canceled=1" \
+  PAYMENTS.PROVIDERS.FAKE.ENABLED=false PAYMENTS.PROVIDERS.MANUAL.ENABLED=true PAYMENTS.DEFAULT_PROVIDER=manual \
+  EMAIL.PROVIDER=resend
+```
+
+It writes `tenshi-config.prod.json`. On Windows PowerShell, write it in one line, without the `\`, and `--` as `'--'`.
+
+**How will you charge?** `manual` is a bank transfer that you confirm, and it needs no account. For Stripe, open that file,
+look for `PAYMENTS`, and write `"DEFAULT_PROVIDER": "stripe"` and, inside `STRIPE`, `"ENABLED": true`.
+
+Save the change in your repository: this file has no secrets.
+
+## 3. Bring the two projects to the server
+
+Your backend and your web, one **next to** the other:
+
+```bash
+git clone <the address of your backend> backend
+git clone <the address of your web> web
+```
+
+## 4. Write the secrets, only on the server
+
+They go in two files. **Never save them in the repository.** This command makes a random value; use a different one each time:
+
+```bash
+openssl rand -base64 48
+```
+
+**`web/.env`**: start with `cp .env.example .env` and fill these:
+
+| Line | What goes there |
+| --- | --- |
+| `APP_DOMAIN`, `ACME_EMAIL` | Your address without `https://`, and your email. With them comes the padlock |
+| `TENSHI_API_KEY` | A random value |
+| `TENSHI_FRONTEND_SESSION_KEYS` | What this writes: `echo "v1:$(openssl rand -base64 32)"` |
+| `TENSHI_DB_PASSWORD` and the four `TENSHI_JWT_…` | Five random values, all different |
+| `TENSHI_SUPER_ADMIN_PASSWORD` | Your password to sign in the first time |
+
+**`backend/.env.production`**: the rest, only of what you use:
+
+| Line | When |
+| --- | --- |
+| `TENSHI_TWO_FACTOR_ENCRYPTION_KEY`, `TENSHI_WEBHOOKS_ENCRYPTION_KEY` | If those modules are on. A random value for each one |
+| `TENSHI_EMAIL_FROM`, `TENSHI_EMAIL_RESEND_API_KEY` | The address your emails come from, and the key of Resend |
+| `TENSHI_PAYMENTS_STRIPE_SECRET_KEY`, `TENSHI_PAYMENTS_STRIPE_WEBHOOK_SECRET` | With Stripe |
+
+The names for the others are in [Configuration](/docs/backend/configuration#environment-variables).
+
+## 5. Start it
+
+They build the two projects, check that nothing is missing, create the tables and your administrator, and start everything:
+
+```bash
+cd web
+docker compose build
+docker compose run --rm backend npm run config:check:prod
+docker compose run --rm backend npm run setup:prod -- --yes
+docker compose up -d
+```
+
+Open `https://app.example.com`. The first visit takes a few seconds, while the padlock arrives.
+
+## 6. Before you invite anybody
+
+1. **The payments.** In Stripe, create a webhook to `https://app.example.com/payments/webhooks/stripe`. (Use `paypal` or
+   `tilopay` at the end for the others.)
+2. **The plans.** Create them in **Platform › Plans**.
+3. **Buy the cheapest plan with your own card**, look at the receipt, and give yourself the money back.
+4. **Your terms and your privacy policy** are your own words, not the example ones.
+5. **Go through the [checklist](/docs/backend/build-and-sell#10-going-live-the-checklist).**
+
+## 7. Copies, every day
+
+```bash
+docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb-dump --single-transaction -u tenshi tenshi' > backup.sql
+```
+
+Take that file to **another** place, with the files of your users, the two files of secrets and `tenshi-config.prod.json`.
+And restore it once, to know that it works. [How](/docs/backend/deployment#backups).
+
+## If something does not work
+
+| What you see | What to do |
+| --- | --- |
+| The backend stops when it starts | `docker compose logs backend`. It names what is missing, never its value |
+| The address does not open | The domain does not point to the server yet, or the ports are closed: `docker compose logs caddy` |
+| The emails do not arrive | **Platform › Email** says why. Usually the domain is not verified in the email service |
+| Somebody paid and it says pending | The webhook is not there or its secret is wrong. The payment has its history in **Platform › Payments** |
+
+## A new version of your app
+
+Make a copy first. Then, on the server, `git pull` in the two folders, and in `web`:
+
+```bash
+docker compose build
+docker compose run --rm backend npm run setup:prod -- --yes
+docker compose up -d
+```

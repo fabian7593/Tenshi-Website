@@ -2,7 +2,7 @@ import type { Text } from '@/lib/i18n';
 
 /**
  * The words of the home page, in English and Spanish side by side so both stay the same. Every module, skill and
- * command named here exists in the released code (backend 2.3, Tenshi Frontend 2.3); what is still being built says
+ * command named here exists in the released code (backend 2.4, Tenshi Frontend 2.4); what is still being built says
  * so.
  */
 
@@ -15,8 +15,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     key: 'auth',
     title: { en: 'Accounts and 2FA', es: 'Cuentas y 2FA' },
     text: {
-      en: 'Sign-up, login, sessions, OAuth and codes from an app.',
-      es: 'Registro, inicio de sesión, sesiones, OAuth y códigos de una app.',
+      en: 'Sign-up, sign-in with Google and others, and a second code from the phone.',
+      es: 'Registro, entrada con Google y otros, y un segundo código del teléfono.',
     },
     status: 'ready',
     label: READY,
@@ -35,8 +35,8 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     key: 'organizations',
     title: { en: 'Companies and agencies', es: 'Empresas y agencias' },
     text: {
-      en: 'Tenant isolation that fails closed, seats, brands and domains.',
-      es: 'Aislamiento entre empresas que falla cerrado, puestos, marcas y dominios.',
+      en: 'Each company sees only its own data. Teams, brands and domains.',
+      es: 'Cada empresa ve solo lo suyo. Equipos, marcas y dominios.',
     },
     status: 'ready',
     label: READY,
@@ -85,18 +85,18 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     key: 'rag',
     title: { en: 'Search with citations', es: 'Búsqueda con citas' },
     text: {
-      en: 'Embeddings, hybrid search and answers that cite their source.',
-      es: 'Embeddings, búsqueda híbrida y respuestas que citan su fuente.',
+      en: 'The AI answers from your files and shows where it read it.',
+      es: 'La IA responde con tus archivos y muestra dónde lo leyó.',
     },
     status: 'ready',
     label: READY,
   },
   {
     key: 'guardrails',
-    title: { en: 'Guardrails', es: 'Guardrails' },
+    title: { en: 'Safe AI', es: 'IA segura' },
     text: {
-      en: 'The OWASP LLM Top 10 of 2026, and an AI that never invents your prices.',
-      es: 'El OWASP LLM Top 10 de 2026, y una IA que nunca inventa tus precios.',
+      en: 'Guards for what goes in and what comes out, and your prices always from your plans.',
+      es: 'Filtros para lo que entra y lo que sale, y tus precios siempre desde tus planes.',
     },
     status: 'ready',
     label: READY,
@@ -113,10 +113,10 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
   },
   {
     key: 'mcp',
-    title: { en: 'MCP, webhooks and jobs', es: 'MCP, webhooks y trabajos' },
+    title: { en: 'Connect other tools', es: 'Conecta otras herramientas' },
     text: {
-      en: 'Plug Tenshi into any agent; signed webhooks and durable jobs.',
-      es: 'Conecta Tenshi a cualquier agente; webhooks firmados y trabajos que no se pierden.',
+      en: 'Your customers connect their own AI and their systems, with MCP and webhooks.',
+      es: 'Tus clientes conectan su propia IA y sus sistemas, con MCP y webhooks.',
     },
     status: 'ready',
     label: READY,
@@ -156,7 +156,7 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
     title: { en: 'A landing page', es: 'Una landing' },
     text: {
       en: 'Four kinds, for how your customers buy. A skill writes the words with you.',
-      es: 'Cuatro tipos, según cómo compran tus clientes. Un skill escribe los textos contigo.',
+      es: 'Cuatro tipos, según cómo compran tus clientes. Una skill escribe los textos contigo.',
     },
     status: 'ready',
     label: READY,
@@ -215,47 +215,42 @@ export const SPEC_STEPS: { n: string; t: Text; d: Text }[] = [
   { n: '06', t: { en: 'Docs', es: 'Docs' }, d: { en: 'English and Spanish', es: 'Inglés y español' } },
 ];
 
-/** The short clips of the home page: `public/videos/<id>.<lang>.mp4`. */
-export const CLIPS: { id: string; t: Text; d: Text }[] = [
+/** The videos of the section "See it working": names of `src/lib/videos.json`, all of them on YouTube. */
+export const VIDEOS: { id: string; t: Text; d: Text }[] = [
   {
-    id: 'clip-chat',
-    t: { en: 'The AI answers with its sources', es: 'La IA responde con sus fuentes' },
-    d: { en: 'The answer comes from the files of the company, and says which one.', es: 'La respuesta sale de los archivos de la empresa, y dice de cuál.' },
+    id: 'create-a-saas',
+    t: { en: 'A SaaS from zero to its first customer', es: 'Un SaaS de cero a su primer cliente' },
+    d: { en: 'Huellas, an app for veterinary clinics: from an empty folder to a clinic that works with it.', es: 'Huellas, una app para veterinarias: de una carpeta vacía a una clínica que trabaja con ella.' },
   },
   {
-    id: 'clip-checkout',
-    t: { en: 'A payment in test mode', es: 'Un pago en modo de prueba' },
-    d: { en: 'The owner of a company chooses a plan, pays, and the plan starts. No card is charged.', es: 'El dueño de una empresa elige un plan, paga y el plan empieza. No se cobra ninguna tarjeta.' },
+    id: 'architecture',
+    t: { en: 'The architecture, piece by piece', es: 'La arquitectura, pieza por pieza' },
+    d: { en: 'What happens inside from the moment somebody presses a button until the answer comes back.', es: 'Qué pasa por dentro desde que alguien aprieta un botón hasta que vuelve la respuesta.' },
   },
   {
-    id: 'clip-plan',
-    t: { en: 'A plan and its prices', es: 'Un plan y sus precios' },
-    d: { en: 'Its limits, its prices, and the most that its AI could cost you.', es: 'Sus límites, sus precios y lo máximo que te puede costar su IA.' },
+    id: 'lesson-03',
+    t: { en: 'Nobody does more than their role allows', es: 'Nadie hace más de lo que su rol permite' },
+    d: { en: 'How people sign in, and how each role opens some doors and not others.', es: 'Cómo entra cada persona, y cómo cada rol abre unas puertas y otras no.' },
   },
   {
-    id: 'clip-credits',
-    t: { en: 'The credits and their history', es: 'Los créditos y su historial' },
-    d: { en: 'How many are left, and what each one was used for.', es: 'Cuántos quedan y en qué se usó cada uno.' },
+    id: 'lesson-05',
+    t: { en: 'Each company sees only its own data', es: 'Cada empresa ve solo lo suyo' },
+    d: { en: 'Many companies in the same app, and what keeps them apart.', es: 'Muchas empresas en la misma app, y qué las mantiene separadas.' },
   },
   {
-    id: 'clip-visitor',
-    t: { en: 'The chat for the customers of a company', es: 'El chat para los clientes de una empresa' },
-    d: { en: 'It lives on the website of the company, answers with its files, and can call a person.', es: 'Vive en el sitio web de la empresa, responde con sus archivos y puede llamar a una persona.' },
+    id: 'lesson-06',
+    t: { en: 'Plans and payments', es: 'Los planes y los cobros' },
+    d: { en: 'How a company pays, and what happens when a payment gets lost on the way.', es: 'Cómo paga una empresa, y qué pasa cuando un pago se pierde en el camino.' },
   },
   {
-    id: 'clip-roles',
-    t: { en: 'Nobody sees more than their level', es: 'Nadie ve más que su nivel' },
-    d: { en: 'An administrator does not see the role of the owner, and gives only the roles below their own.', es: 'Un administrador no ve el rol de la dueña, y solo da los roles que están debajo del suyo.' },
+    id: 'lesson-09',
+    t: { en: 'The AI answers with your files', es: 'La IA responde con tus archivos' },
+    d: { en: 'How it finds the right page of a document, and says where it read it.', es: 'Cómo encuentra la página correcta de un documento, y dice dónde la leyó.' },
   },
   {
-    id: 'clip-signin',
-    t: { en: 'Signing in with a second step', es: 'Entrar con un segundo paso' },
-    d: { en: 'The password first, and then the code of the phone.', es: 'Primero la contraseña, y después el código del teléfono.' },
-  },
-  {
-    id: 'clip-webhook',
-    t: { en: 'A webhook and its delivery', es: 'Un webhook y su entrega' },
-    d: { en: 'The company sends what happens to its other tools, and sees that it arrived.', es: 'La empresa envía lo que pasa a sus otras herramientas, y ve que llegó.' },
+    id: 'security',
+    t: { en: 'Ten attacks, and what stops them', es: 'Diez ataques, y qué los frena' },
+    d: { en: 'A real app attacked in ten ways, one by one.', es: 'Una app de verdad atacada de diez maneras, una por una.' },
   },
 ];
 
@@ -283,7 +278,7 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     t: { en: 'Foundation', es: 'Base' },
     d: {
       en: 'Sign-in, themes, languages, account, roles, the generator and the skills.',
-      es: 'Inicio de sesión, temas, idiomas, cuenta, roles, el generador y los skills.',
+      es: 'Inicio de sesión, temas, idiomas, cuenta, roles, el generador y las skills.',
     },
     state: 'done',
   },
@@ -318,8 +313,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.3.0, the Claude Code plugin, the first videos and the app in pictures are out. The rest of the videos come next.',
-      es: 'Este sitio, la versión 2.3.0, el plugin de Claude Code, los primeros videos y la app en imágenes ya salieron. Sigue el resto de los videos.',
+      en: 'This site, version 2.4.0, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
+      es: 'Ya salieron este sitio, la versión 2.4.0, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
     },
     state: 'started',
   },

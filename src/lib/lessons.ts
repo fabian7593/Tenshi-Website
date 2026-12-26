@@ -17,7 +17,7 @@ export type Lesson = {
   special?: true;
 };
 
-const backendRef = 'v2.3.0';
+const backendRef = 'v2.4.0';
 export const testUrl = (path: string) => `${repos.backend}/blob/${backendRef}/${path}`;
 
 export const LESSONS: Lesson[] = [

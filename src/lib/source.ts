@@ -30,7 +30,7 @@ export const source = loader(docs.toFumadocsSource(), {
 // the links written into llms.txt are plain text: with a base path (GitHub Pages) they must carry it
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${withBasePath(page.url)})
-
+${page.data.description ? `\n${page.data.description}\n` : ''}
 ${await page.data.getText('processed')}`,
   // link to the files under `/llms.mdx`
   renderUrl: (item) => withBasePath(/^\/.*\.(md|txt)$/.test(item.url) ? `/llms.mdx${item.url}` : item.url),

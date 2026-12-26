@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CHAPTERS, type Picture, type Side, type Spot, type Step } from '@/components/app-tour/steps';
+import { PluginCommands } from '@/components/home/copy-command';
 import { getDictionary } from '@/lib/dictionary';
 import { localize, type Lang } from '@/lib/i18n';
 import { withBasePath } from '@/lib/shared';
@@ -171,8 +172,9 @@ export function AppTour({ lang }: { lang: Lang }) {
       <section className="mx-auto flex w-full max-w-[1200px] flex-col items-start gap-3 px-6 py-16">
         <h2 className="font-display text-[26px] font-semibold leading-tight md:text-[32px]">{t.endTitle}</h2>
         <p className="max-w-[640px] text-fd-muted-foreground">{t.endText}</p>
+        <PluginCommands title={getDictionary(lang).hero.install} labels={getDictionary(lang).copy} />
         <div className="mt-2 flex flex-wrap gap-3">
-          <Link href={localize(lang, '/docs/backend/getting-started')} className="tenshi-btn rounded-xl bg-fd-primary px-5 py-3 font-bold text-fd-primary-foreground">
+          <Link href={localize(lang, '/docs/first-saas')} className="tenshi-btn rounded-xl bg-fd-primary px-5 py-3 font-bold text-fd-primary-foreground">
             {t.start}
           </Link>
           <Link href={localize(lang, '/#tour')} className="tenshi-btn rounded-xl border border-fd-border bg-fd-card px-5 py-3 font-semibold">

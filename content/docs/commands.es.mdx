@@ -1,0 +1,95 @@
+---
+title: Todos los comandos
+description: Qué hace cada comando, en una línea. Los del backend y los de la web.
+---
+
+<Callout title="Dos cosas que ayudan">
+  Agrega `-- --help` a cualquier comando del backend y explica sus opciones. En PowerShell de Windows, escribe `'--'` con sus
+  comillas donde veas `--` solo.
+</Callout>
+
+## El backend
+
+Córrelos en la carpeta del backend. Los que escriben archivos aceptan `--dry-run`: muestran lo que harían y no escriben nada.
+
+### Instalar y mirar
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi init` | Instala el proyecto: pregunta, escribe la configuración y los secretos, y prepara la base de datos |
+| `npm run setup` | Crea las tablas que faltan. Se puede repetir |
+| `npm run dev` | Enciende el backend en tu computadora |
+| `npm run doctor` | Lee la base de datos y dice qué está dañado, y cómo repararlo |
+
+### Crear
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi -- generate module <Name> --tenant` | Una parte nueva con una tabla |
+| `npm run tenshi -- generate --spec <file.json>` | Una parte nueva con varias tablas, desde un archivo |
+| `npm run tenshi -- generate entity <module> <Name>` | Una tabla más para una parte que ya existe |
+| `npm run tenshi -- generate endpoint <module> <Table> <name>` | Una ruta más, para que escribas su regla |
+| `npm run tenshi contract` | Le cuenta a la web qué cambió (`openapi.json`) |
+| `npm run tenshi map` | Escribe un mapa del proyecto, para ti o para una IA |
+
+### La base de datos
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi migrate status` | Qué cambios están aplicados |
+| `npm run migration:generate -- <Name>` | Escribe el cambio después de que agregas una columna |
+| `npm run tenshi migrate run` | Aplica lo que falta |
+| `npm run tenshi migrate revert` | Deshace el último |
+| `npm run tenshi tenancy status` | Dice si los datos trabajan con empresas. `to-multi` y `to-single` lo cambian |
+
+### Módulos y configuración
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi module status` | Qué módulos están encendidos |
+| `npm run tenshi module enable <name>` | Enciende uno, con los que necesita. `disable` lo apaga y conserva sus datos |
+| `npm run tenshi module purge <name>` | **Borra** los datos de un módulo apagado. Antes hace una copia |
+| `npm run tenshi config get <KEY>` | Muestra un ajuste |
+| `npm run tenshi config set -- <KEY>=<value>` | Lo cambia, y revisa que la app siga arrancando |
+| `npm run tenshi config check -- --env=prod` | Dice qué falta antes de salir a internet |
+
+### Planes, pagos y llaves
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi plans -- apply --file=plans.json` | Crea y actualiza tus planes desde un archivo |
+| `npm run tenshi plans -- export --file=plans.json` | Escribe ese archivo con los planes que tienes |
+| `npm run tenshi payments stripe-domain <host>` | Deja que Apple Pay y Google Pay aparezcan en tu dominio |
+| `npm run tenshi apikey -- create --name=<name>` | Una llave para otra app tuya. También `list` y `revoke <id>` |
+| `npm run tenshi email preview` | Escribe todos los correos como páginas, para mirarlos |
+
+### La IA
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tenshi embeddings:download` | Descarga el modelo que busca en tus archivos (unos 240 MB) |
+| `npm run tenshi rag rebuild-fulltext` | Repara la búsqueda por palabras después de un apagón |
+
+Un comando nunca pide una contraseña dentro de la línea: la escribes cuando te la pregunta, o la pones en `.env`.
+
+### En un servidor
+
+Allí la app ya está compilada y los nombres terminan en `:prod`: `npm run setup:prod`, `npm run config:check:prod`,
+`npm run migration:status:prod`, `npm run doctor:prod`.
+
+## La web
+
+Córrelos en la carpeta de la web.
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run tf -- init` | Pregunta el aspecto y los idiomas, y conecta la web con el backend |
+| `npm run dev` | Enciende la web en tu computadora |
+| `npm run tf -- preview --template=halo --mobile-navigation=tabs` | Muestra otro aspecto sin cambiar el tuyo |
+| `npm run tf -- landing --type=self-service` | Enciende la página pública de tu SaaS |
+| `npm run tf -- contract sync --from=../backend` | Trae lo que cambió en el backend |
+| `npm run tf -- generate feature <table> --kind=crud` | Hace las pantallas de una tabla |
+| `npm run tf -- generate screen <table>/<name> --kind=list` | Una pantalla más |
+| `npm run tf -- config check` | Revisa tus colores y tu configuración |
+| `npm run tf -- doctor` | Dice qué falta para arrancar |
+| `npm run tf -- check` | Todo lo que tiene que pasar antes de publicar |

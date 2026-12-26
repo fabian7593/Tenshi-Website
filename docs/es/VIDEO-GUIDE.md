@@ -2,8 +2,8 @@
 
 [English](../en/VIDEO-GUIDE.md) · **Español**
 
-Cómo se planean, se hacen y se publican los videos de Tenshi. El recorrido, un SaaS desde cero, el curso, la lección especial
-y los clips de la página de inicio ya existen, en inglés y en español. Las demás series son el plan. Cada video sale de una
+Cómo se planean, se hacen y se publican los videos de Tenshi. El recorrido, un SaaS desde cero, la arquitectura, el curso
+y la lección especial ya existen, en inglés y en español. Las demás series son el plan. Cada video sale de una
 página de la documentación, muestra la app real y enlaza de vuelta a esa página.
 
 ## Las reglas
@@ -27,7 +27,6 @@ página de la documentación, muestra la app real y enlaza de vuelta a esa pági
 | Serie | Formato | Duración | Estado |
 | --- | --- | --- | --- |
 | 1. El recorrido | 16:9 | 6 min | Hecho |
-| Los clips de la página de inicio | 16:9, sin sonido | 10 a 30 s cada uno, 8 clips | Hechos |
 | 2. El curso | 16:9 | 2 a 4 min cada una, 10 lecciones | Hecho |
 | La lección especial: la seguridad | 16:9 | 5 min | Hecha |
 | Crear un SaaS, de principio a fin | 16:9 | 4 min | Hecho |
@@ -153,8 +152,6 @@ demostración del cambio más grande.
 8. **Míralo.** Mira cada escena, escúchala, lee los subtítulos. Sin destellos, sin nada tapado, sin nada cortado.
 9. **Exporta** a 1440p y 60 cuadros por segundo para YouTube, a -14 LUFS, con subtítulos y miniatura.
 
-Los clips de la página de inicio son grabaciones de la app sin sonido, de 3 MB como máximo.
-
 ## Títulos y descripciones
 
 - **Título:** `<Lo que vas a hacer> | Tenshi <versión>`. Ejemplo: «Planes, precios y cupones en un solo archivo |
@@ -168,11 +165,11 @@ Los clips de la página de inicio son grabaciones de la app sin sonido, de 3 MB 
 
 Los videos se reproducen desde YouTube, dentro de este sitio: un sitio estático tiene un límite de tamaño, y YouTube da a cada
 visitante la calidad que aguanta su conexión. No se carga nada de YouTube antes de que el visitante presione reproducir. Para
-publicar uno, súbelo y pega su id (el texto después de `watch?v=`) en `src/lib/youtube.json`. Los clips son archivos del sitio.
+publicar uno, súbelo y pega su id (el texto después de `watch?v=`) en `src/lib/youtube.json`.
 
 ## Dónde aparece cada video en el sitio
 
-- **Inicio:** el recorrido, con sus capítulos, y los ocho clips de pantallas reales.
+- **Inicio:** el recorrido, con sus capítulos, y un reproductor con la lista de los videos que más enseñan.
 - **Learn:** el curso y la lección especial, con el avance de cada visitante guardado en su navegador.
 - **Docs, Videos:** Crear un SaaS.
 - **Páginas de la documentación:** la tarjeta del video arriba de su página y las pestañas «Comando / Prompt /

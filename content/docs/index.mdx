@@ -1,21 +1,20 @@
 ---
 title: Tenshi documentation
-description: The AI SaaS framework. These docs cover version 2.3, the latest one.
+description: The AI SaaS framework. These docs cover version 2.4, the latest one.
 ---
 
 Tenshi gives you the parts every SaaS needs, already made: accounts and 2FA, roles, companies and agencies, plans,
 payments, AI with credits and the screens for all of it. You write only what makes your product different.
 
-<Callout title="Docs start at 2.1">
-  Version 2.1 is the first version documented on this site. Nothing older is published, and there is no upgrade path
-  from anything older. From 2.2 to 2.3, follow [Upgrading](/docs/backend/upgrading).
-</Callout>
+## Where do I start?
 
-## Where the docs come from
-
-This site does not keep its own copy of the guides. At build time it reads the `docs/en` folder of the two code
-repositories, at their released version, so a page here always matches the code it describes. The Spanish pages come
-from `docs/es` of the same repositories and live under [/es/docs](/es/docs).
+- **I have an idea and I do not program:** see [the app in pictures](/app), then
+  [what you can build](/docs/backend/what-you-can-build) and [build and sell](/docs/backend/build-and-sell).
+- **I am a developer and I am deciding:** [what it does not include](/docs/backend/what-you-can-build#8-what-it-does-not-include-and-why),
+  [the architecture](/docs/backend/architecture) and [the frequent questions](/docs/questions).
+- **I want to make one now:** [your first SaaS, from zero to a paid plan](/docs/first-saas).
+- **I already have it installed:** [how do I…?](/docs/how-do-i), [all the commands](/docs/commands) and
+  [put it on the internet](/docs/go-live).
 
 <Cards>
   <Card title="Tenshi Backend" href="/docs/backend">
@@ -34,6 +33,9 @@ from `docs/es` of the same repositories and live under [/es/docs](/es/docs).
 
 ## Start from zero
 
+You need Node.js 22.13 or newer, Git, and a database that is running
+([MariaDB is the usual one](/docs/backend/getting-started#2-install-mariadb-if-you-do-not-have-it)).
+
 In Claude Code, two commands install the plugin:
 
 ```text
@@ -42,7 +44,9 @@ In Claude Code, two commands install the plugin:
 ```
 
 Then say what you want: "I want a SaaS for hair salons". It asks whether you want the web of Tenshi (recommended) or only
-the backend, downloads the newest version and leaves it running. By hand: [getting started](/docs/backend/getting-started).
+the backend, downloads the newest version and leaves it running. By hand: [your first SaaS](/docs/first-saas).
+
+To make and change screens with Claude Code, add the plugin of the web too: `/plugin install tenshi-frontend@tenshi`.
 
 ## Three ways to do a task
 
@@ -72,3 +76,8 @@ Most tasks have a command, a Claude Code skill and an agent. For example, to set
 </Tabs>
 
 None of them asks you for a password or an API key: you write those in your `.env` file.
+
+## Where the docs come from
+
+The guides of the backend and of the web are read from their repositories when this site is made, so each page matches the code
+it describes. These docs start at version 2.1. Coming from an older one? Follow [Upgrading](/docs/backend/upgrading).

@@ -1,0 +1,161 @@
+---
+title: Tu primer SaaS, de cero a un plan pagado
+description: Una app para panaderías, desde una carpeta vacía hasta una empresa que paga. Cada paso, en orden.
+---
+
+Hacemos una app para panaderías. Cada panadería se registra, guarda sus clientes y sus pedidos, y paga cuando necesita más.
+Terminas con la app abierta en tu computadora y un primer pago, con dinero de prueba.
+
+<Callout title="¿Prefieres no escribir comandos?">
+  En Claude Code, escribe `/plugin marketplace add fabian7593/Tenshi-Backend`, después `/plugin install tenshi@tenshi`, y di
+  «quiero un SaaS para panaderías». Te pregunta y hace todo esto. Esta página es lo mismo, a mano.
+</Callout>
+
+<SiteVideo name="create-a-saas" title="Crea un SaaS, de principio a fin" />
+
+## Qué necesitas
+
+- **Node.js** 22.13 o más nuevo, y **Git**.
+- **Una base de datos** instalada y encendida. [Lo más común es MariaDB](/es/docs/backend/getting-started#2-instala-mariadb-si-no-la-tienes).
+- Dos terminales. En PowerShell de Windows, escribe `'--'` con sus comillas donde veas `--` solo.
+
+## 1. El backend
+
+El backend es la parte que nadie ve: guarda los datos y tiene las reglas.
+
+```bash
+git clone https://github.com/fabian7593/Tenshi-Backend.git backend
+cd backend
+npm ci
+npm run tenshi init
+```
+
+El instalador hace una pregunta a la vez, en inglés. Para las panaderías responde esto, y presiona Enter en lo demás:
+
+| Pregunta | Respuesta |
+| --- | --- |
+| What kind of project is it? (qué tipo de proyecto) | **SaaS** |
+| Name of the project (el nombre) | Bakery |
+| La base de datos, su usuario y su contraseña | Los de tu base. Como nombre escribe `bakery`: la crea por ti |
+| What kind of SaaS is it? (qué tipo de SaaS) | **team**: una empresa con su gente |
+| Payment providers (con qué se cobra) | **fake**: una página de prueba, sin dinero real |
+| El correo y la contraseña del super administrador | Los tuyos. El super administrador **eres tú** |
+
+## 2. Mira los correos sin enviarlos
+
+```bash
+npm run tenshi config set -- EMAIL.PROVIDER=outbox
+```
+
+Ahora cada correo se guarda como un archivo en la carpeta `.tenshi/outbox/`. Lo necesitas en el paso 6, para confirmar la
+primera cuenta.
+
+## 3. Tus dos tablas
+
+Escribe en un archivo lo que guarda una panadería:
+
+```json title="backend/bakery.json"
+{
+  "module": "bakery",
+  "description": "The customers of a bakery and their orders",
+  "tenant": true,
+  "memberAccess": "edit",
+  "tables": [
+    { "name": "Customer", "labels": { "en": "customers", "es": "clientes" },
+      "fields": ["name:string", "phone:string?", "email:string?"] },
+    { "name": "Order", "labels": { "en": "orders", "es": "pedidos" },
+      "planLimit": "orders_per_month",
+      "fields": ["delivery_date:date", "status:options=pending/baking/ready/delivered", "total:number", "note:text?"] }
+  ],
+  "relations": [
+    { "type": "one-to-many", "parent": "Customer", "child": "Order", "field": "customer_id", "required": true, "onDelete": "RESTRICT" }
+  ]
+}
+```
+
+Tres líneas deciden lo importante:
+
+- `"tenant": true`: **cada panadería ve solo lo suyo**.
+- `"memberAccess": "edit"`: la gente que invita una panadería puede ver, crear y editar. Solo el dueño y el administrador borran.
+- `"planLimit": "orders_per_month"`: cada pedido cuenta contra el plan de la panadería.
+
+El `?` marca lo que puede quedar vacío.
+
+```bash
+npm run tenshi -- generate --spec bakery.json
+```
+
+Escribe las tablas, la API, los permisos y las pruebas.
+
+Al terminar te dice quién ve cada tabla, y que a `orders_per_month` le falta su número. Eso es el paso que sigue.
+[Más sobre estas opciones](/es/docs/backend/core/modules-and-generator#de-quién-son-las-filas).
+
+## 4. Los planes y sus precios
+
+El plan gratis permite 3 pedidos al mes, y el pagado 500. Son los números de `orders_per_month`.
+
+Los precios van en centavos: `1900` es 19.00. Un precio es **por toda la empresa**, no por cada persona.
+
+```json title="backend/plans.json"
+{
+  "plans": [
+    { "code": "free", "name": "Free", "is_default": true, "is_public": true,
+      "limits": { "members": 2, "orders_per_month": 3 }, "prices": [] },
+    { "code": "baker", "name": "Baker", "is_public": true, "features": [],
+      "limits": { "members": 10, "orders_per_month": 500 },
+      "prices": [
+        { "type": "recurring", "amount": 1900, "currency": "USD", "interval": "month" },
+        { "type": "recurring", "amount": 19000, "currency": "USD", "interval": "year" }
+      ] },
+    { "code": "pro", "status": "archived" }
+  ]
+}
+```
+
+La última línea esconde `pro`, el plan de ejemplo que trae Tenshi.
+
+```bash
+npm run setup
+npm run tenshi plans -- apply --file=plans.json
+npm run dev
+```
+
+Deja abierta esta terminal: el backend está en marcha.
+
+## 5. La web
+
+La web es lo que ve la gente. En la segunda terminal, en la carpeta que tiene adentro a `backend`:
+
+```bash
+git clone https://github.com/fabian7593/Tenshi-Frontend.git web
+cd web
+npm ci
+npx tsx scripts/tf.ts init --backend-env=../backend/.env
+npx tsx scripts/tf.ts contract sync --from=../backend
+npx tsx scripts/tf.ts generate feature customer --kind=crud
+npx tsx scripts/tf.ts generate feature order --kind=crud
+npm run dev
+```
+
+En las preguntas presiona Enter para tomar lo que recomienda. Abre [localhost:3001/register](http://localhost:3001/register).
+
+## 6. Pruébala como tu cliente
+
+1. **Regístrate** como una persona: nombre, apellido y correo. Una cuenta siempre es de una persona.
+2. **Confirma.** Abre el archivo `.html` más nuevo de `backend/.tenshi/outbox/` y presiona su botón.
+3. **Crea la empresa.** Entra y escribe «Panadería Luna». Esa persona queda como su **dueña**.
+4. **Trabaja.** Agrega un cliente, y después tres pedidos.
+5. **Llega al límite.** El cuarto pedido abre una ventana: el plan no lo incluye. Presiona **Cambiar de plan** y elige Baker.
+6. **Paga** en la página de prueba. El plan ya es de **Panadería Luna**: lo tiene la empresa, y lo usa todo su equipo.
+7. **Invita a alguien** en **Miembros**. No paga nada, ocupa uno de los 10 asientos, y ve los clientes y los pedidos.
+
+## 7. Mírala como tú
+
+Cierra la sesión y entra con el super administrador del paso 1. En **Plataforma** ves todas tus panaderías, quién paga y
+cuánto entra.
+
+## ¿Y ahora?
+
+- [Ponlo en internet](/es/docs/go-live)
+- [¿Cómo hago para…?](/es/docs/how-do-i): una línea para cada tarea de todos los días
+- [Crea tu SaaS y véndelo](/es/docs/backend/build-and-sell): los precios, el primer cliente y cuánto cobrar

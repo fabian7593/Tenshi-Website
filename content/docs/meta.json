@@ -2,8 +2,13 @@
   "title": "Tenshi",
   "pages": [
     "index",
-    "roadmap",
+    "first-saas",
+    "go-live",
+    "how-do-i",
+    "commands",
+    "questions",
     "videos",
+    "roadmap",
     "backend",
     "frontend"
   ]

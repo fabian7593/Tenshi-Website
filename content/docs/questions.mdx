@@ -1,0 +1,69 @@
+---
+title: Frequent questions
+description: Short answers, for before you start and for after.
+---
+
+## Before you start
+
+**Is it a service or code?** Code. You download it, it is yours, and it runs on your server.
+
+**What does it cost?** Tenshi is free. You pay your server, your domain, the email if you send a lot, and the fee of the
+payment company. Tenshi does not take a percentage of what you sell.
+
+**Can I sell what I build?** Yes. The license is Apache-2.0: you can sell your product, change the code and keep your own code
+private. If you give the code to somebody, the file `LICENSE` and its notices go with it. This is a summary, not legal advice:
+[the license](https://github.com/fabian7593/Tenshi-Backend/blob/main/LICENSE) is what counts.
+
+**Is there a demo?** Not a public one. You can see [the app in pictures](/app) and [the videos](/docs/videos), or have your own
+on your computer in a few steps.
+
+**Do I need to program?** To install it, choose the plans, the colors and the languages, no: Claude Code asks and does it. What
+makes your product different is code. You write it, or Claude Code writes it and somebody who understands it reviews it.
+
+**What is Claude Code?** The assistant of Anthropic that works inside your folder. It is paid apart, on
+[its own site](https://claude.com/claude-code). Tenshi also works without it.
+
+**Which languages does it use?** TypeScript in both parts: Node.js with Express in the backend and Next.js in the web. The
+database can be MariaDB, MySQL, PostgreSQL or SQL Server. [Which one do I choose?](/docs/backend/databases)
+
+**What does it not include?** [The list, with the reasons](/docs/backend/what-you-can-build#8-what-it-does-not-include-and-why).
+
+## Companies and payments
+
+**Who signs up, a person or a company?** A person, with a name and an email. After that, the person creates the company and is
+its owner. [How a company is born](/docs/backend/what-you-can-build#how-a-company-is-born).
+
+**So, who do I charge?** The company. The plan and the receipts are of the company, and its owner takes care of the payment. The
+people of the team pay nothing.
+
+**And if my customers are single people?** Choose the shape `personal`: there are no companies, and each person has their own
+plan. [The shapes](/docs/backend/product-shapes).
+
+**Can a person be in two companies?** Yes, with one account. They change from one to the other in the menu above.
+
+**How can I charge?** With Stripe, PayPal, Tilopay or a bank transfer that you confirm.
+
+**What happens when a card fails?** The company gets a notice and some days to fix it, and the charge is tried again. If nobody
+fixes it, the company goes to the free plan. Its data is not deleted. [The detail](/docs/backend/modules/billing#31-resume-quote-a-change-and-what-happens-when-a-charge-fails).
+
+## Data and security
+
+**Where is the data of my customers?** In your database, on your server. The payment company keeps the cards. An AI provider
+receives text only if you turn one on.
+
+**Can a company see the data of another?** No. Each request is limited to the company of the person, and there are tests for
+it. [How it works](/docs/backend/modules/multi-tenant).
+
+**Can I see what is inside a company?** Only if you enter with a reason, and it is written down. You can also turn it off.
+
+**I found a security problem. What do I do?** Do not write it in public. Send it in private, from the tab Security of
+[the repository](https://github.com/fabian7593/Tenshi-Backend/security).
+
+## With time
+
+**What if Tenshi stops one day?** You keep all the code, and it keeps working.
+
+**Can I change things inside Tenshi?** Yes, it is your code. If you write your things in `src/`, a new version is easy to bring.
+[Upgrading](/docs/backend/upgrading).
+
+**Where do I ask?** In [the issues of GitHub](https://github.com/fabian7593/Tenshi-Backend/issues).

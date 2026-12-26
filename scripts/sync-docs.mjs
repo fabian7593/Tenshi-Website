@@ -24,7 +24,7 @@ const REPOS = [
     title: 'Backend',
     description: {
       en: 'The API: modules, the generator, the skills and the learning path.',
-      es: 'La API: los módulos, el generador, los skills y la ruta de aprendizaje.',
+      es: 'La API: los módulos, el generador, las skills y la ruta de aprendizaje.',
     },
     pages: [
       '---Start here---',
@@ -76,6 +76,7 @@ const REPOS = [
     pages: [
       '---Start here---',
       'getting-started',
+      'screens',
       'configuration',
       'templates',
       'architecture',
@@ -152,7 +153,13 @@ function git(args, cwd) {
 }
 
 /** The folder that holds the repository's docs, cloning or updating the public repository when needed. */
+const checkouts = new Map();
 function checkout(repo) {
+  if (!checkouts.has(repo.key)) checkouts.set(repo.key, download(repo));
+  return checkouts.get(repo.key);
+}
+
+function download(repo) {
   if (repo.localDir) return path.resolve(repo.localDir);
   const dir = path.join(root, '.repos', repo.name);
   const url = `https://github.com/${owner}/${repo.name}.git`;
@@ -190,16 +197,27 @@ function plain(markdown) {
   return markdown
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*|__/g, '')
+    .replace(/\*\*|__|`/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Every page of the other product in a language: `modules/mcp.md` -> { title, link } seen from the page `fromOut`. */
+function otherPage(repo, lang, file, fromOut) {
+  const other = REPOS.find((r) => r.key !== repo.key);
+  const abs = path.join(checkout(other), 'docs', lang, file);
+  // the exact name, also on a disk that ignores the case: DEPLOYMENT.md is of the backend, deployment.md of the web
+  if (!existsSync(abs) || !readdirSync(path.dirname(abs)).includes(path.basename(abs))) return null;
+  const h1 = /^#\s+(.*)$/m.exec(readFileSync(abs, 'utf8'));
+  const from = path.posix.join(repo.key, path.posix.dirname(fromOut));
+  return { title: h1 ? h1[1].trim() : file, link: path.posix.relative(from, path.posix.join(other.key, outputName(file))) };
 }
 
 function convert(repo, lang, rel, text) {
   const blob = `https://github.com/${owner}/${repo.name}/blob/${repo.ref}`;
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const h1 = lines.findIndex((line) => /^#\s+/.test(line));
-  const title = h1 >= 0 ? lines[h1].replace(/^#\s+/, '').trim() : path.basename(rel, '.md');
+  const title = h1 >= 0 ? plain(lines[h1].replace(/^#\s+/, '')) : path.basename(rel, '.md');
   if (h1 >= 0) lines.splice(h1, 1);
   // the line under the title links the other language and the index of the repository: the site has its own
   const nav = lines.findIndex((line) => line.trim() !== '');
@@ -209,7 +227,14 @@ function convert(repo, lang, rel, text) {
   const docsDir = `docs/${lang}/`;
   const repoRel = `${docsDir}${rel}`;
   const fromOut = outputName(rel);
+  // the other product lives in this site too: its pages open here, not in GitHub
+  const otherDocs = /^https:\/\/github\.com\/fabian7593\/Tenshi-(Backend|Frontend)\/blob\/main\/docs\/(?:en|es)\/([^#]+\.md)(#.*)?$/;
   body = body.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (match, bang, label, target, titlePart = '') => {
+    const cross = bang ? null : otherDocs.exec(target);
+    if (cross && `Tenshi-${cross[1]}` !== repo.name) {
+      const page = otherPage(repo, lang, cross[2], fromOut);
+      if (page) return `[${label}](${page.link}${cross[3] ?? ''}${titlePart})`;
+    }
     if (/^(https?:|mailto:|#)/.test(target)) return match;
     const [file, hash = ''] = target.split('#');
     const anchor = hash ? `#${hash}` : '';
@@ -226,12 +251,28 @@ function convert(repo, lang, rel, text) {
     return `${bang}[${label}](${url}${titlePart})`;
   });
 
+  // a page of the other product named as a file (`docs/en/modules/mcp.md`) becomes its link, outside the code blocks
+  body = body
+    .split(/(^```[\s\S]*?^```)/m)
+    .map((part) =>
+      part.startsWith('```')
+        ? part
+        : part.replace(/(?<!\[)`docs\/(?:en|es)\/([\w/-]+\.md)`(?!\])/g, (match, file) => {
+            const page = otherPage(repo, lang, file, fromOut);
+            return page ? `[${page.title}](${page.link})` : match;
+          }),
+    )
+    .join('');
+
   const firstParagraph = body.split(/\n\s*\n/).find((p) => p.trim() && !/^(#|>|\||-|\*|```|<|\d+\.)/.test(p.trim()));
-  const description = firstParagraph ? plain(firstParagraph) : '';
+  const plainFirst = firstParagraph ? plain(firstParagraph) : '';
+  const description = plainFirst.length <= 240 ? plainFirst : '';
+  // the site shows the description under the title: the same words do not come twice, unless they carry a link
+  if (description && body.startsWith(firstParagraph) && !/\]\(/.test(firstParagraph)) body = body.slice(firstParagraph.length).trimStart();
   const front = [
     '---',
     `title: ${JSON.stringify(title)}`,
-    ...(description && description.length <= 240 ? [`description: ${JSON.stringify(description)}`] : []),
+    ...(description ? [`description: ${JSON.stringify(description)}`] : []),
     `editUrl: ${JSON.stringify(`${blob}/${repoRel}`)}`,
     '---',
     '',

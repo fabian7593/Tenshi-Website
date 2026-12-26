@@ -27,10 +27,11 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 ## Pages
 
 - **Home** (`src/components/home/home-page.tsx`, texts in `src/components/home/content.ts` and `src/lib/dictionary.ts`): hero with the rising rain, the
-  init command with a copy button, the three ways (Command / Prompt / Agent), the tour video with its chapters, the eight clips of real screens, the modules with their
+  two lines that install the plugin, each with its copy button, the three ways (Command / Prompt / Agent), the tour video with its chapters, a player with the list of the videos that teach the most, the modules with their
   status, the SaaS shapes, the spec-driven method, the course, the roadmap, the three repositories and "Start in
   three commands". The three ways show only skills that are public.
-- **Docs**: a Tenshi section (welcome, roadmap, videos) and two tabs, Backend and Frontend, with the copied guides. The
+- **Docs**: a Tenshi section written here (welcome, your first SaaS, put it on the internet, how do I…?, all the commands,
+  frequent questions, videos, roadmap) and two tabs, Backend and Frontend, with the copied guides. The
   `mermaid` blocks of the guides are drawn while the site is built (`src/lib/draw-diagram.ts`), so the visitor downloads no
   script for them and one drawing serves both themes. One that cannot be drawn is a warning of the build, and the page
   shows its code.
@@ -41,8 +42,9 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 - **Learn** (`/learn`, lessons in `src/lib/lessons.ts`, screen in `src/components/learn/course.tsx`): ten lessons, each with its video, the guides to read, two
   real tests to study and what you can explain afterwards. The progress is saved in the browser (no account) and
   `?lesson=3` opens a lesson.
-- **The app** (`/app`, steps in `src/components/app-tour/steps.ts`, screen in `src/components/app-tour/app-tour.tsx`): one story in fourteen
-  screens of the real app, from the visitor to the super admin. Each step says who does it (visitor, company, agency or
+- **The app** (`/app`, steps in `src/components/app-tour/steps.ts`, screen in `src/components/app-tour/app-tour.tsx`): one story in seventeen
+  screens of the real app, from the visitor to the super admin. One app, one brand and the same prices in all of them, in both
+  languages: a person signs up, creates the company, the company pays, the team comes in. Each step says who does it (visitor, company, agency or
   platform, with the role), where they click and what they see. The pictures are in `public/app/<en|es>/<name>.webp`, 1600 px
   wide and under 200 KB, always of the app in the language of the page and with invented companies. The numbered dots are drawn
   over the picture, never inside its file. A picture opens larger when it is pressed.
@@ -53,14 +55,11 @@ The product and documentation site of Tenshi. It is part of phase 5 (launch) of 
 - The videos with a voice play from YouTube, inside the page (`src/components/video-player.tsx`): their full files are more than
   what GitHub Pages takes. `src/lib/youtube.json` has the id of each one in each language; while it is empty, the page says that
   the video is not published yet, or plays the file of the site when there is one.
-- The clips are files of the site: `public/videos/<id>.<en|es>.mp4` and their still picture `.jpg`, without sound.
 - `src/lib/videos.json` has the length and the chapters of each video. The still pictures and the captions are in
   `public/videos/`. How the videos are made is in `docs/en/VIDEO-GUIDE.md`.
 - A page shows the video of its language. If only the other language exists, it says so and brings the captions. If none
   exists, it says that it is not recorded yet.
-- Nothing is downloaded before the visitor presses play, except the still picture, and nothing of YouTube is loaded either. A clip starts only when it is on screen,
-  always without sound, and it never starts by itself when the visitor asks for reduced motion.
-- Limits: a clip 3 MB.
+- Nothing is downloaded before the visitor presses play, except the still picture, and nothing of YouTube is loaded either.
 
 ## Languages
 

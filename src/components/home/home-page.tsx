@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { DiamondMark } from '@/components/diamond-mark';
-import { CopyCommand } from '@/components/home/copy-command';
-import { Clips } from '@/components/home/clips';
+import { PluginCommands } from '@/components/home/copy-command';
 import { MatrixRain } from '@/components/home/matrix-rain';
 import {
   MODULES,
@@ -15,6 +14,7 @@ import {
 } from '@/components/home/content';
 import { ThreeWaysDemo } from '@/components/home/three-ways-demo';
 import { Tour } from '@/components/home/tour';
+import { Videos } from '@/components/home/videos';
 import { getDictionary } from '@/lib/dictionary';
 import { localize, type Lang } from '@/lib/i18n';
 import { LESSONS, lessonMark } from '@/lib/lessons';
@@ -45,7 +45,7 @@ function Title({ children, className = '' }: { children: ReactNode; className?: 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const to = (path: string) => localize(lang, path);
-  const getStarted = to('/docs/backend/getting-started');
+  const getStarted = to('/docs/first-saas');
   const repoCards = [
     { name: 'Tenshi-Backend', ...t.repos.backend, url: repos.backend },
     { name: 'Tenshi-Frontend', ...t.repos.frontend, url: repos.frontend },
@@ -78,14 +78,14 @@ export function HomePage({ lang }: { lang: Lang }) {
               {t.hero.tour}
             </a>
           </div>
-          <CopyCommand command="npm run tenshi init" labels={t.copy} />
+          <PluginCommands title={t.hero.install} labels={t.copy} />
           <p className="flex flex-wrap justify-center gap-2 text-[13px] font-semibold text-fd-muted-foreground">
             <span>{t.hero.openSource}</span>
             <span aria-hidden="true">·</span>
             <span>{t.hero.stack}</span>
             <span aria-hidden="true">·</span>
             <span>
-              Backend {currentVersion} · {t.hero.phase}
+              {t.hero.version} {currentVersion} · {t.hero.date}
             </span>
           </p>
         </div>
@@ -114,14 +114,25 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="clips" className="mx-auto w-full max-w-[1200px] scroll-mt-16 px-6 pt-20">
-        <Eyebrow>{t.clips.eyebrow}</Eyebrow>
-        <Title>{t.clips.title}</Title>
-        <p className="mb-8 mt-2.5 max-w-[680px] text-fd-muted-foreground">{t.clips.text}</p>
-        <Clips lang={lang} />
-        <Link href={to('/app')} className="tenshi-btn mt-7 inline-block rounded-xl bg-fd-primary px-5 py-3 font-bold text-fd-primary-foreground">
-          {t.clips.steps}
-        </Link>
+      <section id="videos" className="scroll-mt-16">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-start gap-10 px-6 pt-[72px]">
+          <Videos
+            lang={lang}
+            heading={
+              <>
+                <Eyebrow>{t.videos.eyebrow}</Eyebrow>
+                <Title className="-mt-2">{t.videos.title}</Title>
+                <p className="text-fd-muted-foreground">{t.videos.text}</p>
+              </>
+            }
+          />
+        </div>
+        {/* apart from the videos: their player follows the scroll and must not reach the button */}
+        <div className="mx-auto w-full max-w-[1200px] px-6 pb-4 pt-10">
+          <Link href={to('/app')} className="tenshi-btn inline-block rounded-xl bg-fd-primary px-5 py-3 font-bold text-fd-primary-foreground">
+            {t.videos.steps}
+          </Link>
+        </div>
       </section>
 
       <section id="modules" className="mx-auto w-full max-w-[1200px] scroll-mt-16 px-6 py-20">
@@ -299,6 +310,12 @@ export function HomePage({ lang }: { lang: Lang }) {
             </Link>
             <Link href={to('/docs/videos')} className="text-fd-muted-foreground hover:text-fd-foreground">
               {t.footer.videos}
+            </Link>
+            <Link href={to('/docs/questions')} className="text-fd-muted-foreground hover:text-fd-foreground">
+              {t.footer.questions}
+            </Link>
+            <Link href={to('/docs/go-live')} className="text-fd-muted-foreground hover:text-fd-foreground">
+              {t.footer.goLive}
             </Link>
             <a href={withBasePath('/llms.txt')} className="text-fd-muted-foreground hover:text-fd-foreground">
               llms.txt

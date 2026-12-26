@@ -1,0 +1,96 @@
+---
+title: All the commands
+description: What each command does, in one line. For the backend and for the web.
+---
+
+<Callout title="Two things that help">
+  Add `-- --help` to any command of the backend and it explains its options. On Windows PowerShell, write `'--'` with its
+  quotes wherever you see `--` alone.
+</Callout>
+
+## The backend
+
+Run them in the folder of the backend. The ones that write files accept `--dry-run`: they show what they would do and write
+nothing.
+
+### Install and look
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi init` | Installs the project: it asks, writes the settings and the secrets, and prepares the database |
+| `npm run setup` | Creates the tables that are missing. You can repeat it |
+| `npm run dev` | Starts the backend on your computer |
+| `npm run doctor` | Reads the database and says what is damaged, and how to repair it |
+
+### Create
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi -- generate module <Name> --tenant` | A new part with one table |
+| `npm run tenshi -- generate --spec <file.json>` | A new part with several tables, from a file |
+| `npm run tenshi -- generate entity <module> <Name>` | One more table for a part that exists |
+| `npm run tenshi -- generate endpoint <module> <Table> <name>` | One more route, for you to write its rule |
+| `npm run tenshi contract` | Tells the web what changed (`openapi.json`) |
+| `npm run tenshi map` | Writes a map of the project, for you or for an AI |
+
+### The database
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi migrate status` | Which changes are applied |
+| `npm run migration:generate -- <Name>` | Writes the change after you add a column |
+| `npm run tenshi migrate run` | Applies what is missing |
+| `npm run tenshi migrate revert` | Undoes the last one |
+| `npm run tenshi tenancy status` | Says if the data works with companies. `to-multi` and `to-single` change it |
+
+### Modules and settings
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi module status` | Which modules are on |
+| `npm run tenshi module enable <name>` | Turns one on, with the ones it needs. `disable` turns it off and keeps its data |
+| `npm run tenshi module purge <name>` | **Deletes** the data of a module that is off. It makes a copy first |
+| `npm run tenshi config get <KEY>` | Shows a setting |
+| `npm run tenshi config set -- <KEY>=<value>` | Changes it, and checks that the app still starts |
+| `npm run tenshi config check -- --env=prod` | Says what is missing before you go live |
+
+### Plans, payments and keys
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi plans -- apply --file=plans.json` | Creates and updates your plans from a file |
+| `npm run tenshi plans -- export --file=plans.json` | Writes that file with the plans you have |
+| `npm run tenshi payments stripe-domain <host>` | Lets Apple Pay and Google Pay show on your domain |
+| `npm run tenshi apikey -- create --name=<name>` | A key for another app of yours. Also `list` and `revoke <id>` |
+| `npm run tenshi email preview` | Writes all the emails as pages, to look at them |
+
+### The AI
+
+| Command | What it does |
+| --- | --- |
+| `npm run tenshi embeddings:download` | Downloads the model that searches your files (about 240 MB) |
+| `npm run tenshi rag rebuild-fulltext` | Repairs the word search after a sudden shutdown |
+
+A command never asks for a password as part of the line: you type it when it asks, or you write it in `.env`.
+
+### On a server
+
+There, the app is already compiled and the names end in `:prod`: `npm run setup:prod`, `npm run config:check:prod`,
+`npm run migration:status:prod`, `npm run doctor:prod`.
+
+## The web
+
+Run them in the folder of the web.
+
+| Command | What it does |
+| --- | --- |
+| `npm run tf -- init` | Asks for the look and the languages, and connects the web with the backend |
+| `npm run dev` | Starts the web on your computer |
+| `npm run tf -- preview --template=halo --mobile-navigation=tabs` | Shows another look without changing yours |
+| `npm run tf -- landing --type=self-service` | Turns on the public page of your SaaS |
+| `npm run tf -- contract sync --from=../backend` | Brings what changed in the backend |
+| `npm run tf -- generate feature <table> --kind=crud` | Makes the screens of a table |
+| `npm run tf -- generate screen <table>/<name> --kind=list` | One more screen |
+| `npm run tf -- config check` | Checks your colors and settings |
+| `npm run tf -- doctor` | Says what is missing to start |
+| `npm run tf -- check` | Everything that has to pass before you publish |

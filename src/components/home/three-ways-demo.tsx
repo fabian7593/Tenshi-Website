@@ -31,7 +31,7 @@ function ways(lang: Lang): { title: string; label: string; items: Way[] } {
           <span className="text-[#f472b6]">$</span> npm run dev
         </div>
         <div className="text-[#a9b5c6]">
-          {'  '}Tenshi 2.3 ready · <span className="text-[#38bdf8]">GET /health → 200</span>
+          {'  '}Tenshi 2.4 ready · <span className="text-[#38bdf8]">GET /health → 200</span>
         </div>
       </>
     ),
@@ -56,7 +56,7 @@ function ways(lang: Lang): { title: string; label: string; items: Way[] } {
         <div>
           <span className="text-[#38bdf8]">●</span> tenshi-billing-setup{' '}
           <span className="text-[#a9b5c6]">
-            {es ? '→ planes por puestos, una prueba gratis' : '→ plans by seats, a free trial'}
+            {es ? '→ planes por asientos, una prueba gratis' : '→ plans by seats, a free trial'}
           </span>
         </div>
         <div>
@@ -76,7 +76,7 @@ function ways(lang: Lang): { title: string; label: string; items: Way[] } {
     label: es ? 'Agente' : 'Agent',
     lines: (
       <>
-        <div className="text-[#a9b5c6]">tenshi-advisor · {es ? 'un skill de Claude Code' : 'a Claude Code skill'}</div>
+        <div className="text-[#a9b5c6]">tenshi-advisor · {es ? 'una skill de Claude Code' : 'a Claude Code skill'}</div>
         <div className="mt-1.5">
           {es ? 'Plan para ' : 'Plan for '}
           <span className="text-[#f472b6]">{es ? '«SaaS de panaderías»' : '"bakery SaaS"'}</span>

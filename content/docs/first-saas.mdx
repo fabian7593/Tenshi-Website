@@ -1,0 +1,160 @@
+---
+title: Your first SaaS, from zero to a paid plan
+description: An app for bakeries, from an empty folder to a company that pays. Every step, in order.
+---
+
+We build an app for bakeries. Each bakery signs up, saves its customers and its orders, and pays when it needs more. You
+end with the app open in your computer and a first payment, with test money.
+
+<Callout title="Would you rather not type commands?">
+  In Claude Code, write `/plugin marketplace add fabian7593/Tenshi-Backend`, then `/plugin install tenshi@tenshi`, and say
+  "I want a SaaS for bakeries". It asks and does all of this. This page is the same, by hand.
+</Callout>
+
+<SiteVideo name="create-a-saas" title="Create a SaaS, from start to finish" />
+
+## What you need
+
+- **Node.js** 22.13 or newer, and **Git**.
+- **A database** installed and running. [MariaDB is the usual one](/docs/backend/getting-started#2-install-mariadb-if-you-do-not-have-it).
+- Two terminals. On Windows PowerShell, write `'--'` with its quotes wherever you see `--` alone.
+
+## 1. The backend
+
+The backend is the part that nobody sees: it keeps the data and has the rules.
+
+```bash
+git clone https://github.com/fabian7593/Tenshi-Backend.git backend
+cd backend
+npm ci
+npm run tenshi init
+```
+
+The installer asks one question at a time. For the bakeries, answer this, and press Enter in the rest:
+
+| It asks | Answer |
+| --- | --- |
+| What kind of project is it? | **SaaS** |
+| Name of the project | Bakery |
+| Database, its user and its password | The ones of your database. As the name write `bakery`: it is created for you |
+| What kind of SaaS is it? | **team**: a company with its people |
+| Payment providers | **fake**: a test page, with no real money |
+| Email and password of the super administrator | Yours. **You** are the super administrator |
+
+## 2. See the emails without sending them
+
+```bash
+npm run tenshi config set -- EMAIL.PROVIDER=outbox
+```
+
+Now each email is saved as a file in the folder `.tenshi/outbox/`. You need it in step 6, to confirm the first account.
+
+## 3. Your two tables
+
+Write what a bakery keeps in a file:
+
+```json title="backend/bakery.json"
+{
+  "module": "bakery",
+  "description": "The customers of a bakery and their orders",
+  "tenant": true,
+  "memberAccess": "edit",
+  "tables": [
+    { "name": "Customer", "labels": { "en": "customers", "es": "clientes" },
+      "fields": ["name:string", "phone:string?", "email:string?"] },
+    { "name": "Order", "labels": { "en": "orders", "es": "pedidos" },
+      "planLimit": "orders_per_month",
+      "fields": ["delivery_date:date", "status:options=pending/baking/ready/delivered", "total:number", "note:text?"] }
+  ],
+  "relations": [
+    { "type": "one-to-many", "parent": "Customer", "child": "Order", "field": "customer_id", "required": true, "onDelete": "RESTRICT" }
+  ]
+}
+```
+
+Three lines decide the important things:
+
+- `"tenant": true`: **each bakery sees only its own**.
+- `"memberAccess": "edit"`: the people a bakery invites can see, create and edit. Only the owner and the administrator delete.
+- `"planLimit": "orders_per_month"`: each order counts against the plan of the bakery.
+
+The `?` marks what may be empty.
+
+```bash
+npm run tenshi -- generate --spec bakery.json
+```
+
+It writes the tables, the API, the permissions and the tests.
+
+When it ends it says who sees each table, and that `orders_per_month` still needs its number. That is the next step.
+[More about these options](/docs/backend/core/modules-and-generator#whose-the-rows-are).
+
+## 4. The plans and their prices
+
+The free plan allows 3 orders a month, and the paid one 500. They are the numbers of `orders_per_month`.
+
+The prices go in cents: `1900` is 19.00. A price is **for the whole company**, not for each person.
+
+```json title="backend/plans.json"
+{
+  "plans": [
+    { "code": "free", "name": "Free", "is_default": true, "is_public": true,
+      "limits": { "members": 2, "orders_per_month": 3 }, "prices": [] },
+    { "code": "baker", "name": "Baker", "is_public": true, "features": [],
+      "limits": { "members": 10, "orders_per_month": 500 },
+      "prices": [
+        { "type": "recurring", "amount": 1900, "currency": "USD", "interval": "month" },
+        { "type": "recurring", "amount": 19000, "currency": "USD", "interval": "year" }
+      ] },
+    { "code": "pro", "status": "archived" }
+  ]
+}
+```
+
+The last line hides `pro`, the example plan that Tenshi brings.
+
+```bash
+npm run setup
+npm run tenshi plans -- apply --file=plans.json
+npm run dev
+```
+
+Leave this terminal open: the backend is running.
+
+## 5. The web
+
+The web is what people see. In the second terminal, in the folder that has `backend` inside:
+
+```bash
+git clone https://github.com/fabian7593/Tenshi-Frontend.git web
+cd web
+npm ci
+npx tsx scripts/tf.ts init --backend-env=../backend/.env
+npx tsx scripts/tf.ts contract sync --from=../backend
+npx tsx scripts/tf.ts generate feature customer --kind=crud
+npx tsx scripts/tf.ts generate feature order --kind=crud
+npm run dev
+```
+
+Press Enter in the questions to take what it recommends. Open [localhost:3001/register](http://localhost:3001/register).
+
+## 6. Try it as your customer
+
+1. **Sign up** as a person: a first name, a last name and an email. An account is always of a person.
+2. **Confirm.** Open the newest `.html` file of `backend/.tenshi/outbox/` and press its button.
+3. **Create the company.** Sign in, and write "Luna Bakery". That person is now its **owner**.
+4. **Work.** Add a customer, and then three orders.
+5. **Reach the limit.** The fourth order opens a window: the plan does not include it. Press **Change plan** and choose Baker.
+6. **Pay** in the test page. The plan is now of **Luna Bakery**: the company has it, and its whole team uses it.
+7. **Invite somebody** in **Members**. They pay nothing, take one of the 10 seats, and see the customers and the orders.
+
+## 7. Look at it as yourself
+
+Sign out, and sign in with the super administrator of step 1. In **Platform** you see all your bakeries, who pays and how
+much comes in.
+
+## And now?
+
+- [Put it on the internet](/docs/go-live)
+- [How do I…?](/docs/how-do-i): one line for each everyday task
+- [Build and sell](/docs/backend/build-and-sell): prices, the first customer and what to charge

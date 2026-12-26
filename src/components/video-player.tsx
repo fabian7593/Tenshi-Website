@@ -32,12 +32,16 @@ export function VideoPlayer({
   const t = getDictionary(lang).video;
   const ref = useRef<HTMLVideoElement & HTMLIFrameElement>(null);
 
-  // The button that was pressed is gone: the keyboard goes on in the video
+  // The button that was pressed is gone: the keyboard goes on in the video. On a phone the list is below the player, so
+  // the page goes up to the video that starts
   useEffect(() => {
-    if (from !== null) ref.current?.focus({ preventScroll: true });
+    if (from === null) return;
+    ref.current?.focus({ preventScroll: true });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.parentElement?.scrollIntoView({ block: 'nearest', behavior: still ? 'instant' : 'smooth' });
   }, [from]);
 
-  const frame = `relative aspect-video overflow-hidden rounded-2xl border border-[#1f2836] bg-[#05070a] ${className}`;
+  const frame = `relative aspect-video scroll-mt-20 overflow-hidden rounded-2xl border border-[#1f2836] bg-[#05070a] ${className}`;
   if (from !== null && video.youtube) {
     const options = new URLSearchParams({ autoplay: '1', start: String(Math.floor(from)), rel: '0', hl: lang, cc_lang_pref: lang });
     return (
