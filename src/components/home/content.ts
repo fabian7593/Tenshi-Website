@@ -313,8 +313,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.4.0, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
-      es: 'Ya salieron este sitio, la versión 2.4.0, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
+      en: 'This site, version 2.4.1, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
+      es: 'Ya salieron este sitio, la versión 2.4.1, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
     },
     state: 'started',
   },
