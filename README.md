@@ -7,7 +7,7 @@
 The product and documentation site of [Tenshi](https://github.com/fabian7593/Tenshi-Backend), the AI SaaS framework.
 It is built with Next.js and Fumadocs and exported as a static site.
 
-> **Status: Tenshi 2.4.2 and its Claude Code plugin are out (phase 5).** The home page, the docs of both code repositories and
+> **Status: Tenshi 2.5.0 and its Claude Code plugin are out (phase 5).** The home page, the docs of both code repositories and
 > the course are in place, in English (`/`) and Spanish (`/es`). The app is shown step by step in
 > pictures, in both languages, and the rest of the videos come next. See the
 > [roadmap](content/docs/roadmap.mdx).

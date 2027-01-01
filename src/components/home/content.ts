@@ -2,7 +2,7 @@ import type { Text } from '@/lib/i18n';
 
 /**
  * The words of the home page, in English and Spanish side by side so both stay the same. Every module, skill and
- * command named here exists in the released code (backend 2.4, Tenshi Frontend 2.4); what is still being built says
+ * command named here exists in the released code (backend 2.5, Tenshi Frontend 2.5); what is still being built says
  * so.
  */
 
@@ -313,8 +313,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.4.2, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
-      es: 'Ya salieron este sitio, la versión 2.4.2, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
+      en: 'This site, version 2.5.0, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
+      es: 'Ya salieron este sitio, la versión 2.5.0, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
     },
     state: 'started',
   },

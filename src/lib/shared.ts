@@ -17,7 +17,7 @@ export function withBasePath(path: string): string {
 }
 
 /** The latest released version. The docs start here: nothing older is published. */
-export const currentVersion = '2.4';
+export const currentVersion = '2.5';
 
 /** This site's own repository, used by "Edit on GitHub". */
 export const gitConfig = {
