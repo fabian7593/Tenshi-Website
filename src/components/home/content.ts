@@ -163,10 +163,10 @@ export const MODULES: { key: string; title: Text; text: Text; status: ModuleStat
   },
   {
     key: 'notification',
-    title: { en: 'Notices and emails', es: 'Avisos y correos' },
+    title: { en: 'Notices and a newsletter', es: 'Avisos y boletín' },
     text: {
-      en: 'In the app and by email, in the language of each person, who chooses what to receive.',
-      es: 'En la app y por correo, en el idioma de cada persona, que elige qué recibir.',
+      en: 'In the app and by email, in the language of each person, who chooses what to receive. The news, only for who says yes.',
+      es: 'En la app y por correo, en el idioma de cada persona, que elige qué recibir. Las novedades, solo para quien dice que sí.',
     },
     status: 'ready',
     label: READY,
@@ -313,8 +313,8 @@ export const PHASES: { n: string; t: Text; d: Text; state: PhaseState }[] = [
     n: '5',
     t: { en: 'Launch', es: 'Lanzamiento' },
     d: {
-      en: 'This site, version 2.5.0, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
-      es: 'Ya salieron este sitio, la versión 2.5.0, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
+      en: 'This site, version 2.5.1, the plugin, the tour, a SaaS from zero, the course and the app in pictures are out. More videos are planned.',
+      es: 'Ya salieron este sitio, la versión 2.5.1, el plugin, el recorrido, un SaaS desde cero, el curso y la app en imágenes. Hay más videos planeados.',
     },
     state: 'started',
   },
